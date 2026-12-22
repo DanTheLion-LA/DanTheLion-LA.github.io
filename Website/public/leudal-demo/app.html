@@ -7,12 +7,11 @@
 /* Vormtaal van Medelotapps (hub.css), in de kleuren van het Leudalmuseum. Vast vlak: 1440x810 liggend, 810x1440 staand; index.html schaalt. */
 @font-face{font-family:Outfit;src:url(fonts/Outfit.ttf);font-weight:100 900;font-display:swap}
 @font-face{font-family:"Source Serif 4";src:url(fonts/SourceSerif4.ttf);font-weight:200 900;font-display:swap}
-@font-face{font-family:"Source Serif 4";src:url(fonts/SourceSerif4-Italic.ttf);font-weight:200 900;font-style:italic;font-display:swap}
 :root{--ac:#386776;--wash:color-mix(in oklab,var(--ac) 15%,#fff);--cream:#f8f6ec;--cream2:#ece8da;--ink:#1e3940;--soft:#46595d;--line:#ccd5d3;--serif:"Source Serif 4",Georgia,serif}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
 body{font-family:Outfit,system-ui,sans-serif;font-size:19px;line-height:1.5;color:var(--ink);background:var(--cream);-webkit-tap-highlight-color:transparent;user-select:none}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid #d8a53a;outline-offset:2px}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}em{color:var(--ac);font-weight:400}p{margin:0 0 .7em}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}em{color:var(--ac);font-style:normal}p{margin:0 0 .7em}
 .hd{position:absolute;inset:0 0 auto 0;height:84px;padding:0 34px;display:flex;align-items:center;justify-content:space-between;z-index:50;pointer-events:none}
 .merk{pointer-events:auto;border:0;background:none;padding:6px 14px;border-radius:14px;display:flex;align-items:center;min-height:68px}.merk:active{background:var(--wash)}.merk img{height:62px;display:block}
 .klok{font-size:19px;font-variant-numeric:tabular-nums;color:var(--soft)}
@@ -39,10 +38,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-he
 .plek{height:100%;border:3px dashed #9db0b0;background:#fff;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft);font-size:18px}
 /* detail: bord links, tekst rechts (staand: bord boven, tekst onder), als Personen */
 .det{display:grid;grid-template-columns:44% 1fr;height:100%;background:var(--cream)}.det .l{position:relative;background:var(--cream2);border-right:1.5px solid var(--line);overflow:hidden}
-.det .r{padding:92px 60px 30px 44px;overflow:auto;scrollbar-width:thin}.det h1{font-size:46px}.sub{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--soft);margin:10px 0 20px}.det .r p:not(.sub){max-width:36em}
+.det .r{padding:92px 60px 30px 44px;overflow:auto;scrollbar-width:thin}.det h1{font-size:46px}.sub{font-family:var(--serif);font-size:21px;color:var(--soft);margin:10px 0 20px}.det .r p:not(.sub){max-width:36em}
 .feit{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;background:var(--wash);border-radius:14px;padding:16px 22px;margin:22px 0 0;max-width:36em}.feit dt{font-weight:600;color:var(--ac)}.feit dd{margin:0}
 .nav{display:flex;gap:12px;margin-top:20px}.chip{background:#fff;border:1.5px solid var(--line);border-radius:40px;min-height:52px;padding:8px 24px;font-weight:500}.chip.on,.chip.vol{background:var(--ac);border-color:var(--ac);color:#fff}
-.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--soft);pointer-events:none;z-index:0}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:var(--serif);font-size:16px;color:var(--soft);pointer-events:none;z-index:0}
 /* staand */
 .sta .home{padding:104px 40px 30px}.sta .home h1{font-size:60px}
 .sta .tiles{grid-template-columns:1fr 1fr;grid-auto-rows:1fr}.sta .tile:first-child{grid-column:span 2}.sta .tile h2{font-size:26px}.sta .tile:first-child h2{font-size:36px}.sta .tile p{font-size:17px}.sta .tile .tx{padding:14px 20px 15px}.sta .tile .cta{display:none}
