@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Leudalmuseum op scherm, conceptdemo</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d1a17}
+#k{position:absolute;left:50%;top:50%;background:#060908;border-radius:22px;box-shadow:0 0 0 2px #33423d;transform-origin:0 0;box-sizing:content-box}
+iframe{display:block;border:0;background:#f5f3ea}
+@media(prefers-reduced-motion:no-preference){#k.a{transition:opacity .18s}}#k.w{opacity:0}</style></head>
+<body><div id="k"><iframe id="f" title="Scherm van het museum" src="app.html"></iframe></div>
+<script>
+// Ieder scherm heeft een vast ontwerpvlak in zijn echte stand. Dat vlak wordt als geheel passend geschaald.
+const STAAND=['','home','top'],k=document.getElementById('k'),f=document.getElementById('f');let v='',p=false;
+function fit(){
+ const W=innerWidth,H=innerHeight,w=p?720:1280,h=p?1280:720,phone=matchMedia('(pointer:coarse)').matches&&Math.min(W,H)<600;
+ const rand=phone?0:20,turn=phone&&(H>W)!==p; // telefoon: beeld draait mee, zodat het scherm gevuld blijft
+ const bw=w+2*rand,bh=h+2*rand,m=phone?1:.965,s=Math.min(W*m/(turn?bh:bw),H*m/(turn?bw:bh));
+ f.style.width=w+'px';f.style.height=h+'px';k.style.padding=rand+'px';k.style.borderRadius=phone?0:'22px';
+ k.style.transform=`scale(${s}) rotate(${turn?90:0}deg) translate(-50%,-50%)`;
+}
+function view(first){const n=f.contentWindow.location.hash.slice(1),q=STAAND.includes(n);v=n;
+ if(parent!==window)parent.postMessage({leudal:q?'portrait':'landscape'},location.origin);
+ if(q===p&&!first)return;p=q;if(!first){k.classList.remove('a');k.classList.add('w');requestAnimationFrame(()=>setTimeout(()=>{k.classList.add('a');k.classList.remove('w')},60))}fit()}
+p=true;fit();f.onload=()=>{view(true);f.contentWindow.addEventListener('hashchange',()=>view(false))};addEventListener('resize',fit);
+</script></body></html>

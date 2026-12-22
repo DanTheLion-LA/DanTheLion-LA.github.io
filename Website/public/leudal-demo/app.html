@@ -62,10 +62,27 @@ canvas{width:100%;height:min(60dvh,620px);background:#fff;border-radius:16px;bor
 #idle{position:fixed;inset:0;background:#0b1f1be6;color:#fff;display:none;place-items:center;text-align:center;z-index:20;border:0;width:100%}#idle.on{display:grid}#idle span{font:700 clamp(34px,6vw,70px)/1.2 "Source Serif 4",serif}#idle small{display:block;font:400 22px Outfit}
 @media(max-width:860px){.home,.story,.mapw{grid-template-columns:1fr}header b{font-size:18px}header button{padding:8px 14px}.per{flex-basis:170px}}
 @media(prefers-reduced-motion:no-preference){.card,.scr,.per,.mc{transition:background .2s,border-color .2s}.rail{scroll-behavior:smooth}}
+
+header small{font:400 16px Outfit;opacity:.8;margin-left:8px}
+/* In de demo draait dit in een vast vlak: 1280x720 liggend of 720x1280 staand, daarna als geheel geschaald. */
+.fit footer{display:none}.fit main{padding:22px 34px}.fit h1{font-size:40px}.fit h1+.lead{font-size:20px;margin:.3em 0}
+.fit .card .pic{height:112px}.fit .tabs{margin:14px 0}
+@media(orientation:landscape){
+.fit:not(.v-home) main{padding-top:16px}.fit .tabbed h1+.lead{display:none}
+.fit .mem{grid-template-columns:repeat(8,1fr);max-width:1180px;gap:14px;margin-top:22px}.fit .mc .q{font-size:46px}
+.fit .puz{width:calc((100dvh - 316px)*1.5)}.fit canvas{height:calc(100dvh - 316px)}
+.fit .mapw{grid-template-columns:auto 1fr;margin-top:8px!important}.fit .mapw svg{width:auto;height:calc(100dvh - 212px)}.fit .mapw .tabs button{min-height:46px;padding:5px 14px}
+.fit .rail{padding:8px 4px 14px}.fit .per{min-height:108px;padding:10px 14px;flex-basis:190px}.fit .story{padding:20px 28px}.fit .story h2{font-size:30px}.fit .story .lead{font-size:20px}
+.fit .grid .card[style]{padding:12px 16px!important}.fit .grid .card[style] p{margin:.2em 0}.fit .grid{gap:14px}
+.fit dialog .pic{height:120px}.fit dialog .pic svg{width:90px;height:90px}.fit dialog .in{padding:22px 34px 28px}}
+@media(orientation:portrait){
+.fit .home{grid-template-columns:1fr;gap:18px;margin-top:14px}.fit .plan{height:735px}
+.fit .list{grid-template-columns:1fr 1fr}.fit .scr{min-height:66px;padding:7px 12px}.fit .scr span span{display:none}.fit .scr strong{font-size:19px}.fit .num{width:42px;height:42px}
+.fit .grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header><b>Leudalmuseum op scherm</b><button id="back" hidden>Plattegrond</button></header>
+<header><b>Leudalmuseum op scherm <small>conceptdemo</small></b><button id="back" hidden>Plattegrond</button></header>
 <main id="m"></main>
 <footer>Conceptdemo van The Lions Alliance, gemaakt als voorstel. Dit is geen website van het Leudalmuseum. De teksten zijn voorbeelden op basis van het museumboekje, de bordjes en openbare bronnen. De tekeningen zijn tijdelijk: hier komen foto's van het museum zelf.</footer>
 <dialog id="d"></dialog>
@@ -268,7 +285,8 @@ function teken(el){
  const sel=()=>$$('.sw',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===col));sel();$$('.sw',el).forEach(b=>b.onclick=()=>{col=b.dataset.c;sel()});$('#w',el).onclick=start;
  const p={};cv.onpointerdown=e=>{p[e.pointerId]=[e.offsetX,e.offsetY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{const a=p[e.pointerId];if(!a)return;x.strokeStyle=col;x.lineWidth=11;x.beginPath();x.moveTo(...a);x.lineTo(e.offsetX,e.offsetY);x.stroke();p[e.pointerId]=[e.offsetX,e.offsetY]};cv.onpointerup=cv.onpointercancel=e=>delete p[e.pointerId];
 }
-function route(){stop();stop=()=>{};if(d.open)d.close();const v=location.hash.slice(1);const h=!R[v]||v==='home';$('#back').hidden=h;R[h?'home':v]();scrollTo(0,0)}
+if(self!==top)document.documentElement.classList.add('fit');
+function route(){stop();stop=()=>{};if(d.open)d.close();const v=location.hash.slice(1);const h=!R[v]||v==='home';$('#back').hidden=h;m.className=/tafel|zw|oorlog/.test(v)?'tabbed':'';document.documentElement.classList.toggle('v-home',h);R[h?'home':v]();scrollTo(0,0)}
 $('#back').onclick=()=>go('home');addEventListener('hashchange',route);route();
 // Rusttijd telt vanaf de LAATSTE aanraking
 let a,b;const idle=$('#idle');function rust(){clearTimeout(a);clearTimeout(b);idle.classList.remove('on');a=setTimeout(()=>{if(!$('#back').hidden||d.open){if(d.open)d.close();idle.classList.add('on');b=setTimeout(()=>{idle.classList.remove('on');go('home')},15000)}},120000)}

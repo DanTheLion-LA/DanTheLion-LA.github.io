@@ -27,6 +27,7 @@ export default defineConfig({
         !page.includes('/wedding/photoportal') &&
         !page.includes('/games/') && // moved to spelletjesavondje.nl; kept for personal use, noindex via _headers
         !page.includes('/resume/test') &&
+        !page.includes('/touchscreens/leudal') && // unlisted concept demo
         !page.includes('/planner'),
     }),
   ],

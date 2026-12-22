@@ -1,0 +1,93 @@
+---
+// Unlisted concept demo for the Leudalmuseum (Dutch only, noindex, not in the sitemap).
+// The demo itself: public/leudal-demo/ (index.html scales and rotates, app.html is the content).
+import "../../../styles/hall.css";
+import HallHead from "../../../components/hall/HallHead.astro";
+import Nav from "../../../components/hall/Nav.astro";
+import Footer from "../../../components/hall/Footer.astro";
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Leudalmuseum op scherm, conceptdemo | The Lions Alliance</title>
+    <meta name="description" content="Conceptdemo: hoe de verhalen van het Leudalmuseum op de eigen schermen kunnen staan." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <HallHead />
+  </head>
+  <body class="tla-page">
+    <Nav lang="nl" alt="/touchscreens/" />
+    <main id="main">
+      <section class="ts-section ts-section--alt ld">
+        <div class="tla-container">
+          <div class="tla-section-header">
+            <h1>Het Leudalmuseum op zijn eigen schermen</h1>
+            <p>Begin bij de plattegrond en tik op een scherm. U ziet het dan zoals het in het museum hangt of staat, staand of liggend, met de verhalen die bij die plek horen.</p>
+          </div>
+          <div class="ts-demo" id="demo">
+            <div class="ts-demo__stage" id="demo-stage" data-src="/leudal-demo/index.html">
+              <img class="ts-demo__poster" src="/leudal-demo/poster.webp" alt="De plattegrond van het museum met zeven schermen" width="1600" height="1000" />
+              <button class="ts-demo__launch" type="button" id="demo-launch" aria-describedby="demo-note">
+                <span class="ts-demo__play" aria-hidden="true">&#9654;</span>
+                <span class="ts-demo__launch-text">Start de demo</span>
+                <span class="ts-demo__launch-sub">Het prettigst op een touchscreen, op volledig scherm</span>
+              </button>
+              <button class="ld-close" type="button" id="demo-close">Sluiten</button>
+            </div>
+            <div class="ts-demo__bar">
+              <p class="ts-demo__note" id="demo-note">
+                <strong>Dit is een voorstel van The Lions Alliance, geen website van het Leudalmuseum.</strong> De teksten zijn voorbeelden op basis van het museumboekje, de bordjes en openbare bronnen, en nog niet door het museum nagekeken. De tekeningen zijn tijdelijk: daar komen foto's van het museum zelf.
+              </p>
+              <div class="ts-demo__actions">
+                <button class="tla-btn tla-btn--outline tla-btn--sm" type="button" id="demo-full" hidden>Volledig scherm</button>
+                <a class="tla-btn tla-btn--outline tla-btn--sm" href="/leudal-demo/index.html" target="_blank" rel="noopener">Openen in nieuw tabblad</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer lang="nl" />
+    <style is:global>
+      .ld { padding-block: var(--s7); border-top: 0; }
+      .ld .tla-section-header { margin-bottom: var(--s5); max-width: 60rem; }
+      .ld .ts-demo { margin-top: 0; }
+      .ld .ts-demo__stage { aspect-ratio: 16 / 10; max-height: 86svh; width: 100%; background: #0d1a17; }
+      .ld .ts-demo__stage:fullscreen, .ld .ts-demo__stage.is-full { max-height: none; aspect-ratio: auto; width: 100%; height: 100%; }
+      .ld .ts-demo__stage.is-full { position: fixed; inset: 0; z-index: 9999; height: 100dvh; }
+      .ld-close { display: none; position: absolute; z-index: 2; left: 8px; bottom: 8px; min-height: 44px; padding: 6px 16px; border: 2px solid #ffffff80; background: #0d1a17d9; color: #fff; font: inherit; font-weight: 650; }
+      .ts-demo__stage.is-full .ld-close { display: block; }
+      @media (max-width: 700px) { .ld .ts-demo__stage { aspect-ratio: 3 / 4; } }
+    </style>
+    <script>
+      const stage = document.getElementById('demo-stage')!;
+      const full = document.getElementById('demo-full')!;
+      let want = 'portrait';
+      const lock = () => {
+        const o = screen.orientation as any;
+        if (document.fullscreenElement && matchMedia('(pointer: coarse)').matches && o?.lock) o.lock(want).catch(() => {});
+      };
+      const enter = async () => {
+        try { await stage.requestFullscreen(); lock(); }
+        catch { stage.classList.add('is-full'); document.documentElement.style.overflow = 'hidden'; } // iPhone
+      };
+      document.getElementById('demo-close')!.addEventListener('click', () => { stage.classList.remove('is-full'); document.documentElement.style.overflow = ''; });
+      document.getElementById('demo-launch')!.addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+        frame.className = 'ts-demo__frame';
+        frame.src = stage.dataset.src!;
+        frame.title = 'Demo Leudalmuseum';
+        frame.allow = 'fullscreen';
+        stage.appendChild(frame);
+        stage.classList.add('is-live');
+        full.hidden = false;
+        if (matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) < 600) enter();
+      }, { once: true });
+      full.addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else enter(); });
+      addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.leudal) { want = e.data.leudal; lock(); } });
+    </script>
+  </body>
+</html>
