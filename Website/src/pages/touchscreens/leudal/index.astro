@@ -1,6 +1,6 @@
 ---
 // Unlisted concept demo for the Leudalmuseum (Dutch only, noindex, not in the sitemap).
-// The demo itself: public/leudal-demo/ (index.html scales and rotates, app.html is the content).
+// The demo itself: public/leudal-demo/ (index.html = booklet and device frame, app.html = the screens, beheer.html = mock editor, inhoud.js = all content).
 import "../../../styles/hall.css";
 import HallHead from "../../../components/hall/HallHead.astro";
 import Nav from "../../../components/hall/Nav.astro";
@@ -25,11 +25,11 @@ import Footer from "../../../components/hall/Footer.astro";
         <div class="tla-container">
           <div class="tla-section-header">
             <h1>Het Leudalmuseum op zijn eigen schermen</h1>
-            <p>Begin bij de plattegrond en tik op een scherm. U ziet het dan zoals het in het museum hangt of staat, staand of liggend, met de verhalen die bij die plek horen.</p>
+            <p>Blader door het boekje en tik op een scherm. U ziet het dan zoals het in het museum hangt of staat, met de verhalen die bij die plek horen. Achterin voegt u zelf iets toe.</p>
           </div>
           <div class="ts-demo" id="demo">
             <div class="ts-demo__stage" id="demo-stage" data-src="/leudal-demo/index.html">
-              <img class="ts-demo__poster" src="/leudal-demo/poster.webp" alt="De plattegrond van het museum met zeven schermen" width="1600" height="1000" />
+              <img class="ts-demo__poster" src="/leudal-demo/poster.webp" alt="Een boekje met de plattegrond van het museum en uitleg over Leudaltapps" width="1600" height="1000" />
               <button class="ts-demo__launch" type="button" id="demo-launch" aria-describedby="demo-note">
                 <span class="ts-demo__play" aria-hidden="true">&#9654;</span>
                 <span class="ts-demo__launch-text">Start de demo</span>
@@ -39,7 +39,7 @@ import Footer from "../../../components/hall/Footer.astro";
             </div>
             <div class="ts-demo__bar">
               <p class="ts-demo__note" id="demo-note">
-                <strong>Dit is een voorstel van The Lions Alliance, geen website van het Leudalmuseum.</strong> De teksten zijn voorbeelden op basis van het museumboekje, de bordjes en openbare bronnen, en nog niet door het museum nagekeken. De tekeningen zijn tijdelijk: daar komen foto's van het museum zelf.
+                <strong>Dit is een voorstel van The Lions Alliance, geen website van het Leudalmuseum.</strong> De teksten komen uit de museumgids, van de bordjes en uit openbare bronnen, ingekort en aangevuld door ons, en zijn nog niet door het museum nagekeken. Beelden met het woord ‘voorbeeld’ maken plaats voor beelden van het museum zelf.
               </p>
               <div class="ts-demo__actions">
                 <button class="tla-btn tla-btn--outline tla-btn--sm" type="button" id="demo-full" hidden>Volledig scherm</button>
