@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Leudalmuseum op scherm, conceptdemo</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/Outfit.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/SourceSerif4.ttf);font-weight:200 900;font-display:swap}
+:root{--ink:#17302f;--soft:#4b615d;--paper:#f5f3ea;--card:#fffefa;--line:#d5d8c8;--green:#2f6b3a;--deep:#173f34;--sky:#2f7f96;--gold:#d8a53a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Outfit,system-ui,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--paper);-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;min-height:100dvh}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,52px);font-weight:700}h2{font-size:clamp(24px,3vw,36px)}h3{font-size:clamp(20px,2vw,25px)}
+p{margin:.6em 0;max-width:62ch}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+header{background:var(--deep);color:#fff;display:flex;align-items:center;gap:12px;padding:10px clamp(12px,3vw,32px);position:sticky;top:0;z-index:5}
+header b{font-family:"Source Serif 4",serif;font-size:21px;flex:1}
+header button,.btn{min-height:52px;padding:8px 20px;border-radius:12px;border:2px solid #ffffff66;background:none;font-weight:600}
+.btn{background:var(--green);color:#fff;border-color:var(--green)}.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+main{flex:1;width:100%;max-width:1500px;margin:0 auto;padding:clamp(16px,3vw,40px) clamp(14px,3vw,40px)}
+footer{font-size:15px;color:var(--soft);padding:16px clamp(14px,3vw,40px);border-top:1px solid var(--line)}
+.home{display:grid;grid-template-columns:minmax(300px,560px) 1fr;gap:clamp(20px,4vw,56px);margin-top:22px;align-items:start}
+.plan{width:100%;background:var(--card);border-radius:16px;display:block}
+.hot{cursor:pointer}.hot:hover circle.d{fill:var(--green)}
+.list{display:grid;gap:10px}
+.scr{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:76px}
+.scr:hover{border-color:var(--green)}.num{width:48px;height:48px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:700 23px "Source Serif 4",serif}
+.scr strong{display:block;font-size:20px;line-height:1.2}.scr span span{color:var(--soft);font-size:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.tabs button{min-height:54px;padding:8px 20px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;text-align:left;padding:0;overflow:hidden;display:flex;flex-direction:column}
+button.card:hover{border-color:var(--green)}
+.pic{background:var(--c,#cfdcc9);height:130px;display:grid;place-items:center;color:var(--deep)}.pic svg{width:86px;height:86px}
+.card .t{padding:14px 16px 18px}.card small{color:var(--soft);font-size:16px;display:block}
+.rail{display:flex;gap:14px;overflow-x:auto;padding:14px 4px 22px;scroll-snap-type:x proximity}
+.per{flex:0 0 205px;scroll-snap-align:start;background:var(--card);border:2px solid var(--line);border-top:10px solid var(--c);border-radius:14px;text-align:left;padding:14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.per[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep);border-top-color:var(--c)}
+.per b{font:600 21px/1.15 "Source Serif 4",serif}.per span{font-size:16px;opacity:.85}
+.story{background:var(--card);border-radius:18px;border:2px solid var(--line);padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:28px}
+.story aside{display:grid;gap:12px;align-content:start}
+.who{border-radius:14px;background:#e8eee0;padding:16px}.who .n{font:700 21px/1.2 "Source Serif 4",serif}.who p{font-size:17px;margin:.4em 0 0}
+.src{font-size:15px;color:var(--soft)}
+.lead{font-size:clamp(20px,2vw,24px);line-height:1.45}
+.todo{border:3px dashed #a9b79f;border-radius:16px;padding:22px;color:var(--soft);background:none}
+dialog{border:0;border-radius:20px;padding:0;width:min(760px,94vw);max-height:90dvh;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0b1f1bcc}
+dialog .in{padding:clamp(20px,4vw,40px)}dialog .pic{height:170px}dialog .pic svg{width:120px;height:120px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,16px);max-width:max(340px,min(860px,calc(100dvh - 400px)));margin:auto}
+.mc{aspect-ratio:1;border-radius:14px;border:0;background:var(--deep);color:#fff;display:grid;place-items:center;padding:6px}.mc svg{width:62%;height:62%}
+.mc .q{font:700 clamp(28px,5vw,54px) "Source Serif 4",serif;color:#8fb7a0}.mc.o{background:#e3ecd9;color:var(--deep)}.mc.f{background:#f6e4b6;color:var(--deep)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;min-height:60px;margin:14px 0}.bar .turn{background:#f6e4b6;border-radius:10px;padding:6px 14px}.say{font-size:20px;flex:1 1 300px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:820px}.match>div{display:grid;gap:12px;align-content:start}
+.match button{min-height:66px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600;padding:6px 10px}.match .sel{border-color:var(--gold);background:#fbf0d2}.match .ok{background:#d6e8cf;border-color:var(--green)}
+.puz{display:grid;gap:3px;width:min(840px,100%,118dvh);aspect-ratio:3/2;margin:auto;touch-action:none}.puz button{border:0;padding:0;border-radius:3px}.puz .sel{outline:5px solid var(--gold);z-index:2}
+canvas{width:100%;height:min(60dvh,620px);background:#fff;border-radius:16px;border:2px solid var(--line);touch-action:none;display:block}
+.sw{width:54px;height:54px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--line)}.sw[aria-pressed=true]{box-shadow:0 0 0 5px var(--gold)}
+.mapw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:24px;align-items:start}.mapw svg{width:100%;background:#e4ecd6;border-radius:16px;max-height:80dvh}
+#idle{position:fixed;inset:0;background:#0b1f1be6;color:#fff;display:none;place-items:center;text-align:center;z-index:20;border:0;width:100%}#idle.on{display:grid}#idle span{font:700 clamp(34px,6vw,70px)/1.2 "Source Serif 4",serif}#idle small{display:block;font:400 22px Outfit}
+@media(max-width:860px){.home,.story,.mapw{grid-template-columns:1fr}header b{font-size:18px}header button{padding:8px 14px}.per{flex-basis:170px}}
+@media(prefers-reduced-motion:no-preference){.card,.scr,.per,.mc{transition:background .2s,border-color .2s}.rail{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><b>Leudalmuseum op scherm</b><button id="back" hidden>Plattegrond</button></header>
+<main id="m"></main>
+<footer>Conceptdemo van The Lions Alliance, gemaakt als voorstel. Dit is geen website van het Leudalmuseum. De teksten zijn voorbeelden op basis van het museumboekje, de bordjes en openbare bronnen. De tekeningen zijn tijdelijk: hier komen foto's van het museum zelf.</footer>
+<dialog id="d"></dialog>
+<button id="idle"><span>Bent u er nog?<small>Raak het scherm aan om verder te gaan</small></span></button>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const P={ // eigen tekeningen, 64x64
+helm:'<path d="M14 40c0-16 8-24 20-24s18 9 18 22v4H34l-4 12H18z"/><path d="M12 24C16 8 40 2 54 18"/><path d="M34 42l4-10h14"/>',
+aambeeld:'<path d="M8 26h48c-2 9-10 11-18 12v8h8v8H20v-8h8v-8C16 38 10 34 8 26z"/><path d="M22 8h18v9H22zM40 12h16"/>',
+kruik:'<path d="M24 8h16v8c10 6 12 14 12 22 0 12-8 18-20 18S12 50 12 38c0-8 2-16 12-22z"/><path d="M40 14c14-2 16 12 10 18"/>',
+munt:'<circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="18"/><path d="M32 20v24M24 26h16"/>',
+kandelaar:'<path d="M27 26h10v18H27zM22 44h20l6 12H16zM32 26V18M32 6c6 7 4 12 0 12s-6-5 0-12z"/>',
+dakpan:'<path d="M12 10h40v44H12zM20 10v44M44 10v44"/><path d="M27 36v-8h5v4h-5M34 28l2 8 2-8"/>',
+bij:'<path d="M14 54c-4-22 4-44 18-44s22 22 18 44z"/><path d="M15 40h34M18 28h28M24 17h16"/><circle cx="32" cy="48" r="4"/>',
+vis:'<path d="M6 32c10-16 28-16 40 0-12 16-30 16-40 0zM46 32l12-10v20z"/><circle cx="17" cy="29" r="2"/>',
+molen:'<circle cx="28" cy="34" r="20"/><circle cx="28" cy="34" r="5"/><path d="M28 14v40M8 34h40M14 20l28 28M42 20L14 48M4 58h56"/>',
+schild:'<path d="M32 6l22 8c0 22-6 34-22 44C16 48 10 36 10 14z"/><path d="M32 16v30M20 26h24"/>',
+vogel:'<path d="M8 40c10 0 12-20 28-20 8 0 10 4 12 6l10 2-10 4c-2 14-12 20-22 20-8 0-12-4-18-12z"/><path d="M28 52v8M36 50v8"/><circle cx="42" cy="27" r="1.5"/>',
+vliegtuig:'<path d="M32 4c4 4 4 12 4 18l22 12v6l-22-6-1 14 7 6v4l-10-3-10 3v-4l7-6-1-14-22 6v-6l22-12c0-6 0-14 4-18z"/>',
+kerk:'<path d="M12 58V30l12-8 12 8v28zM36 58V38h18v20zM24 22V6M18 11h12M21 58V46h6v12"/>',
+tafel:'<path d="M4 24h56v8H4zM12 32v26M52 32v26M22 24V14h16v10"/>',
+jurk:'<path d="M22 8l10 6 10-6 8 12-8 4 10 32H12l10-32-8-4z"/><path d="M22 26h20"/>',
+wierook:'<path d="M18 36h28c0 12-6 18-14 18s-14-6-14-18zM20 36c2-10 22-10 24 0M32 28V4M22 32L32 6l10 26"/>',
+fabriek:'<path d="M6 58V34l14 8v-8l14 8V20h8v38zM42 58V8h8v50M4 58h56"/>',
+boek:'<path d="M32 16C24 8 12 8 6 10v40c8-2 18-2 26 6 8-8 18-8 26-6V10c-6-2-18-2-26 6zM32 16v40"/>',
+penseel:'<path d="M44 6l12 12-24 24-12-12zM20 30l12 12c-4 12-14 14-24 12 6-6 2-18 12-24z"/>',
+persoon:'<circle cx="32" cy="20" r="12"/><path d="M10 58c0-16 8-22 22-22s22 6 22 22z"/>',
+sneeuw:'<path d="M32 4v56M8 18l48 28M56 18L8 46M26 8l6 6 6-6M26 56l6-6 6 6"/>',
+hert:'<path d="M20 58V40c0-6 8-8 16-8h12l4 6v20M28 58V46M44 58V46M48 32l6-12h-8L42 8M46 20l8-14M54 20l8-4"/>'};
+const ic=n=>`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${P[n]}</svg>`;
+const pic=(n,c)=>`<div class="pic" style="--c:${c||'#cfdcc9'}">${ic(n)}</div>`;
+
+const S=[
+[1,'top','Topstukken en thuis','Munten, huishouden, kleding en de zeven topstukken',318,232],
+[2,'tijd','Reis door de tijd','Van rendierjagers tot nu, met de markante personen',446,560],
+[3,'tafel','Ontdektafel','Spelen, puzzelen en ambachten voor jong en oud',262,556],
+[4,'zw','Vogels, schutters en geloof','Volière, schutterijen en religie',112,556],
+[5,'oorlog','Oorlog in Leudal','Verhalen uit de Tweede Wereldoorlog',420,150],
+[6,'welkom','Welkom in het Leudal','De kaart van het gebied, bij de ingang beneden',150,706],
+[7,'nu','Nu te zien','De wisseltentoonstelling, beneden',380,706]];
+
+const T=[
+{n:'Rendierjagers',d:'ca. 9000 v. Chr.',c:'#7fa3b5',t:['Volg de kudde','Aan het einde van de laatste ijstijd trokken jagers achter de rendieren aan. Een vast huis hadden zij niet. Waar het wild langskwam, sloegen zij hun kamp op.','Van vuursteen maakten zij pijlpunten, schrabbers en messen. In de vitrines ernaast ziet U zulke werktuigen.'],w:[],z:'Vuursteen en de botten van mammoet en edelhert, thema Prehistorie'},
+{n:'Keltische stammen',d:'tot in de 1e eeuw v. Chr.',c:'#8a9a4c',t:['Eén man tegen Caesar','In deze streken leefden de Eburonen. Hun doden werden al eeuwen eerder verbrand en in urnen begraven onder lage heuvels. Bij Busjop kunt U die grafheuvels nog zien.'],w:[['Ambiorix','Leider van de Eburonen. In 54 v. Chr. versloeg hij een Romeins leger. Caesar nam bloedig wraak, maar kreeg Ambiorix nooit te pakken.']],z:'De urnen naast het Romeinse graf, thema Religie',k:'Busjop'},
+{n:'Romeinse Rijk',d:'ca. 50 v. Chr. – 400',c:'#b5543c',t:['Een dakpan met een geheim','Onderin de vitrine ligt een gewone dakpan. Maar kijk naar het stempel: PVF. De pan komt uit Bavay, in Noord-Frankrijk. Zo weten wij dat er al in de tweede eeuw handel was, waarschijnlijk over de Maas.'],w:[['Sint Servaas','Bisschop in de vierde eeuw. Volgens de overlevering stierf hij in Maastricht. In Nunhem dragen de kerk en de schutterij zijn naam.']],z:'De dakpan (topstuk), wrijfschalen en de Romeinse munten bij de M',k:'St. Servaas'},
+{n:'Frankische Rijken',d:'ca. 400 – 1200',c:'#c08a2e',t:['Drie munten, drie vorsten','Na de Romeinen kregen de Franken het hier voor het zeggen. In de Keizerzuil liggen drie munten, van Lodewijk de Vrome, Karel de Kale en Lotharius I. Zij kwamen na de beroemdste van allemaal.'],w:[['Karel de Grote','Koning der Franken vanaf 768, keizer vanaf 800. Zijn hof in Aken lag hier niet ver vandaan.']],z:'De Karolingische zuil bij de M'},
+{n:'Graafschap Loon',d:'ca. 1200 – 1366',c:'#5f8f63',t:['Een dal vernoemd naar een heilige','In 1240 kwam hier in het bos een klooster: Sint-Elisabethsdal. Het museum staat er vlakbij en heet nog altijd St. Elisabethshof.'],w:[['Henric van Veldeke','Dichter uit de twaalfde eeuw en een van de eerste schrijvers in onze taal die wij bij naam kennen. Hij schreef onder meer over Sint Servaas.'],['Elisabeth van Thüringen','Koningsdochter die haar rijkdom aan armen en zieken gaf. Zij stierf in 1231, pas 24 jaar oud, en werd vier jaar later heilig verklaard.']],z:'Religieuze kunst, thema Religie',k:'Elisabethklooster'},
+{n:'Prinsbisdom Luik',d:'1366 – 1794',c:'#7d5a8c',t:['De familie Van Horne','Op een gouden munt van rond 1500 staat het wapen van Jan van Horne. Hij was prinsbisschop van Luik en kwam uit onze eigen streek. Ruim een halve eeuw later liep het voor een andere graaf van Horne heel anders af.'],w:[['Filip van Montmorency','Graaf van Horne. Op 5 juni 1568 werd hij op de Grote Markt in Brussel onthoofd, op dezelfde ochtend als de graaf van Egmond.']],z:'De Lambertusgoudgulden, het toppunt van het museum'},
+{n:'Frankrijk',d:'1794 – 1814',c:'#3f6fa3',t:['Ineens Frans','De Fransen maakten een einde aan het prinsbisdom. Kloosters werden opgeheven en verkocht. Wie hier woonde, was van de ene op de andere dag inwoner van Frankrijk.'],w:[['Karel Lodewijk de Keverberg','Geboren in Haelen in 1768 en opgegroeid op kasteel Aldenghoor. Hij werd bestuurder onder de Fransen en daarna, in 1815, gouverneur van Antwerpen onder koning Willem I.']],z:'De munten over Leipzig en Waterloo, thema Oorlog',k:'Aldenghoor'},
+{n:'Verenigde Nederlanden',d:'1815 – 1830',c:'#d17b2f',t:['Noord en Zuid onder één koning','Na Napoleon werden Nederland en België samen één koninkrijk. Dat duurde vijftien jaar.'],w:[],leeg:1},
+{n:'België',d:'1830 – 1839',c:'#a63d3d',t:['Negen jaar Belg','In 1830 kwam het zuiden in opstand. Ook deze streek hoorde daarna bij België, tot in 1839 de grens definitief werd getrokken.'],w:[],leeg:1},
+{n:'Nederland',d:'vanaf 1839',c:'#2f7f96',t:['Vijf landen, één dorp','Wie in 1790 in Haelen werd geboren en vijftig werd, woonde achtereenvolgens onder Luik, Frankrijk, de Verenigde Nederlanden, België en Nederland. Zonder ooit te verhuizen.'],w:[['Eugène Dubois','Vond op Java resten van de rechtopgaande oermens, opgegraven door dwangarbeiders. Later woonde hij op landgoed De Bedelaar, waar hij torens bouwde voor uilen en vleermuizen.'],['Joannes Paredis','De eerste bisschop van Roermond nadat het bisdom in 1853 werd hersteld.'],['Henri Poels','Priester die zich inzette voor de mijnwerkers in Zuid-Limburg en hun gezinnen.']],z:'Huishouden en Kleding: het leven van oma en opa',k:'Bedelaar'}];
+
+const TOP=[
+['dakpan','Dakpan (tegula)','Romeinen','Een dakpan met het zeldzame stempel PVF, gemaakt in Bavay in Noord-Frankrijk. Zulke pannen zijn in Nederland maar zelden gevonden.','#e3c1ad'],
+['schild','Schutterszilver','Schutterijen','Wie de schutterswedstrijd wint, is koning en mag het zilver dragen. Ieder schildje vertelt over een koning van toen.','#d5d8dc'],
+['fabriek','Maquette van de PLEM-centrale','Industrieel erfgoed','De elektriciteitscentrale in Buggenum was halverwege de vorige eeuw fel omstreden. Deze maquette herinnert eraan.','#cfd6cf'],
+['penseel','Werken van Jean Adams','Religie','Vier werken van de pastoor die ook kunstenaar was. Hij kwam uit Nunhem.','#d9d0e2'],
+['kandelaar','Twee glazen kandelaren','Religie','Hoog, slank en gemakkelijk over het hoofd te zien. De voet heeft de vorm van een Heilig Hartbeeld.','#f3e2b5'],
+['wierook','Eeuwenoud wierookvat','Religie','Het hangt links aan de muur. Hier kunnen bezoekers straks van heel dichtbij kijken.','#e6d3b3'],
+['munt','Lambertus&shy;goudgulden','Toppunt','Goud, van rond 1500. Aan de ene kant Sint Lambertus met zijn staf, aan de andere kant het wapen van Jan van Horne.','#f1d48a']];
+
+const HUIS=[
+['kruik','Kruiken, kannen en voorraadpotten','Planken vol, uit vele eeuwen. Sommige lijken nog sprekend op een Romeinse kruik.','#e3cdb5'],
+['tafel','De keuken van oma en opa','Een keuken en woonkamer uit het midden van de vorige eeuw. Waar is de kachel? En hoe ging die aan?','#e9ddb8'],
+['jurk','Op zijn zondags','Dameskleding van 1850 tot 1920, een doopkleed, een nachtkleed voor heren en een hoge hoed.','#ecccc4'],
+['hert','De Dierentuin','Ze lopen niet weg: alle dieren zijn opgezet. Welke hebt U in het Leudal wel eens in het echt gezien?','#cfdcc9'],
+['boek','Verhalen uit de streek','Hier komen de artikelen die nu als losse scans op de zuil staan, zoals De laatste kluizenaar van Neer. Als leesbare tekst, met de scan erbij.','#dcd6c4']];
+
+const ZW={
+Vogels:[
+['vogel','Buizerd','Roofvogel','Cirkelt hoog boven bos en veld en roept klagend, bijna als een kat.','#cfdcc9'],
+['vogel','Gaai','De boswachter van het bos','Krijst zodra er iemand aankomt. Verstopt eikels en vergeet er een paar. Zo plant hij nieuwe eiken.','#d9cfc3'],
+['vogel','IJsvogel','Blauwe flits','Vist in de beken van het Leudal. Hij is het herkenningsdier van de natuurpoort bij het bezoekerscentrum.','#bcdbe2']],
+Schutterijen:[
+['schild','Het koningszilver van Nunhem','1885 – 1967','Een ketting vol schildjes van schutterij St. Servatius. Tik straks op een schildje en lees wie er koning was.','#d5d8dc'],
+['persoon','De jonge vaandeldrager','In kostuum','Hij staat naast de Volière. Bij feesten en optochten gaat het vaandel voorop.','#ecc9c0'],
+['munt','Oud-Limburgs Schuttersfeest','Een feest om te winnen','Dorpen uit het Leudal hebben het al vaak gewonnen. Hier past een film van een optocht.','#f1d48a']],
+Religie:[
+['kandelaar','De twee zeldzame kandelaren','Topstuk','Wie van de kinderen wijst ze het eerst aan?','#f3e2b5'],
+['wierook','Het wierookvat','Topstuk','Links aan de muur, eeuwenoud.','#e6d3b3'],
+['kruik','Het Romeinse graf','Buggenum, gevonden in 1980','In zijn geheel naar het museum gebracht. Het laat zien dat hier ook vóór het christendom werd geloofd.','#e3c1ad'],
+['kerk','Lantaarn en pastoorsschepje','Te lang voor de vitrine','De draaglantaarn ging mee in de processie. Het schepje kreeg een nieuwe pastoor bij zijn installatie.','#d9d0e2']]};
+
+const WO={
+Verhalen:[
+['kerk','Vijf uur','Roggel, 16 november 1944',['Rond het middaguur rijden Schotse soldaten van de Gordon Highlanders het kapotte Roggel binnen. De kerktoren is in de nacht ervoor door de Duitsers opgeblazen.','Voorin een brencarrier staat luitenant Charles Morley. Iemand maakt een foto. Vijf uur later sneuvelt hij bij het Afwateringskanaal.','Zijn weduwe gaf die laatste foto aan het museum. Naar dat beeld is de maquette gebouwd die hier naast U staat.'],'#d9cdbf'],
+['tafel','De tafel van Eisenhower','30 november 1944',['Een gewone houten tafel. Aan deze tafel zat generaal Eisenhower tijdens een bezoek aan het front bij de Maas.','Het hele verhaal van die dag en de filmopname van de expositie 80 jaar Bevrijding Leudal krijgen hier een vaste plek.'],'#e4d2ac'],
+['vliegtuig','Uit de lucht gevallen','1943 – 1944',['In de vitrine liggen onderdelen van vliegtuigen die hier neerkwamen. Een B-17 bij Haelen, een Halifax bij Grathem.','Achter ieder stuk metaal zat een bemanning. Hun foto\'s staan in de vitrine. Hun verhalen kunnen hier worden verteld.'],'#c3d2da'],
+['boek','De kist op zolder','Buggenum',['In november 1944 zat de administratie van een Duits parachutistenbataljon in de Bergerstraat in Buggenum.','Vijfendertig jaar na de oorlog werden de papieren teruggevonden op een zolder, in een houten munitiekist.'],'#d8d3bd']],
+Tijdlijn:[['Kerst 1939','Kessel','De bevolking geeft Nederlandse militairen aan de Maas een bierpul.'],['10 mei 1940','Nederland','De Duitse inval begint.'],['30 november 1943','Haelen','Een Amerikaanse B-17 stort neer.'],['25 mei 1944','Grathem','Een Britse Halifax stort neer.'],['28 oktober 1944','St. Elisabethshof','Een luchtfoto toont Duitse vrachtauto\'s langs de bosrand, bij de huidige parkeerplaats.'],['Nacht van 15 op 16 november 1944','Roggel','De Duitsers blazen de kerktoren op.'],['16 november 1944','Roggel','De Gordon Highlanders bereiken het dorp.'],['30 november 1944','Leudal','Generaal Eisenhower bezoekt de streek.'],['Februari en maart 1945','Langs de Maas','Amerikaanse troepen bewaken het front.']]};
+
+// lon, lat bij benadering
+const V=[['Heythuysen',5.899,51.250],['Roggel',5.922,51.2635],['Neer',5.986,51.259],['Haelen',5.957,51.2345],['Nunhem',5.9655,51.2455],['Horn',5.949,51.211],['Buggenum',5.981,51.2315],['Baexem',5.880,51.2255],['Grathem',5.862,51.194]];
+const K=[
+['St. Elisabethshof','Museum en bezoekerscentrum',5.9375,51.2495,'U bent hier. Boven het museum, beneden het bezoekerscentrum en de wisseltentoonstelling. Buiten begint het bos.'],
+['Elisabethklooster','Sinds 1240',5.9455,51.2525,'Sint-Elisabethsdal werd in 1240 gesticht en is genoemd naar Elisabeth van Thüringen. De Fransen hieven het klooster op.','tijd'],
+['Leumolen','Watermolen',5.9285,51.2425,'Ook bekend als Sint-Ursulamolen. Volgens een verhaal gooiden Franse soldaten het beeldje van Ursula in de gracht. Het dreef naar de molen, en de molenaar verstopte het. Nu staat zij boven de deur.'],
+['Bedelaar','Landgoed van Dubois',5.925,51.2325,'Eugène Dubois maakte hier zijn eigen oerlandschap en bouwde torens voor uilen en vleermuizen. De naam komt uit een sage: op kerstavond werd een bedelaar weggejaagd, en om middernacht verdween het kasteel in de grond.','tijd'],
+['Busjop','Grafheuvels',5.9105,51.2405,'Drieduizend jaar geleden werden hier de doden begraven onder lage heuvels. Zeventien ervan zijn teruggevonden en hersteld.','tijd'],
+['Aldenghoor','Kasteel in Haelen',5.948,51.2385,'Bijna drie eeuwen het huis van de familie De Keverberg. Ghoor betekent moeras. Eerder verdedigde freule Ermgard het kasteel met een groep Haelenaren tegen een roversbende.','tijd'],
+['St. Servaas','Natuurpoort',5.957,51.250,'Naast Nunhem, het dorp van de Sint-Servatiuskerk. Het schutterszilver van St. Servatius ligt boven in het museum.','zw']];
+
+let stop=()=>{};
+const m=$('#m'),d=$('#d');
+const go=v=>{location.hash=v};
+const head=(n)=>{const s=S.find(x=>x[1]===n);return `<h1>${s[2]}</h1><p class="lead">${s[3]}</p>`};
+function pop(h){d.innerHTML=h+'';d.showModal();d.scrollTop=0;$$('[data-x]',d).forEach(b=>b.onclick=()=>d.close());$$('[data-go]',d).forEach(b=>b.onclick=()=>{d.close();go(b.dataset.go)})}
+d.onclick=e=>{if(e.target===d)d.close()};
+const body=t=>[].concat(t).map((x,i)=>`<p${i?'':' class="lead"'}>${x}</p>`).join('');
+const card=(i,t,s,c)=>`<button class="card">${pic(i,c)}<span class="t"><h3>${t}</h3><small>${s}</small></span></button>`;
+const openCard=(i,t,s,b,c,x='')=>pop(`${pic(i,c)}<div class="in"><h2>${t}</h2><p class="src">${s}</p>${body(b)}<div class="row"><button class="btn" data-x>Sluiten</button>${x}</div></div>`);
+
+const R={
+home(){
+ const b=(x,y,w,h,c,t='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c}"/>${t?`<text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="15" fill="#17302f">${t}</text>`:''}`;
+ m.innerHTML=`<h1>Eén museum, zeven schermen, één verhaal</h1><p class="lead">Tik op een scherm en kijk wat bezoekers daar kunnen ontdekken.</p>
+ <div class="home"><svg class="plan" viewBox="0 0 540 760" role="group" aria-label="Plattegrond"><rect x="30" y="20" width="480" height="610" rx="8" fill="#fbf8ee" stroke="#17302f" stroke-width="3"/>
+ ${b(32,22,95,100,'#ead98f','Huishouden')}${b(130,22,220,60,'#d5dccb','Dierentuin')}${b(32,150,40,130,'#ead98f')}${b(32,310,58,130,'#93bb93','Religie')}${b(32,455,75,60,'#c9c7bd','Schutters')}${b(32,535,92,93,'#d5dccb','Volière')}
+ ${b(418,72,90,50,'#9fb0dc','WO II')}${b(450,165,58,90,'#eab3a4')}${b(422,270,86,85,'#eab3a4','Kleding')}${b(432,385,76,110,'#a4d3e8','Prehistorie')}${b(350,555,68,73,'#bcd07a','Romeinen')}${b(190,568,58,60,'#efb677')}${b(188,592,62,36,'#efb677','')}
+ <text x="219" y="622" text-anchor="middle" font-size="14" fill="#17302f">Ambachten</text>
+ <path d="M264 118l38 38-38 38-38-38z" fill="#fff" stroke="#17302f" stroke-width="2.5"/><text x="264" y="162" text-anchor="middle" font-size="20" font-weight="700" fill="#17302f">M</text>
+ ${b(196,268,60,34,'#ead98f')}${b(262,268,66,34,'#c79a86','Oorlog')}${b(200,330,120,72,'#e7e6dc','Trap')}${b(206,424,112,46,'#9fb0dc','Speelgoed')}
+ <rect x="30" y="662" width="480" height="86" rx="8" fill="#fbf8ee" stroke="#17302f" stroke-width="3"/><text x="265" y="711" text-anchor="middle" font-size="15" fill="#17302f">Beneden</text>
+ ${S.map(s=>`<g class="hot" data-s="${s[1]}" role="button" tabindex="0" aria-label="Scherm ${s[0]}: ${s[2]}"><circle cx="${s[4]}" cy="${s[5]}" r="34" fill="#fff" opacity=".01"/><circle class="d" cx="${s[4]}" cy="${s[5]}" r="23" fill="#173f34" stroke="#fff" stroke-width="4"/><text x="${s[4]}" y="${s[5]+8}" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">${s[0]}</text></g>`).join('')}</svg>
+ <div class="list">${S.map(s=>`<button class="scr" data-s="${s[1]}"><span class="num">${s[0]}</span><span><strong>${s[2]}</strong><span>${s[3]}</span></span></button>`).join('')}</div></div>`;
+ $$('[data-s]').forEach(e=>{e.onclick=()=>go(e.dataset.s);e.onkeydown=k=>{if(k.key==='Enter'||k.key===' ')go(e.dataset.s)}});
+},
+tijd(){
+ m.innerHTML=head('tijd')+`<div class="rail">${T.map((t,i)=>`<button class="per" style="--c:${t.c}" data-i="${i}"><b>${t.n}</b><span>${t.d}</span></button>`).join('')}</div><div id="st"></div>`;
+ const show=i=>{const t=T[i];$$('.per').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  $('#st').innerHTML=`<article class="story"><div><p class="src">${t.n}, ${t.d}</p><h2>${t.t[0]}</h2>${body(t.t.slice(1))}${t.z?`<p><strong>Hier in het museum:</strong> ${t.z}.</p>`:''}<div class="row">${i?'<button class="btn alt" data-p="-1">Vorige periode</button>':''}${i<9?'<button class="btn" data-p="1">Volgende periode</button>':''}${t.k?`<button class="btn alt" data-k="${t.k}">Bekijk de plek op de kaart</button>`:''}</div></div><aside>${t.w.map(w=>`<div class="who"><div class="n">${w[0]}</div><p>${w[1]}</p></div>`).join('')}${t.leeg?'<div class="todo">Nog geen markante persoon in deze periode. Wie kiest het museum?</div>':''}</aside></article>`;
+  $$('[data-p]').forEach(b=>b.onclick=()=>{show(i+ +b.dataset.p);$$('.per')[i+ +b.dataset.p].scrollIntoView({inline:'center',block:'nearest'})});
+  const k=$('[data-k]');if(k)k.onclick=()=>{plek=k.dataset.k;go('welkom')}};
+ $$('.per').forEach((b,i)=>b.onclick=()=>show(i));show(5);$$('.per')[5].scrollIntoView({inline:'center',block:'nearest'});scrollTo(0,0);
+},
+top(){
+ tabs('top',{Topstukken:el=>cards(el,TOP.map(x=>[x[0],x[1],x[2],x[3],x[4]])),'Thuis en onderweg':el=>cards(el,HUIS.map(x=>[x[0],x[1],'',x[2],x[3]]))});
+},
+zw(){tabs('zw',Object.fromEntries(Object.entries(ZW).map(([k,v])=>[k,el=>{cards(el,v);if(k==='Vogels')el.insertAdjacentHTML('beforeend','<div class="todo" style="margin-top:16px">Hier komen alle vogels uit de Volière, elk met een foto en zijn eigen geluid.</div>')}])))},
+oorlog(){tabs('oorlog',{
+ Verhalen:el=>cards(el,WO.Verhalen),
+ Tijdlijn:el=>{el.innerHTML=`<div class="grid">${WO.Tijdlijn.map(x=>`<div class="card" style="padding:18px"><h3>${x[0]}</h3><small>${x[1]}</small><p>${x[2]}</p></div>`).join('')}</div>`},
+ Vliegers:el=>{el.innerHTML='<div class="todo"><h2>Hier komen de vliegers</h2><p class="lead">In de vitrine staan hun portretten, van beide kanten van het front. Met de gegevens van het museum krijgt ieder een eigen pagina: wie hij was, waar hij neerkwam en hoe het afliep.</p><p>Deze plek is bewust leeg gelaten. Over echte mensen vertellen wij alleen wat zeker is.</p></div>'}
+})},
+tafel(){tabs('tafel',{Memory:memory,'Welk gereedschap?':match,Puzzel:puzzel,Tekenen:teken,Sjoelen:el=>{el.innerHTML='<div class="todo"><h2>Sjoelen blijft</h2><p class="lead">Het spel dat er nu op staat, past goed bij het oude speelgoed en krijgt hier een plek.</p></div>'}})},
+welkom(){
+ const X=l=>(l-5.85)/.15*1000,Y=l=>(51.275-l)/.09*958;
+ const path=a=>'M'+a.map(p=>X(p[0]).toFixed()+' '+Y(p[1]).toFixed()).join(' L');
+ m.innerHTML=head('welkom')+`<div class="mapw" style="margin-top:18px"><svg viewBox="0 0 1000 958" role="group" aria-label="Schematische kaart"><ellipse cx="${X(5.931)}" cy="${Y(51.243)}" rx="205" ry="120" fill="#b9d0a2"/>
+ <g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${path([[5.978,51.185],[5.985,51.2],[5.996,51.212],[5.991,51.225],[5.997,51.24],[5.993,51.252],[6,51.265]])}" stroke="#7fb6cf" stroke-width="30"/><path d="${path([[5.85,51.238],[5.875,51.2355],[5.9,51.2375],[5.92,51.24],[5.9285,51.2425],[5.94,51.248],[5.952,51.248],[5.962,51.252],[5.978,51.256],[5.993,51.255]])}" stroke="#7fb6cf" stroke-width="9"/></g>
+ <text x="${X(5.984)}" y="${Y(51.2205)}" font-size="26" fill="#2b6379" text-anchor="end">Maas</text><text x="${X(5.868)}" y="${Y(51.2375)-14}" font-size="24" fill="#2b6379">Leubeek</text>
+ ${V.map(v=>`<rect x="${X(v[1])-7}" y="${Y(v[2])-7}" width="14" height="14" fill="#4b615d"/><text x="${X(v[1])+(v[0]==='Haelen'||v[0]==='Nunhem'?14:0)}" y="${Y(v[2])+(v[0]==='Haelen'?26:v[0]==='Nunhem'?8:34)}" ${v[0]==='Haelen'||v[0]==='Nunhem'?'':'text-anchor="middle"'} font-size="27" fill="#4b615d">${v[0]}</text>`).join('')}
+ ${K.map((k,i)=>`<g class="hot" data-i="${i}" role="button" tabindex="0" aria-label="${k[0]}"><circle cx="${X(k[2])}" cy="${Y(k[3])}" r="40" fill="#fff" opacity=".01"/><circle class="d" cx="${X(k[2])}" cy="${Y(k[3])}" r="27" fill="${i?'#173f34':'#b5543c'}" stroke="#fff" stroke-width="5"/><text x="${X(k[2])}" y="${Y(k[3])+10}" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">${i+1}</text></g>`).join('')}</svg><div><div id="pl"></div><div class="tabs">${K.map((k,i)=>`<button data-i="${i}">${i+1}. ${k[0]}</button>`).join('')}</div><p class="src">Schematische kaart, de plekken staan er bij benadering op. In de echte versie komen alle zeventien plekken van het huidige scherm, met wandel- en fietsroutes.</p></div></div>`;
+ const show=i=>{const k=K[i];$$('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$$('.hot .d').forEach((c,j)=>c.setAttribute('stroke',i===j?'#d8a53a':'#fff'));
+ $('#pl').innerHTML=`<p class="src">${k[1]}</p><h2>${k[0]}</h2>${body(k[4])}${k[5]?`<button class="btn" id="up">Lees verder boven: ${S.find(s=>s[1]===k[5])[2]}</button>`:''}`;if(k[5])$('#up').onclick=()=>go(k[5])};
+ $$('[data-i]').forEach(e=>{e.onclick=()=>show(+e.dataset.i);if(e.tagName==='g')e.onkeydown=x=>{if(x.key==='Enter')show(+e.dataset.i)}});
+ const n=K.findIndex(k=>k[0]===plek);plek='';show(n<0?0:n);
+},
+nu(){m.innerHTML=head('nu')+`<article class="story" style="margin-top:18px"><div>${pic('sneeuw','#cfe2ea')}<h2 style="margin-top:20px">Het Leudal in de sneeuw</h2>${body(['Winterfoto\'s uit het Leudal, met kleine kerstversieringen in de vitrine.','Bij iedere nieuwe tentoonstelling zet een vrijwilliger hier een titel, een korte tekst en een map met foto\'s neer. Meer is er niet voor nodig.'])}</div><aside><div class="todo">Hier komen de sneeuwfoto\'s. Bezoekers schuiven ze over het scherm, maken ze groter en lezen wie ze maakte.</div></aside></article>`}
+};
+let plek='';
+function tabs(v,o){m.innerHTML=head(v)+`<div class="tabs">${Object.keys(o).map(k=>`<button>${k}</button>`).join('')}</div><section id="pane"></section>`;
+ const bs=$$('.tabs button'),f=i=>{stop();stop=()=>{};bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const p=$('#pane');p.innerHTML='';Object.values(o)[i](p)};bs.forEach((b,i)=>b.onclick=()=>f(i));f(0)}
+function cards(el,a){el.innerHTML=`<div class="grid">${a.map(x=>card(x[0],x[1],x[2],x[4])).join('')}</div>`;$$('.card',el).forEach((c,i)=>c.onclick=()=>{const x=a[i];openCard(x[0],x[1],x[2],x[3],x[4])})}
+const shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function memory(el){
+ const A=[['helm','Romeinse helm: het teken van de Romeinen op de plattegrond.'],['dakpan','Dakpan met stempel PVF: helemaal uit Noord-Frankrijk.'],['munt','Lambertusgoudgulden: goud van rond 1500.'],['aambeeld','Aambeeld: het hart van iedere smederij.'],['kruik','Kruik: het model veranderde eeuwenlang nauwelijks.'],['bij','Bijenkorf: zo hield men vroeger bijen.'],['kandelaar','Kandelaar: van glas, en heel zeldzaam.'],['schild','Schutterszilver: voor de koning van de schutterij.']];
+ let open=[],turn=0,sc=[0,0],lock=0,n=0,al=1;stop=()=>{al=0};
+ el.innerHTML=`<div class="bar"><strong class="p">Speler 1: 0</strong><strong class="p">Speler 2: 0</strong><span class="say" aria-live="polite">Zoek twee dezelfde voorwerpen uit het museum.</span><button class="btn alt" id="nw">Opnieuw</button></div><div class="mem">${shuf([...A.keys(),...A.keys()]).map(i=>`<button class="mc" data-i="${i}" aria-label="Kaart"><span class="q">L</span></button>`).join('')}</div>`;
+ const say=$('.say',el),ps=$$('.p',el),upd=()=>ps.forEach((p,i)=>{p.textContent=`Speler ${i+1}: ${sc[i]}`;p.classList.toggle('turn',i===turn)});upd();
+ $('#nw',el).onclick=()=>{stop();memory(el)};
+ $$('.mc',el).forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('o')||c.classList.contains('f'))return;c.classList.add('o');c.innerHTML=ic(A[c.dataset.i][0]);open.push(c);if(open.length<2)return;
+  const [a,b]=open;open=[];
+  if(a.dataset.i===b.dataset.i){[a,b].forEach(x=>x.className='mc f');sc[turn]++;n++;say.textContent=A[a.dataset.i][1];upd();if(n===8)say.textContent+=sc[0]===sc[1]?' Gelijkspel!':` Speler ${sc[0]>sc[1]?1:2} wint!`}
+  else{lock=1;setTimeout(()=>{if(!al)return;[a,b].forEach(x=>{x.classList.remove('o');x.innerHTML='<span class="q">L</span>'});lock=0;turn^=1;upd()},1000)}});
+}
+function match(el){
+ const A=shuf([['Bijenhouder','Bijenkorf'],['Schapenhoeder','Herdersstaf'],['Vlasbewerker','Hekel'],['Boer','Zeis'],['Veehouder','Melkemmer'],['Visser','Fuik'],['Wever','Schietspoel'],['Smid','Aambeeld'],['Houtbewerker','Schaaf'],['Klompenmaker','Lepelboor'],['Molenaar','Molensteen']]).slice(0,5);
+ let s={},n=0;const col=k=>shuf([...A.keys()]).map(i=>`<button data-k="${k}" data-i="${i}">${A[i][k]}</button>`).join('');
+ el.innerHTML=`<div class="bar"><span class="say" aria-live="polite">Tik een ambacht aan en dan het gereedschap dat erbij hoort.</span><button class="btn alt" id="nw">Vijf andere</button></div><div class="match"><div>${col(0)}</div><div>${col(1)}</div></div><p class="src">In de vitrines liggen elf ambachten. In de echte versie ziet U hier de voorwerpen zelf.</p>`;
+ $('#nw',el).onclick=()=>match(el);const say=$('.say',el);
+ $$('.match button',el).forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;const k=b.dataset.k;if(s[k])s[k].classList.remove('sel');s[k]=b;b.classList.add('sel');if(!s[0]||!s[1])return;
+  const [x,y]=[s[0],s[1]];s={};x.classList.remove('sel');y.classList.remove('sel');
+  if(x.dataset.i===y.dataset.i){x.classList.add('ok');y.classList.add('ok');n++;say.textContent=n===5?'Alle vijf goed. U kunt zo aan de slag!':`Goed. ${A[x.dataset.i][0]} en ${A[x.dataset.i][1].toLowerCase()} horen bij elkaar.`}else say.textContent='Die twee horen niet bij elkaar. Probeer het nog eens.'});
+}
+const LAND='url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" preserveAspectRatio="none"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#7fb9d6"/><stop offset="1" stop-color="#f4e3b8"/></linearGradient></defs><rect width="900" height="600" fill="url(#a)"/><circle cx="720" cy="110" r="52" fill="#fbe08a"/><path d="M0 330Q200 230 430 310T900 270V600H0z" fill="#7da36b"/><path d="M0 410Q250 330 520 410T900 370V600H0z" fill="#4f8050"/><path d="M560 600Q480 500 610 450T560 385" stroke="#8cc3d8" stroke-width="54" fill="none"/><rect x="250" y="250" width="190" height="165" fill="#b5694c"/><path d="M230 255L345 165l115 90z" fill="#71382e"/><rect x="325" y="340" width="42" height="75" fill="#432a22"/><g fill="#f6e4b6"><rect x="275" y="285" width="32" height="38"/><rect x="385" y="285" width="32" height="38"/></g><g fill="none" stroke="#33231c" stroke-width="9"><circle cx="478" cy="372" r="58"/><path d="M478 314v116M420 372h116M437 331l82 82M519 331l-82 82"/></g><g fill="#2c5a3a"><path d="M90 440L150 230l60 210zM20 470L70 290l52 180zM740 420L800 200l62 220zM680 450l46-150 48 150z"/></g><g fill="#a6599a"><circle cx="110" cy="540" r="13"/><circle cx="190" cy="520" r="11"/><circle cx="270" cy="555" r="14"/><circle cx="380" cy="530" r="11"/><circle cx="730" cy="530" r="14"/><circle cx="820" cy="555" r="12"/></g></svg>`)+'")';
+function puzzel(el,c=3,r=2){
+ const N=c*r;let o=shuf([...Array(N).keys()]),s=-1;if(o.every((v,i)=>v===i))o.reverse();
+ el.innerHTML=`<div class="bar"><span class="say" aria-live="polite">Tik twee stukken aan om ze te verwisselen.</span>${[['Klein',3,2],['Middel',4,3],['Groot',6,4]].map(x=>`<button class="btn ${x[1]===c?'':'alt'}" data-c="${x[1]}" data-r="${x[2]}">${x[0]}</button>`).join('')}</div><div class="puz" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr)"></div>`;
+ $$('[data-c]',el).forEach(b=>b.onclick=()=>puzzel(el,+b.dataset.c,+b.dataset.r));const z=$('.puz',el);
+ const draw=()=>{z.innerHTML=o.map((v,i)=>`<button aria-label="Stuk ${i+1}" class="${i===s?'sel':''}" style='background-image:${LAND};background-size:${c*100}% ${r*100}%;background-position:${v%c/(c-1)*100}% ${(v/c|0)/(r-1)*100}%'></button>`).join('');
+  $$('button',z).forEach((b,i)=>b.onclick=()=>{if(s<0)s=i;else{[o[s],o[i]]=[o[i],o[s]];s=-1}draw();if(o.every((v,j)=>v===j)){z.style.gap=0;$('.say',el).textContent='Klaar! In de echte versie leest U nu het verhaal van deze plek.'}})};draw();
+}
+function teken(el){
+ const C=['#17302f','#b5543c','#d8a53a','#2f6b3a','#2f7f96','#7d5a8c'];let col=C[1];
+ el.innerHTML=`<div class="bar">${C.map(c=>`<button class="sw" style="background:${c}" aria-label="Kleur" data-c="${c}"></button>`).join('')}<span class="say">Teken met meer vingers tegelijk.</span><button class="btn alt" id="w">Wissen</button></div><canvas></canvas>`;
+ const cv=$('canvas',el),x=cv.getContext('2d');const start=()=>{const b=cv.getBoundingClientRect(),q=devicePixelRatio||1;cv.width=b.width*q;cv.height=b.height*q;x.scale(q,q);x.strokeStyle='#17302f';x.lineWidth=2;x.lineJoin=x.lineCap='round';const k=Math.min(b.width,b.height)/74;x.save();x.translate(b.width/2-32*k,b.height/2-32*k);x.scale(k,k);x.lineWidth=1;const p=new DOMParser().parseFromString(ic('helm'),'text/html');$$('path',p).forEach(e=>x.stroke(new Path2D(e.getAttribute('d'))));x.restore()};start();
+ const sel=()=>$$('.sw',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===col));sel();$$('.sw',el).forEach(b=>b.onclick=()=>{col=b.dataset.c;sel()});$('#w',el).onclick=start;
+ const p={};cv.onpointerdown=e=>{p[e.pointerId]=[e.offsetX,e.offsetY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{const a=p[e.pointerId];if(!a)return;x.strokeStyle=col;x.lineWidth=11;x.beginPath();x.moveTo(...a);x.lineTo(e.offsetX,e.offsetY);x.stroke();p[e.pointerId]=[e.offsetX,e.offsetY]};cv.onpointerup=cv.onpointercancel=e=>delete p[e.pointerId];
+}
+function route(){stop();stop=()=>{};if(d.open)d.close();const v=location.hash.slice(1);const h=!R[v]||v==='home';$('#back').hidden=h;R[h?'home':v]();scrollTo(0,0)}
+$('#back').onclick=()=>go('home');addEventListener('hashchange',route);route();
+// Rusttijd telt vanaf de LAATSTE aanraking
+let a,b;const idle=$('#idle');function rust(){clearTimeout(a);clearTimeout(b);idle.classList.remove('on');a=setTimeout(()=>{if(!$('#back').hidden||d.open){if(d.open)d.close();idle.classList.add('on');b=setTimeout(()=>{idle.classList.remove('on');go('home')},15000)}},120000)}
+['pointerdown','pointermove','wheel','keydown','scroll'].forEach(e=>addEventListener(e,rust,{passive:true,capture:true}));rust();
+</script>
+</body>
+</html>
