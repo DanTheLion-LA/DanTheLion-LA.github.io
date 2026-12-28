@@ -19,17 +19,17 @@ The Lions Alliance is Daniel van Leeuwen's creative experience studio. It speaks
 
 ## Positioning
 
-Everything is built for one specific place and its archive, by the studio that designs, writes, builds and installs it. The proof is physical and local: the Medelotapps touch table and the Jan Truijen portrait running at Museum Medelo in Meijel, a real brass Skeleton Key, and VRVoyage live in Amsterdam.
+Everything is built for one specific place and its archive, by the studio that designs, writes, builds and installs it. The proof is physical and local: the Story table and the Jan Truijen portrait running at Museum Medelo in Meijel, a real brass Skeleton Key, and VRVoyage live in Amsterdam.
 
 ## Operating Context
 
 - Astro static site (`Website/`), deployed to GitHub Pages on push to `main`.
 - Business pages are bilingual: EN at `/…/` and NL at `/…/nl/` (see `Website/CLAUDE.md`). Dutch uses formal `u`.
-- `/touchscreens/` embeds a playable Medelotapps demo (generated, never hand-edited).
+- `/touchscreens/` embeds a playable general Verhalentafel demo (`public/verhalentafel-demo/`).
 
 ## Capabilities and Constraints
 
-- Products: Medelotapps / Touch Station (live, from €1.700), Brief aan Jan Truijen (released; in use at Museum Medelo since December 2026), Puzzle Quests (Skeleton Key in build & testing; Living Chronicle, Puzzle Lantern planned), Immersive Worlds (VRVoyage live, Unreal proof of concept).
+- Products: Verhalentafel / Story table, hardware and software (called Medelotapps only at Museum Medelo; live, from €1.700), Brief aan Jan Truijen (released; in use at Museum Medelo since December 2026), Puzzle Quests (Skeleton Key in build & testing; Living Chronicle, Puzzle Lantern planned), Immersive Worlds (VRVoyage live, Unreal proof of concept).
 - Side products: WeddingCamBox and ShutterShare (event photography).
 - KvK 42062105 must be in the footer of every page.
 
