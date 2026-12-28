@@ -108,7 +108,7 @@ const self = u('https://thelionsalliance.com/', 'https://thelionsalliance.com/nl
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.desc} />
     <meta property="og:url" content={self} />
-    <meta property="og:image" content="https://thelionsalliance.com/images/drawn/og.jpg" />
+    <meta property="og:image" content="https://thelionsalliance.com/images/drawn/og.jpg?v=2" />
     <HallHead />
   </head>
   <body class="tla-page home">
@@ -116,8 +116,8 @@ const self = u('https://thelionsalliance.com/', 'https://thelionsalliance.com/nl
       <!-- The workshop. The still drawing shows at once, and stays if the 3D scene can't run. -->
       <div class="scene" id="scene">
         <picture class="scene__still">
-          <source media="(max-aspect-ratio: 4/5)" srcset="/images/drawn/scene-tall.webp" />
-          <img src="/images/drawn/scene-wide.webp" alt="" width="2000" height="1120" fetchpriority="high" />
+          <source media="(max-aspect-ratio: 4/5)" srcset="/images/drawn/scene-tall.webp?v=2" />
+          <img src="/images/drawn/scene-wide.webp?v=2" alt="" width="2000" height="1120" fetchpriority="high" />
         </picture>
         <canvas id="c" role="img" aria-label={L('A drawn workshop beside an Amsterdam canal', 'Een getekende werkplaats aan een Amsterdamse gracht')}></canvas>
         <header class="home__title slip">

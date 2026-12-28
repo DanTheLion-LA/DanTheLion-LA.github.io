@@ -5,7 +5,7 @@ const { path, lang, lazy = false } = Astro.props;
 const p = PLATES[path];
 ---
 <div class:list={['plate', { 'plate--contact': path === '/contact/' }]}>
-  <img src={`/images/drawn/${p.src}.webp`} alt={p.alt[lang]} width={p.w} height={p.h} style={`--at:${p.focus ?? '50% 50%'}`} fetchpriority={lazy ? undefined : 'high'} loading={lazy ? 'lazy' : undefined} />
+  <img src={`/images/drawn/${p.src}.webp?v=2`} alt={p.alt[lang]} width={p.w} height={p.h} style={`--at:${p.focus ?? '50% 50%'}`} fetchpriority={lazy ? undefined : 'high'} loading={lazy ? 'lazy' : undefined} />
   {p.notes.length > 0 && (
     <div class="plate__notes">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
