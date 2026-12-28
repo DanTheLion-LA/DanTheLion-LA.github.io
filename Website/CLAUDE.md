@@ -19,6 +19,8 @@ The TLA business pages below have Dutch mirrors at sibling `/nl/` paths:
 
 **Design system:** a portfolio of drawings, see `DESIGN.md`; product facts: `PRODUCT.md`. Every business page imports `src/styles/drawn.css` and uses `src/components/drawn/` (`HallHead`, `Nav`, `Footer` with the KvK number, `CataloguePage`, `Plate`). General product names and the red notes in the page drawings: `plates.ts`, both languages side by side. No kickers above headings, no centred section headers, no new colours.
 
+**The contact page** works the same way: every word in both languages is in `src/components/drawn/ContactForm.astro` (the typewriter itself: `src/scene/typewriter.js`, sounds in `public/sounds/typewriter/`).
+
 **The homepage scene:** `src/scene/` (`drawn.js` 3D, `spots.js` labels and small sheets in both languages, `paper.js` the sheet that grows into a page). The model is built in `../../scene-prototype` (`build-drawn.bat`); then run `npm run scene` to copy it here. Pages opened in the growing sheet have their scripts re-run: page scripts must find their elements on load and use `document.querySelector('.paper') ?? window` for scrolling. Names in `plates.ts` and `spots.js` must match.
 
 **Rule: any edit to one of these pages must update the matching pair.** When adding a new section, paragraph, badge, FAQ item, nav link, footer link, or content tweak to an English page, write the equivalent in the Dutch mirror in the same commit. Same for the other direction.

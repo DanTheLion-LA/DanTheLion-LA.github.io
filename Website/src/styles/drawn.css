@@ -551,3 +551,80 @@ details[open].ts-breakdown summary::after, details[open].ts-cost summary::after 
 .tla-section-header p { max-width: 38em; }
 .tla-page .tla-form__success p { color: var(--ink-body); }
 .tla-page .tla-contactpage__aside h2 { font-size: 1.5rem; }
+
+/* ── The typewriter on the contact page ── drawn in src/scene/typewriter.js */
+.tla-contactpage__aside { grid-column: 1; grid-row: 2; }
+.contact[data-mode="machine"] .only-form, .contact[data-mode="form"] .only-machine { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.letter-page { padding: 20px 0 var(--s8); }
+.tw__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 36px; align-items: baseline; }
+.tw__help:empty { display: none; }
+.tw__tools { grid-column: -2; display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: flex-end; }
+.tw-link { font: inherit; color: var(--red); background: none; border: 0; min-height: 44px; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.tw-link:hover { color: var(--red-deep); text-decoration-thickness: 2px; }
+.tw-link:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.tw__stage { position: relative; margin-top: 8px; cursor: text; touch-action: manipulation; }
+.tw__stage:not(.is-small) { aspect-ratio: 1168 / 612; max-height: max(400px, calc(100svh - 232px)); width: 100%; }
+.tw__stage:not(.is-small) svg { height: 100%; }
+.tw__stage svg { width: 100%; height: auto; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.tw__stage:not(.is-small) svg { -webkit-mask-image: linear-gradient(#0000, #000 7%), linear-gradient(90deg, #0000, #000 2.5%, #000 97.5%, #0000); -webkit-mask-composite: source-in; mask-image: linear-gradient(#0000, #000 7%), linear-gradient(90deg, #0000, #000 2.5%, #000 97.5%, #0000); mask-composite: intersect; }
+.tw-ink { font: 400 16px "Courier Prime", "Courier New", monospace; fill: #2a1f18; text-anchor: middle; }
+.tw-key { cursor: pointer; }
+.tw-cap { transition: transform 110ms var(--ease-out); }
+.tw-key.is-down .tw-cap, .tw-key:active .tw-cap { transform: translateY(6px); transition-duration: 25ms; }
+.tw-input { scroll-margin: 110px 0 calc(var(--keys, 0px) + 100px); position: absolute; width: 12px; height: 24px; padding: 0; border: 0; opacity: 0; resize: none; overflow: hidden; font-size: 16px; pointer-events: none; }
+.tw__stage::after { content: attr(data-hint); position: absolute; left: 50%; top: var(--hint, 34.5%); transform: rotate(-2deg); font: 400 1.6rem/1 var(--hand); color: var(--red); pointer-events: none; opacity: 0; transition: opacity 180ms; margin-left: 26px; }
+.tw__stage.is-small::after { left: 32px; top: 44px; margin: 0; }
+.tw__stage.is-empty:not(.is-on)::after { opacity: 1; }
+.tw__stage .tw-guide path { transition: fill 180ms; }
+.tw__stage.is-on .tw-guide path { fill: var(--red); }
+.tw-caret { opacity: 0; }
+.is-on .tw-caret { opacity: 1; animation: tw-blink 1.1s steps(1) infinite; }
+@keyframes tw-blink { 55% { opacity: 0; } }
+.tw__send { display: grid; justify-items: center; gap: 10px; margin-top: 10px; }
+.tw__send .tla-btn { min-width: min(320px, 100%); }
+.tw-swap { text-align: center; }
+.tw__bar { position: sticky; bottom: var(--keys, 0px); z-index: 2; display: grid; justify-items: center; padding: 14px 0; }
+.tw__bar .tla-btn { min-width: min(320px, 100%); box-shadow: 0 0 0 7px var(--paper); }
+.tw__bar .tla-form__error { min-height: 0; background: var(--paper); padding: 0 12px; font-size: 1rem; }
+.tw__bar .tla-form__error:not(:empty) { margin-bottom: 10px; }
+
+/* the letter's journey: typewriter and envelope share one place, src/scene/envelope.js moves them */
+.letter-page { overflow-x: clip; }
+.letter-page__inner { display: grid; }
+.letter-page__inner > .tw, .letter-page__inner > .env { grid-area: 1 / 1; min-width: 0; }
+.letter-page__inner > .sr-only { position: absolute; }
+.tw__help.is-sent { color: var(--ink); font-size: 1.1875rem; max-width: 38em; outline: 0; }
+.env { padding-top: clamp(24px, 8vh, 84px); }
+.env__card { position: relative; width: min(720px, 100%); height: 440px; margin-inline: auto; }
+.env__draw { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.env__draw path { vector-effect: non-scaling-stroke; }
+.env__draw .pen { fill: none; stroke: #3a281c; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.env__draw .pen--thin { stroke-width: .8; opacity: .6; }
+.env__flap .pen--thin { transform: translate(2px, 2.5px); }
+.env__slot { position: absolute; left: 8.4%; right: 8.4%; bottom: 5px; top: -2400px; overflow: hidden; pointer-events: none; }
+.env__sheet { position: absolute; top: 2400px; left: 0; right: 0; will-change: transform; }
+.env__sheet svg { width: 100%; height: auto; }
+.env__seal { position: absolute; left: 50%; top: 51.5%; width: 74px; height: 72px; margin: -36px 0 0 -37px; border-radius: 48% 52% 50% 50% / 52% 48% 53% 47%; background: radial-gradient(circle at 40% 34%, #b8402f, var(--red) 55%, var(--red-deep)); border: 1.8px solid #5d1a12; box-shadow: inset 0 0 0 7px #7f241966; display: grid; place-items: center; }
+.env__from { position: absolute; left: 30px; bottom: 20px; width: 300px; border: 0; min-width: 0; }
+.env__from legend { font: 400 1.5rem/1.1 var(--hand); color: var(--red); margin-bottom: 2px; }
+.env__from label { display: block; font-size: 1rem; line-height: 1.4; color: var(--ink-body); }
+.env__from input { display: block; width: 100%; height: 44px; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: none; font: 400 1.125rem/1.2 "Courier Prime", "Courier New", monospace; color: var(--ink); padding: 6px 2px; margin-bottom: 6px; }
+.env__from input:hover { background: #fffaf066; }
+.env__from input:focus { outline: 0; border-bottom-color: var(--red); box-shadow: 0 1.5px 0 var(--red); background: #fffaf099; }
+.env__from input[aria-invalid="true"] { border-bottom-color: var(--red); }
+.env__under { padding-top: 14px; }
+.env__under .tla-form__error { text-align: center; color: var(--red); font-size: 1rem; }
+@media (max-width: 640px) {
+  .env__card { height: 400px; }
+  .env__from { left: 18px; right: 18px; bottom: 14px; width: auto; }
+  .env__from input { font-size: 1.0625rem; }
+  .env__seal { transform-origin: center; width: 62px; height: 60px; margin: -30px 0 0 -31px; top: 47%; }
+  .env__draw { height: 100%; }
+}
+@media (max-width: 900px) {
+  .tla-contactpage__aside { grid-column: 1; grid-row: auto; }
+  .tw__top { grid-template-columns: minmax(0, 1fr); }
+  .tw__tools { grid-column: 1; justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .tw-cap { transition: none; } .is-on .tw-caret { animation: none; } }

@@ -1,11 +1,11 @@
 ---
 import { PLATES } from "./plates";
-interface Props { path: string; lang: 'en' | 'nl' }
-const { path, lang } = Astro.props;
+interface Props { path: string; lang: 'en' | 'nl'; lazy?: boolean }
+const { path, lang, lazy = false } = Astro.props;
 const p = PLATES[path];
 ---
 <div class:list={['plate', { 'plate--contact': path === '/contact/' }]}>
-  <img src={`/images/drawn/${p.src}.webp`} alt={p.alt[lang]} width={p.w} height={p.h} style={`--at:${p.focus ?? '50% 50%'}`} fetchpriority="high" />
+  <img src={`/images/drawn/${p.src}.webp`} alt={p.alt[lang]} width={p.w} height={p.h} style={`--at:${p.focus ?? '50% 50%'}`} fetchpriority={lazy ? undefined : 'high'} loading={lazy ? 'lazy' : undefined} />
   {p.notes.length > 0 && (
     <div class="plate__notes">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

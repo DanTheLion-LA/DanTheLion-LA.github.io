@@ -4,3 +4,4 @@
 @font-face { font-family: "La Belle Aurore"; font-style: normal; font-weight: 400; font-display: swap; src: url("@fontsource/la-belle-aurore/files/la-belle-aurore-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Spectral"; font-style: normal; font-weight: 400; font-display: swap; src: url("@fontsource/spectral/files/spectral-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Spectral"; font-style: normal; font-weight: 600; font-display: swap; src: url("@fontsource/spectral/files/spectral-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 400; font-display: swap; src: url("@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2") format("woff2"); }

@@ -1,0 +1,234 @@
+---
+// The contact page in both languages, in one of two forms, never both at once (data-mode on .contact):
+// "machine": write the letter on the typewriter, it is folded into an envelope, the sender goes on the front;
+// "form": the ordinary form, and all there is without JavaScript. The words move along when a visitor switches.
+import Plate from "./Plate.astro";
+interface Props { lang: 'en' | 'nl' }
+const { lang } = Astro.props;
+const L = (en: string, nl: string) => (lang === 'nl' ? nl : en);
+---
+<div class="contact" id="contactPage" data-mode="machine" lang={lang}>
+<noscript><style is:inline>.contact .only-form { display: block !important; } .contact .only-machine, .contact .tw-swap { display: none !important; }</style></noscript>
+<div class="only-form"><Plate path="/contact/" lang={lang} lazy /></div>
+<section class="tla-contactpage only-form">
+  <div class="tla-container tla-contactpage__inner">
+    <header class="tla-contactpage__intro tla-fade">
+      <h1 set:html={L(`Write to us`, `Schrijf ons`)}></h1>
+      <p>
+        <Fragment set:html={L(`Tell us about your museum, your event or your idea: a touch table, a talking portrait, a walking quest, cameras for your wedding, or something we haven&rsquo;t built yet. We reply within one or two working days.`, `Vertel ons over uw museum, uw evenement of uw idee: een touchtafel, een sprekend portret, een wandelquest, camera’s voor uw bruiloft, of iets wat wij nog niet gebouwd hebben. Wij reageren binnen een tot twee werkdagen.`)} />
+      </p>
+      <p class="tla-contactpage__direct">
+        <Fragment set:html={L(`You can also reach us directly at <a href="mailto:hello@thelionsalliance.com">hello@thelionsalliance.com</a>.`, `U kunt ons ook rechtstreeks bereiken op <a href="mailto:hello@thelionsalliance.com">hello@thelionsalliance.com</a>.`)} />
+      </p>
+    </header>
+
+    <div class="tla-contactpage__card tla-fade tla-d1">
+      <form class="tla-form" id="contactForm" novalidate>
+        <div class="tla-form__row">
+          <div class="tla-form__group">
+            <label for="cName" set:html={L(`Your name`, `Uw naam`)}></label>
+            <input type="text" id="cName" name="name" autocomplete="name" placeholder={L(`e.g. Anna van der Meer`, `bijv. Anna van der Meer`)} required />
+            <span class="tla-form__error" id="nameError"></span>
+          </div>
+          <div class="tla-form__group">
+            <label for="cEmail" set:html={L(`Email address`, `E-mailadres`)}></label>
+            <input type="email" id="cEmail" name="email" autocomplete="email" placeholder={L(`anna@example.com`, `anna@voorbeeld.nl`)} required />
+            <span class="tla-form__error" id="emailError"></span>
+          </div>
+        </div>
+
+        <div class="tla-form__group">
+          <label for="cTopic" set:html={L(`What&rsquo;s your question about?`, `Waar gaat uw vraag over?`)}></label>
+          <select id="cTopic" name="topic">
+            <option value="Touch Station / Medelotapps" set:html={L(`Story table: touchscreens for your museum`, `Verhalentafel: touchscreens voor uw museum`)}></option>
+            <option value="Puzzle Quests — museum / heritage venue" set:html={L(`Puzzle trail: museum or heritage venue`, `Puzzelspeurtocht: museum of erfgoedlocatie`)}></option>
+            <option value="WeddingCamBox / ShutterShare booking" set:html={L(`WeddingCamBox or ShutterShare booking`, `WeddingCamBox- of ShutterShare-boeking`)}></option>
+            <option value="Studio collaboration / partnership" set:html={L(`Studio collaboration or partnership`, `Studio-samenwerking of partnerschap`)}></option>
+            <option value="Brief aan Jan Truijen" set:html={L(`Talking painting: Brief aan Jan Truijen`, `Pratend schilderij: Brief aan Jan Truijen`)}></option>
+            <option value="Immersive Worlds" set:html={L(`VR canal tour: Immersive Worlds`, `VR-rondvaart: Immersive Worlds`)}></option>
+            <option value="Press / media" set:html={L(`Press or media`, `Pers of media`)}></option>
+            <option value="General question" set:html={L(`General question`, `Algemene vraag`)}></option>
+            <option value="Other" set:html={L(`Something else`, `Iets anders`)}></option>
+          </select>
+        </div>
+
+        <div class="tla-form__group">
+          <label for="cMessage" set:html={L(`Your message`, `Uw bericht`)}></label>
+          <textarea id="cMessage" name="message" rows="6" placeholder={L(`Tell us what you have in mind…`, `Vertel ons wat u in gedachten heeft…`)} required></textarea>
+          <span class="tla-form__error" id="msgError"></span>
+        </div>
+
+        <button type="submit" class="tla-btn tla-btn--full" id="submitBtn" set:html={L(`Send message`, `Verstuur bericht`)}></button>
+        <p class="tw-swap" id="toMachine"><button type="button" class="tw-link">{L('Write a letter on the typewriter instead', 'Liever een brief typen op de typemachine')}</button></p>
+      </form>
+
+      <div class="tla-form__success" id="formSuccess">
+        <h2 set:html={L(`Message sent`, `Bericht verstuurd`)}></h2>
+        <p set:html={L(`Thank you for reaching out. We&rsquo;ll get back to you within one or two business days. A confirmation has been sent to your email.`, `Dank voor uw bericht. Wij reageren binnen een tot twee werkdagen. Een bevestiging is verzonden naar uw e-mailadres.`)}></p>
+        <a href={L(`/`, `/nl/`)} class="tla-form__success-link" set:html={L(`Back to the studio`, `Terug naar de studio`)}></a>
+      </div>
+    </div>
+
+    <aside class="tla-contactpage__aside tla-fade tla-d2">
+      <h2 set:html={L(`Other ways to reach us`, `Andere manieren om ons te bereiken`)}></h2>
+      <ul class="tla-contactpage__channels">
+        <li>
+          <span class="tla-contactpage__channel-label" set:html={L(`Studio email`, `Studio-e-mail`)}></span>
+          <a href="mailto:hello@thelionsalliance.com">hello@thelionsalliance.com</a>
+        </li>
+        <li>
+          <span class="tla-contactpage__channel-label" set:html={L(`WeddingCamBox bookings`, `WeddingCamBox boekingen`)}></span>
+          <a href="https://weddingcambox.nl" target="_blank" rel="noopener">weddingcambox.nl</a>
+        </li>
+        <li>
+          <span class="tla-contactpage__channel-label" set:html={L(`ShutterShare events`, `ShutterShare evenementen`)}></span>
+          <a href="https://shuttershare.nl" target="_blank" rel="noopener">shuttershare.nl</a>
+        </li>
+        <li>
+          <span class="tla-contactpage__channel-label" set:html={L(`Puzzle trail &middot; pilot venue`, `Puzzelspeurtocht &middot; pilotlocatie`)}></span>
+          <span class="tla-contactpage__channel-text">Museum Medelo, Tomveld 2, Meijel</span>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="letter-page only-machine">
+  <div class="tla-container letter-page__inner">
+    <h1 class="sr-only">{L('Write us a letter', 'Schrijf ons een brief')}</h1>
+
+    <div class="tw" id="typewriter">
+      <header class="tw__top">
+        <p class="tw__help" id="twHelp" tabindex="-1"></p>
+        <div class="tw__tools">
+          <button type="button" class="tw-link" id="twSound" aria-pressed="false">{L('Sound on', 'Geluid aan')}</button>
+          <button type="button" class="tw-link" id="twBack" hidden>{L('Fetch the last page back', 'Vorig vel terughalen')}</button>
+          <button type="button" class="tw-link" id="twNew">{L('Start a new page', 'Nieuw vel papier')}</button>
+        </div>
+      </header>
+      <div class="tw__stage" id="twStage" data-sent={L('Your letter is on its way!', 'Uw brief is onderweg!')} data-hint={L('Click and start typing', 'Klik en begin te typen')} data-label={L('Your message, on the typewriter. Backspace moves back without erasing. An ordinary form is available below.', 'Uw bericht, op de typemachine. Backspace gaat een plaats terug zonder te wissen. Onderaan kunt u een gewoon formulier kiezen.')}></div>
+      <div class="tw__bar">
+        <p class="tla-form__error" id="twError" role="alert"></p>
+        <button type="button" class="tla-btn" id="twFold">{L('Send the letter', 'Verstuur de brief')}</button>
+      </div>
+      <p class="tw-swap"><button type="button" class="tw-link" id="toPlain">{L('Use an ordinary form', 'Liever een gewoon formulier')}</button></p>
+    </div>
+
+    <form class="env" id="letterForm" novalidate inert style="visibility:hidden">
+      <div class="env__card">
+        <svg class="env__draw" viewBox="0 0 720 440" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="envPaper" width="512" height="512" patternUnits="userSpaceOnUse"><rect width="512" height="512" fill="#ecd9ae" /><image href="/images/drawn/paper.webp" width="512" height="512" opacity=".5" style="mix-blend-mode:multiply" /></pattern>
+            <filter id="envWash" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="5" seed="11" /><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .33  0 0 0 0 .16  1.7 0 0 0 -.72" /><feComposite operator="in" in2="SourceGraphic" /></filter>
+            <linearGradient id="envDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7148" /><stop offset="1" stop-color="#b8996a" /></linearGradient>
+          </defs>
+          <path d="M4 5Q360 1 716 5L717 436Q360 440 3 436Z" fill="url(#envDeep)" stroke="#3a281c" stroke-width="1.6" />
+          <g class="env__flap" data-side="open"><path fill="url(#envPaper)" /><path fill="#6b4a26" opacity=".2" /><path class="pen" /><path class="pen pen--thin" /></g>
+        </svg>
+        <div class="env__slot" aria-hidden="true"><div class="env__sheet"></div></div>
+        <svg class="env__draw" viewBox="0 0 720 440" preserveAspectRatio="none" aria-hidden="true">
+          <g class="env__pocket">
+            <path d="M4 5C130 72 262 150 330 186Q360 201 390 186C458 150 590 72 716 5C719 150 715 300 717 436C480 440 240 434 3 437C5 290 1 140 4 5Z" fill="url(#envPaper)" />
+            <path d="M4 5C130 72 262 150 330 186Q360 201 390 186C458 150 590 72 716 5L717 436L3 437Z" fill="#fff" filter="url(#envWash)" opacity=".34" />
+            <path class="pen" d="M4 5C130 72 262 150 330 186Q360 201 390 186C458 150 590 72 716 5M716 4C719 150 715 300 717 437M719 436C480 440 240 434 1 437M3 438C5 290 1 140 4 3" />
+            <path class="pen pen--thin" d="M714 40C716 170 713 310 714 434M712 434C500 436 300 432 120 434" />
+          </g>
+          <path class="env__shadow" fill="#3a281c" transform="translate(0 9)" />
+          <g class="env__flap" data-side="shut"><path fill="url(#envPaper)" /><path fill="#fff3d2" opacity=".28" /><path class="pen" /><path class="pen pen--thin" /></g>
+        </svg>
+        <span class="env__seal" aria-hidden="true"><img src="/images/branding/lions-mark.svg" alt="" width="25" height="36" /></span>
+        <fieldset class="env__from">
+          <legend>{L('Return address', 'Afzender')}</legend>
+          <label for="eName">{L('Your name', 'Uw naam')}</label>
+          <input type="text" id="eName" name="name" autocomplete="name" required aria-describedby="eError" />
+          <label for="eEmail">{L('Your email address', 'Uw e-mailadres')}</label>
+          <input type="email" id="eEmail" name="email" autocomplete="email" required aria-describedby="eError" />
+        </fieldset>
+      </div>
+      <div class="env__under">
+        <p class="tla-form__error" id="eError" role="alert"></p>
+        <div class="tw__send">
+          <button type="submit" class="tla-btn" id="eSend">{L('Send the letter', 'Verstuur de brief')}</button>
+          <button type="button" class="tw-link" id="eReturn">{L('Back to the letter', 'Terug naar de brief')}</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+</div>
+
+<script>
+  import { typewriter } from '../../scene/typewriter.js';
+  import { envelope } from '../../scene/envelope.js';
+  const $ = (id: string) => document.getElementById(id) as any;
+  const root = $("contactPage") as HTMLElement | null;
+  if (root) {
+    const nl = root.lang === 'nl', L = (en: string, dutch: string) => (nl ? dutch : en), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stage = $('twStage'), message = $('cMessage'), letter = $('letterForm'), MAIL = '<a href="mailto:hello@thelionsalliance.com">hello@thelionsalliance.com</a>.';
+    const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} } };
+    const top = () => (root.closest('.paper') ?? window).scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    let machine: any = null;
+
+    // ── one of the two: the words, name and address come along when switching
+    const use = (mode: 'machine' | 'form') => {
+      root.dataset.mode = mode; const [from, to] = mode === 'form' ? ['e', 'c'] : ['c', 'e'];
+      for (const f of ['Name', 'Email']) if ($(from + f).value) $(to + f).value = $(from + f).value;
+      if (mode === 'form') { if (machine) message.value = machine.text(); return; }
+      machine ??= typewriter(stage, { label: stage.dataset.label, onchange: (s: any) => {
+        $('twBack').hidden = !s.kept; if (s.text) $('twHelp').textContent = '';
+        $('twError').textContent = s.full ? L('The page is full: this is the longest letter we can receive.', 'Het vel is vol: een langere brief kunnen wij niet ontvangen.') : '';
+      } });
+      if (message.value.trim() !== machine.text()) machine.load(message.value.trim());
+    };
+    $('toPlain').addEventListener('click', () => { use('form'); store.set('tla-plain-form', '1'); top(); $('cName').focus({ preventScroll: true }); });
+    $('toMachine').addEventListener('click', () => { store.set('tla-plain-form', ''); use('machine'); top(); machine.focus(); });
+    use(store.get('tla-plain-form') === '1' ? 'form' : 'machine');
+
+    // on phones the button stays above the on-screen keyboard
+    const view = window.visualViewport, lift = () => root.isConnected ? root.style.setProperty('--keys', Math.max(0, Math.round(innerHeight - view!.height - view!.offsetTop)) + 'px') : (view!.removeEventListener('resize', lift), view!.removeEventListener('scroll', lift));
+    if (view) { view.addEventListener('resize', lift); view.addEventListener('scroll', lift); }
+
+    $('twSound').addEventListener('click', () => { const on = !machine.sound.on; machine.sound.enable(on); $('twSound').setAttribute('aria-pressed', String(on)); $('twSound').textContent = on ? L('Sound off', 'Geluid uit') : L('Sound on', 'Geluid aan'); machine.focus(); });
+    $('twNew').addEventListener('click', () => machine.fresh());
+    $('twBack').addEventListener('click', () => machine.fresh(true));
+
+    // ── the letter goes into its envelope, and can still come out again
+    const post = envelope({ machine: $('typewriter'), form: letter, page: root }), pause = (ms: number) => new Promise((ok) => setTimeout(ok, still ? 0 : ms)); let moving = false;
+    $('twFold').addEventListener('click', async () => {
+      if (moving) return; if (!machine.text()) { $('twError').textContent = L('Type your letter first.', 'Typ eerst uw brief.'); return machine.focus(); }
+      moving = true; $('eError').textContent = ''; const picture = machine.picture(); top(); machine.leave(); await pause(460);
+      await post.close(picture, () => { if (still) return; setTimeout(() => machine.sound.play('paper', .7), 1080); setTimeout(() => machine.sound.key(.9, .55), 2320); });
+      moving = false; $('eName').focus({ preventScroll: true });
+    });
+    $('eReturn').addEventListener('click', async () => { if (moving || $('eSend').disabled) return; moving = true; await post.open(); machine.comeback(); moving = false; });
+
+    letter.addEventListener('input', () => { $('eError').textContent = ''; for (const id of ['eName', 'eEmail']) $(id).removeAttribute('aria-invalid'); });
+
+    // ── sending, the same for both
+    const check = (p: string) => {
+      const wrong = (id: string, bad: boolean, words: string) => { const f = $(p + id); if (p === 'c') $(id.toLowerCase() + 'Error').textContent = bad ? words : ''; if (bad) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); return bad ? f : null; };
+      if (p === 'e') $('eError').textContent = !$('eName').value.trim() ? L('Please add your name.', 'Vul uw naam nog in.') : L('Please add a valid email address, so we can write back.', 'Vul een geldig e-mailadres in, dan kunnen wij u terugschrijven.');
+      return [wrong('Name', !$(p + 'Name').value.trim(), L('Please enter your name.', 'Vul uw naam in.')), wrong('Email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($(p + 'Email').value.trim()), L('Please enter a valid email address.', 'Vul een geldig e-mailadres in.'))].find(Boolean);
+    };
+    const send = async (p: string, topic: string, text: string, btn: HTMLButtonElement, error: HTMLElement) => {
+      const words = btn.textContent; btn.disabled = true; btn.textContent = L('Sending\u2026', 'Versturen\u2026'); error.textContent = '';
+      try {
+        const res = await fetch('https://api.weddingcambox.nl/api/tla/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: $(p + 'Name').value.trim(), email: $(p + 'Email').value.trim(), topic, message: text }) });
+        if (!res.ok) throw new Error('Server error'); return true;
+      } catch { btn.disabled = false; btn.textContent = words; error.innerHTML = L('Something went wrong. Your message is still here. Please try again, or email us at ', 'Er ging iets mis. Uw bericht is er nog. Probeer het opnieuw of mail ons op ') + MAIL; return false; }
+    };
+    letter.addEventListener('submit', async (e: Event) => {
+      e.preventDefault(); if (moving || $('eSend').disabled) return; const first = check('e'); if (first) return first.focus();
+      if (!await send('e', 'Letter from the typewriter', machine.text(), $('eSend'), $('eError'))) return;
+      $('eSend').disabled = false; $('eSend').textContent = L('Send the letter', 'Verstuur de brief'); moving = true;
+      machine.blank(); stage.dataset.hint = stage.dataset.sent; $('twHelp').textContent = L('Your letter is on its way. We reply within one or two working days, and a confirmation is on its way to your email address.', 'Uw brief is onderweg. Wij reageren binnen een tot twee werkdagen; een bevestiging is onderweg naar uw e-mailadres.'); $('twHelp').classList.add('is-sent');
+      machine.sound.play('paper', .6); await post.send(); moving = false; $('twHelp').focus({ preventScroll: true });
+    });
+    $('contactForm').addEventListener('submit', async (e: Event) => {
+      e.preventDefault(); if ($('submitBtn').disabled) return; const text = message.value.trim(); let first = check('c');
+      $('msgError').textContent = text ? '' : L('Please write a message.', 'Schrijf een bericht.'); if (!text) first ??= message; if (first) return first.focus();
+      if (!await send('c', $('cTopic').value, text, $('submitBtn'), $('msgError'))) return;
+      $('contactForm').classList.add('hidden'); const done = $('formSuccess'); done.classList.add('visible'); done.tabIndex = -1; done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' });
+    });
+  }
+</script>

@@ -57,6 +57,20 @@ The one big movement: the small paper sheet in the workshop grows until it is th
 | Closing letter by the canal | `.shore` + `.letter` |
 | Styles | `src/styles/drawn.css` |
 
+## The contact page
+
+Two forms, never both at once (`src/components/drawn/ContactForm.astro`, both languages). **Typewriter** (the default): only the
+machine, no opening drawing and no "Schrijf ons" text. The visitor writes; the page leaves at the top, the
+typewriter goes out to the right, an open envelope comes in from the left, the typed page slides into it from above, the flap
+closes and is sealed. Name and email go bottom left on the back, as the return address. Sending: the envelope flies out to the
+right and the typewriter returns from the left with a clean page. It is one timeline (`src/scene/envelope.js`), played backwards
+for "Back to the letter". **Ordinary form**: the page with
+drawing, text and fields; one click away, and all there is without JavaScript. Words, name and email move along when switching.
+
+The machine (`src/scene/typewriter.js`): backspace never erases, it moves back and the visitor types over it. What is sent is the
+last letter struck in each place, without words crossed out with x's. Sound is off until asked for. Under 700 px only the paper is
+shown. The send button is always in view. "New page" stays at the top, far from the red button, and can be undone.
+
 ## Motion
 
 One authored moment: the sheet (950 ms open, 800 ms close). Around it only feedback on links and buttons, and the life

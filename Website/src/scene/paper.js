@@ -22,7 +22,7 @@ async function fill(el, path) {
   const doc = await parse(path);
   for (const link of doc.querySelectorAll('head link[rel="stylesheet"]')) if (!document.querySelector(`link[href="${link.getAttribute('href')}"]`)) await new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = link.getAttribute('href'); l.onload = l.onerror = ok; document.head.append(l); });
   for (const st of doc.querySelectorAll('head style')) if (![...document.querySelectorAll('head style')].some(o => o.textContent === st.textContent)) document.head.append(document.importNode(st, true));
-  const scripts = [...doc.querySelectorAll('script[type="module"]')]; doc.querySelectorAll('script, .hall-skip').forEach(s => s.remove());
+  const scripts = [...doc.querySelectorAll('script[type="module"]')]; doc.querySelectorAll('script, noscript, .hall-skip').forEach(s => s.remove());
   el.replaceChildren(...[...doc.body.children].map(n => document.importNode(n, true))); el.scrollTop = 0; el.dataset.path = path;
   document.title = doc.title; el.setAttribute('aria-label', doc.title); runs++;
   return () => { for (const s of scripts) { const n = document.createElement('script'), src = s.getAttribute('src'); n.type = 'module'; if (src) n.src = src + (src.includes('?') ? '&' : '?') + 'v=' + runs; else n.textContent = s.textContent + `\n//${runs}`; el.append(n); } };
