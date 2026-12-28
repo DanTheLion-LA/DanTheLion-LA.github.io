@@ -195,7 +195,7 @@ const compareMoney = [
 ];
 
 const services = [
-  { name: "Story table software licence", what: "Per-site licence to the platform and the pre-built apps, brand application, a configured components.json, the kiosk image and a content-authoring handover. The first machine is included.", price: "&euro; 1,250" },
+  { name: "LionTap software licence", what: "Per-site licence to the platform and the pre-built apps, brand application, a configured components.json, the kiosk image and a content-authoring handover. The first machine is included.", price: "&euro; 1,250" },
   { name: "Starter licence", what: "The same platform running one app, which you author yourself. Instap only. Upgrading within twelve months credits it in full against the licence above.", price: "&euro; 750" },
   { name: "Additional machine", what: "Every further screen at the same site. No second licence, no repeat engineering.", price: "&euro; 350" },
   { name: "Installation and commissioning", what: "On-site placement, configuration and volunteer handover, 8 hours. A capped figure, not a meter.", price: "&euro; 640" },
@@ -220,23 +220,23 @@ const faq = [
 
 /* Drawings per tier. Station has two: the standard floor stand and the optional lectern. */
 const art = {
-  instap: [{ src: "/images/touch-tafel/tier-instap.webp?v=3", alt: "Instap: a 21.5-inch touchscreen on a desk stand" }],
+  instap: [{ src: "/images/touch-tafel/tier-instap.webp?v=4", alt: "Instap: a 21.5-inch touchscreen on a desk stand" }],
   station: [
-    { src: "/images/touch-tafel/tier-station-1.webp?v=3", alt: "Station: a 27-inch touchscreen on a steel floor stand with a weighted foot plate", label: "Floor stand" },
-    { src: "/images/touch-tafel/tier-station-2.webp?v=3", alt: "Station in the optional custom lectern, screen set into a sloped top", label: "Lectern" },
+    { src: "/images/touch-tafel/tier-station-1.webp?v=4", alt: "Station: a 27-inch touchscreen on a steel floor stand with a weighted foot plate", label: "Floor stand" },
+    { src: "/images/touch-tafel/tier-station-2.webp?v=4", alt: "Station in the optional custom lectern, screen set into a sloped top", label: "Lectern" },
   ],
-  tafel: [{ src: "/images/touch-tafel/tier-tafel.webp?v=3", alt: "Tafel: a 43-inch screen set flush into an antique table under glass" }],
-  xl: [{ src: "/images/touch-tafel/tier-tafelxl.webp?v=3", alt: "Tafel XL: a 55-inch screen set into a 150 by 95 cm table" }],
+  tafel: [{ src: "/images/touch-tafel/tier-tafel.webp?v=4", alt: "Tafel: a 43-inch screen set flush into an antique table under glass" }],
+  xl: [{ src: "/images/touch-tafel/tier-tafelxl.webp?v=4", alt: "Tafel XL: a 55-inch screen set into a 150 by 95 cm table" }],
 };
 ---
 <CataloguePage
   lang="en"
   path="/touchscreens/"
-  title="Touch Station | The Lions Alliance"
+  title="LionTap, touchscreens for museums | The Lions Alliance"
   description="A pre-configured touchscreen station for museums and heritage venues: panel, mini PC, housing and a software licence. Four fixed tiers, from a single-app pilot to a 55&quot; 4K table."
   crumb="Touchscreen stations"
-  h1="Touch Station"
-  about="The Story table is a complete station: screen, mini PC, housing and our own software. It comes in four sizes, from a 21.5-inch screen to a 55-inch table, from &euro; 1,700 excl. VAT. Two are in use at Museum Medelo in Meijel: a touch table and a classroom board."
+  h1="Touchscreens for museums"
+  about="LionTap is a complete station: screen, mini PC, housing and our own software. It comes in four sizes, from a 21.5-inch screen to a 55-inch table, from &euro; 1,700 excl. VAT. Two are in use at Museum Medelo in Meijel: a touch table and a classroom board."
   lede="A touchscreen station for your museum, in four sizes. Not a bespoke project but four fixed configurations: we supply the framework, you supply the collection."
   plate={{
     src: "/images/touch-tafel/IMG20260920161431.webp", w: 1600, h: 1200, vt: "exhibit-touch",
@@ -248,7 +248,7 @@ const art = {
 >
   <section class="cat-section">
     <h2>The product is the software. The hardware is the delivery.</h2>
-    <p>The Story table software is a kiosk platform of pre-built heritage apps into which your venue loads its own material. That is what makes a second station cheap and a second venue quick. Your volunteers add material themselves, so you never wait on us to publish a photograph. The platform itself is finished. The first two machines, a touch table and a schoolbord, are already running at Museum Medelo, under the name Medelotapps, and were shown live to the public at the museum&rsquo;s members-only opening on 20 September 2026.</p>
+    <p>LionTap is a kiosk platform of pre-built heritage apps into which your venue loads its own material. That is what makes a second station cheap and a second venue quick. Your volunteers add material themselves, so you never wait on us to publish a photograph. The platform itself is finished. The first two machines, a touch table and a schoolbord, are already running at Museum Medelo, under the name Medelotapps, and were shown live to the public at the museum&rsquo;s members-only opening on 20 September 2026.</p>
     <div class="cat-lists">
       <div><h3>We deliver</h3><ul><li>The platform licence and the pre-built apps</li><li>Brand application: logo, palette, typography, home screen</li><li>A configured <code>components.json</code> and the kiosk image</li><li>A handover so your own volunteers can add material</li><li>Optional: content integration and custom apps</li></ul></div>
       <div><h3>You deliver</h3><ul><li>Photographs, films and documents</li><li>Articles and people records</li><li>Map material</li><li>A genealogy export</li><li>In the supported formats, which we list for you</li></ul></div>
@@ -283,9 +283,9 @@ const art = {
         </div>
 
         <div class="ts-demo tla-fade" id="demo">
-          <div class="vt" id="demo-vt" data-lang="en" data-js="/verhalentafel-demo/bediening.js">
+          <div class="vt" id="demo-vt" data-lang="en" data-js="/liontap-demo/bediening.js">
           <div class="ts-demo__stage vt-podium" id="demo-stage">
-            <img class="ts-demo__poster" src="/images/touch-tafel/demo-poster-en.webp" alt="The table's home screen, with tiles for the timeline, photo archive, stories, map and people" loading="lazy" width="1600" height="900" />
+            <img class="ts-demo__poster" src="/images/touch-tafel/demo-poster-en.webp?v=2" alt="The table's home screen, with tiles for the timeline, photo archive, stories, map and people" loading="lazy" width="1600" height="900" />
             <button class="ts-demo__launch" type="button" id="demo-launch" aria-describedby="demo-note">
               <span class="ts-demo__play" aria-hidden="true">&#9654;</span>
               <span class="ts-demo__launch-text">Try the demo</span>
@@ -299,7 +299,7 @@ const art = {
             </p>
             <div class="ts-demo__actions">
               <button class="tla-btn tla-btn--outline tla-btn--sm" type="button" id="demo-full" hidden>Fullscreen</button>
-              <a class="tla-btn tla-btn--outline tla-btn--sm" href="/verhalentafel-demo/index.html?lang=en" target="_blank" rel="opener">Open in a new tab <svg class="hall-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+              <a class="tla-btn tla-btn--outline tla-btn--sm" href="/liontap-demo/index.html?lang=en" target="_blank" rel="opener">Open in a new tab <svg class="hall-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
             </div>
           </div>
         </div>
@@ -580,7 +580,7 @@ const art = {
           btns.forEach((o, j) => o.setAttribute('aria-pressed', String(j === i)));
         }));
       });
-      /* The controls sit on this page, outside the demo (public/verhalentafel-demo/bediening.js). The demo is
+      /* The controls sit on this page, outside the demo (public/liontap-demo/bediening.js). The demo is
          ~9 MB of photographs and map tiles: nothing of that is requested until somebody presses something. */
       const demoVt = document.getElementById('demo-vt');
       const demoStage = document.getElementById('demo-stage');

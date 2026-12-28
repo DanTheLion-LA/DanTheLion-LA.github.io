@@ -3,7 +3,7 @@
    It lives in sessionStorage: on the visitor's own computer, in this tab, gone when the tab closes.
    Nothing is ever sent anywhere. */
 (function () {
-  const KEY = 'verhalentafel', LANGS = ['nl', 'en', 'de', 'fr'];
+  const KEY = 'liontap', LANGS = ['nl', 'en', 'de', 'fr'];
   /* The Lions Alliance's own colours: canal water, laid paper, the surveyor's red ink. */
   const STD = { main: '#3c4e49', second: '#cfb27a', accent: '#9c2f22' };
   /* The demo opens as our own table. Never set = ours; emptied by the visitor ('' or null) = "uw museum" and "Uw logo". */

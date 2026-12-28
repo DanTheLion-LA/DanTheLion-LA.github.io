@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 
-DEMO = Path(__file__).resolve().parents[2] / "public" / "verhalentafel-demo" / "demo"
+DEMO = Path(__file__).resolve().parents[2] / "public" / "liontap-demo" / "demo"
 LANGS = ["nl", "en", "de", "fr"]
 
 # id: (year, names, texts), each in the order nl, en, de, fr
@@ -81,8 +81,8 @@ STRINGS = {
                   "Photographs, stories and maps to pick up for yourself. Choose a tile to begin.",
                   "Fotos, Geschichten und Karten zum Anfassen. Wählen Sie eine Kachel, um zu beginnen.",
                   "Des photos, des récits et des cartes à prendre en main. Choisissez une tuile pour commencer."],
-    "home.footer": ["Demo van de Verhalentafel, gevuld met vrij beschikbaar materiaal", "Demo of the Story table, filled with freely available material",
-                    "Demo des Erzähltischs, gefüllt mit frei verfügbarem Material", "Démo de la Table des récits, remplie de documents libres de droits"],
+    "home.footer": ["Demo van LionTap, gevuld met vrij beschikbaar materiaal", "LionTap demo, filled with freely available material",
+                    "LionTap-Demo, gefüllt mit frei verfügbarem Material", "Démo de LionTap, remplie de documents libres de droits"],
     "app.timeline.title": ["Tijdlijn", "Timeline", "Zeitleiste", "Chronologie"],
     "app.timeline.sub": ["Van het eerste schrift tot de maanlanding", "From the first writing to the moon landing", "Von der ersten Schrift bis zur Mondlandung", "De l'écriture à l'alunissage"],
     "app.photos.sub": ["Oorlog, landbouw, vervoer: blader door de albums", "War, farming, transport: leaf through the albums", "Krieg, Landwirtschaft, Verkehr: in Alben blättern", "Guerre, agriculture, transports : feuilletez les albums"],

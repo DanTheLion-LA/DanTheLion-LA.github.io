@@ -7,7 +7,7 @@ interface Plate { src: string; w: number; h: number; spot?: string; focus?: stri
 export const PLATES: Record<string, Plate> = {
   '/touchscreens/': {
     src: 'table', w: 1920, h: 820, spot: 'table', focus: '50% 45%',
-    name: { nl: 'Verhalentafel', en: 'Story table' },
+    name: { nl: 'LionTap', en: 'LionTap' },
     alt: { nl: 'Tekening van een houten tafel in de werkplaats, met een aanraakscherm verzonken in het blad', en: 'Drawing of a wooden table in the workshop with a touchscreen set into its top' },
     notes: [
       { at: [71, 14], to: [58, 43], nl: 'onze eigen software', en: 'our own software' },

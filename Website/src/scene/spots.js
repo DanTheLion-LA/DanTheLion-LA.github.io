@@ -4,12 +4,12 @@
 // tag: where the paper label hangs [object, 'top' or 'bottom', shift in metres x/y/z]
 export const SPOTS = [
   { id: 'table', objects: ['Table', 'Table_Screen'], frame: ['Table_Screen'], dir: [.2, .95, .66], fill: .94, tag: ['Table', 'bottom', 0, .52, .75], page: 'touchscreens',
-    nl: { name: 'Verhalentafel', note: 'In gebruik bij Museum Medelo',
+    nl: { name: 'LionTap', note: 'In gebruik bij Museum Medelo',
       text: ['Een tafel om samen omheen te staan. Het fotoarchief van het museum, een kaart van het dorp, de mensen en hun verhalen, allemaal binnen handbereik.',
-        'Onze software draait sinds de opening op 20 september 2026 in Museum Medelo in Meijel, daar onder de naam Medelotapps, op een aanraaktafel en een schoolbord. De inhoud maken wij per locatie, uit het eigen archief.'], link: 'Bekijk de Verhalentafel' },
-    en: { name: 'Story table', note: 'In use at Museum Medelo',
+        'Onze software LionTap draait sinds de opening op 20 september 2026 in Museum Medelo in Meijel, daar onder de naam Medelotapps, op een aanraaktafel en een schoolbord. De inhoud maken wij per locatie, uit het eigen archief.'], link: 'Bekijk LionTap' },
+    en: { name: 'LionTap', note: 'In use at Museum Medelo',
       text: ['A table to gather around. The museum’s photo archive, a map of the village, its people and their stories, all within reach of a finger.',
-        'Our software has been running at Museum Medelo in Meijel, under the name Medelotapps, since the opening on 20 September 2026, on a touch table and a classroom board. We make the content for each venue from its own archive.'], link: 'See the Story table' } },
+        'Our software LionTap has been running at Museum Medelo in Meijel, under the name Medelotapps, since the opening on 20 September 2026, on a touch table and a classroom board. We make the content for each venue from its own archive.'], link: 'See LionTap' } },
   { id: 'jan', objects: ['Jan_Box', 'Portrait_Jan', 'Jan_Webcam', 'Typewriter'], frame: ['Jan_Box', 'Portrait_Jan', 'Jan_Webcam'], dir: [.36, .16, 1], fill: .68, tag: ['Jan_Webcam', 'top', 0, .04, 0], page: 'jan-truijen',
     nl: { name: 'Pratend schilderij', note: 'Te zien in Museum Medelo',
       text: ['Bezoekers typen op een antieke typemachine een brief aan de man in het schilderij. Hij leest de brief en antwoordt hardop, in karakter, vanuit het archief van het museum.',

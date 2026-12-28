@@ -73,7 +73,7 @@ H.LEVELS = [1, 2, 4]
 H.TILE_ENCODE = dict(quality=66, method=6)
 
 H.OUT_ROOT = os.path.normpath(os.path.join(
-    HERE, "..", "..", "public", "verhalentafel-demo", "content", "kaart", "kaartlagen"))
+    HERE, "..", "..", "public", "liontap-demo", "content", "kaart", "kaartlagen"))
 H.EDITIONS_PATH = os.path.join(HERE, "editions_amsterdam.json")
 
 # FRAME and PROBES are computed at import time off the constants above, so

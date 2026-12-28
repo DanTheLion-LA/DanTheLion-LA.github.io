@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Build the content of the public Verhalentafel demo.
+Build the content of the public LionTap demo.
 
 WHAT THIS IS
 ------------
-thelionsalliance.com/touchscreens/ carries a playable demo of the Verhalentafel.
+thelionsalliance.com/touchscreens/ carries a playable demo of LionTap.
 The hub it runs is the real product code, copied unmodified out of
 Medelo-expansion/TouchTableHub/hub. On the touch table a WPF host scans the
 museum's content folders and injects a manifest; there is no host on the web,
@@ -60,12 +60,12 @@ from pathlib import Path
 import requests
 
 HERE = Path(__file__).resolve().parent
-PUBLIC = HERE.parent.parent / "public" / "verhalentafel-demo"
+PUBLIC = HERE.parent.parent / "public" / "liontap-demo"
 CONTENT = PUBLIC / "content"
 DEMO = PUBLIC / "demo"
 CACHE = HERE / ".cache"
 
-UA = "LionsAllianceDemo/1.0 (https://thelionsalliance.com; info.mvdvl@gmail.com)"
+UA = "museum-demo-builder/1.0"
 S = requests.Session()
 S.headers["User-Agent"] = UA
 

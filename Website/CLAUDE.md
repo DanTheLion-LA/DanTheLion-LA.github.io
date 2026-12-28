@@ -42,9 +42,9 @@ Language toggle:
 
 Pages **not** mirrored to Dutch (keep these English-only): `resume/`, `games/`, `planner/`, `blog/`. These are personal/portfolio surfaces with a different audience.
 
-## The Verhalentafel demo — `public/verhalentafel-demo/`
+## The LionTap demo — `public/liontap-demo/`
 
-`/touchscreens/` embeds a general demo, click-to-load, `?lang=nl|en`. It names no museum. It opens as our own table (our colours, lion and name: `STD` and `ONS` in `staat.js`); the visitor puts their own on it, and adds content in Beheer. (`public/medelotapps-demo/index.html` only redirects old links.)
+`/touchscreens/` embeds a general demo, click-to-load, `?lang=nl|en`. It names no museum. It opens as our own table (our colours, lion and name: `STD` and `ONS` in `staat.js`); the visitor puts their own on it, and adds content in Beheer. (`public/medelotapps-demo/` and `public/verhalentafel-demo/` only redirect old links.)
 
 | File | What |
 |---|---|
@@ -52,7 +52,7 @@ Pages **not** mirrored to Dutch (keep these English-only): `resume/`, `games/`, 
 | `index.html` + `index.js` | the same controls and demo in its own tab |
 | `tafel.html` + `tafel.js` | browser bootstrap for the real hub; stands in for the WPF host (injects manifest, product, strings, language) |
 | `beheer.html` + `beheer.js` | simplified Beheer: home screen, timeline, photo albums, people, map places; "Bekijk op de tafel" opens the edited item |
-| `staat.js` | the visitor's changes (sessionStorage key `verhalentafel`), all derived colours with contrast checks, merging into the manifest |
+| `staat.js` | the visitor's changes (sessionStorage key `liontap`), all derived colours with contrast checks, merging into the manifest |
 | `huisstijl.css` | the drawn-style skin over `hub.css`, colours only through custom properties |
 | `hub/` | copy of the product code, minus `apps/` and `vendor/` |
 
