@@ -15,9 +15,11 @@ The TLA business pages below have Dutch mirrors at sibling `/nl/` paths:
 | `src/pages/contact/index.astro` | `src/pages/contact/nl/index.astro` |
 | `src/pages/touchscreens/index.astro` | `src/pages/touchscreens/nl/index.astro` |
 
-**The homepage is the exception:** `src/pages/index.astro` and `src/pages/nl/index.astro` only pass `lang` to `src/components/hall/HomePage.astro`, which holds every word in both languages side by side (`L('english', 'nederlands')`). Edit the homepage there.
+**The homepage is the exception:** `src/pages/index.astro` and `src/pages/nl/index.astro` only pass `lang` to `src/components/drawn/HomePage.astro`, which holds every word in both languages side by side (`L('english', 'nederlands')`). Edit the homepage there.
 
-**Design system:** every business page imports `src/styles/hall.css` (the "exhibition hall": plaster walls, ink-blue panels, one signal yellow, Schibsted Grotesk) and uses the shared `src/components/hall/` `HallHead` (fonts + motion), `Nav` and `Footer` (KvK number lives there). The old `homepage.css`, `puzzlequests.css`, `touchstation.css` and `contact.css` now serve only `_archive/`. Visual rules: `DESIGN.md`; product facts: `PRODUCT.md`. No kickers/overlines above headings, no centred section headers, no new colours or radii.
+**Design system:** a portfolio of drawings, see `DESIGN.md`; product facts: `PRODUCT.md`. Every business page imports `src/styles/drawn.css` and uses `src/components/drawn/` (`HallHead`, `Nav`, `Footer` with the KvK number, `CataloguePage`, `Plate`). General product names and the red notes in the page drawings: `plates.ts`, both languages side by side. No kickers above headings, no centred section headers, no new colours.
+
+**The homepage scene:** `src/scene/` (`drawn.js` 3D, `spots.js` labels and small sheets in both languages, `paper.js` the sheet that grows into a page). The model is built in `../../scene-prototype` (`build-drawn.bat`); then run `npm run scene` to copy it here. Pages opened in the growing sheet have their scripts re-run: page scripts must find their elements on load and use `document.querySelector('.paper') ?? window` for scrolling. Names in `plates.ts` and `spots.js` must match.
 
 **Rule: any edit to one of these pages must update the matching pair.** When adding a new section, paragraph, badge, FAQ item, nav link, footer link, or content tweak to an English page, write the equivalent in the Dutch mirror in the same commit. Same for the other direction.
 
@@ -32,7 +34,7 @@ Dutch translation register:
 - **Contact form values are English** even on the Dutch page (`option value="..."` strings match across languages so backend email subjects stay consistent — only the user-visible option labels are translated).
 
 Language toggle:
-- Rendered by `src/components/hall/Nav.astro` from its `alt` prop (the other language's URL): a plain "NL"/"EN" link before the Contact button.
+- Rendered by `src/components/drawn/Nav.astro` from its `alt` prop (the other language's URL): a plain "NL"/"EN" link before the Contact button.
 - Mobile menu uses full-text equivalents: *"Bekijk in het Nederlands"* on EN pages, *"View in English"* on NL pages.
 - Every page pair has reciprocal `<link rel="alternate" hreflang="en|nl|x-default" href="…" />` tags in `<head>`.
 

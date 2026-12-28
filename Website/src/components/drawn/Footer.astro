@@ -18,10 +18,10 @@ const p = (en: string, nlPath: string) => (nl ? nlPath : en);
       <div>
         <h2>{nl ? 'Werk' : 'Work'}</h2>
         <ul>
-          <li><a href={p('/touchscreens/', '/touchscreens/nl/')}>Touch Station</a></li>
-          <li><a href={p('/jan-truijen/', '/jan-truijen/nl/')}>Brief aan Jan Truijen</a></li>
-          <li><a href={p('/puzzlequests/', '/puzzlequests/nl/')}>Puzzle Quests</a></li>
-          <li><a href={p('/immersive/', '/immersive/nl/')}>Immersive Worlds</a></li>
+          <li><a href={p('/touchscreens/', '/touchscreens/nl/')}>{p('Story table', 'Verhalentafel')}</a></li>
+          <li><a href={p('/jan-truijen/', '/jan-truijen/nl/')}>{p('Talking painting', 'Pratend schilderij')}</a></li>
+          <li><a href={p('/puzzlequests/', '/puzzlequests/nl/')}>{p('Puzzle trail', 'Puzzelspeurtocht')}</a></li>
+          <li><a href={p('/immersive/', '/immersive/nl/')}>{p('VR canal tour', 'VR-rondvaart')}</a></li>
         </ul>
       </div>
       <div>

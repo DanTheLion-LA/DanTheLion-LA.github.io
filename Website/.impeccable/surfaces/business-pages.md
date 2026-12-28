@@ -5,18 +5,14 @@ Mode: Persuade. Mixed audience (museums first; municipalities/tourism; event cli
 
 ## Direction contract
 
-THESIS: The studio's site is an exhibition hall: every product is hung as an exhibit, photographed in situ, with a plain wall label. It refuses the agency template (centred hero, overline, card grid, values grid, stat strip) and the cream-serif-gold heritage default it replaces.
+THESIS: Every page is a sheet from the portfolio that lies in the drawn workshop on the homepage. It refuses the agency template and the bright exhibition hall it replaces.
 
-OWN-WORLD: Plaster-grey wall ground (#E7E6E1), ink-blue panel bands from the logo's own field (#16222B) owning whole sections, one signal-yellow accent (#F3C623) for actions only. Schibsted Grotesk for everything; weight and size carry hierarchy. Square corners (2px). Wall labels: hairline rule, title, one-line description, facts as short label/value lines. No inventory numbers, no archive codes (user rejected), no kickers, no section numbers.
+OWN-WORLD: Laid paper, brown pen, red surveyor's notes, washes of canal green and oak. IM Fell English for headings, Spectral for reading, La Belle Aurore for short notes. Photographs in green-washed mounts, ruled pen lines, square corners.
 
-STORY: A museum volunteer sees a real table, portrait, key and VR boat working in real places, understands that two people build each one for one venue, and gets in touch. Event and tourism visitors find their door without detours.
+STORY: A museum volunteer walks into the workshop, picks an object, reads a short sheet, lets it grow into the page, sees the real photograph and facts, and writes to the studio.
 
-FIRST VIEWPORT: Left column: plain headline saying what the studio builds and for whom, one sentence, yellow "Get in touch" plus a text link to the work. Right ~58%: one exhibit photo, large, with its wall label beneath and a "Next exhibit" control; cycles four real exhibits.
+FIRST VIEWPORT: Homepage: the workshop fills the window, name and purpose on a slip top left, labels on four objects. Project page: the drawing with red notes, below it the name on the left and the explanation with the red button on the right.
 
-FORM: Exhibition hall, option 1 of 4 (hand-derived). seed: none (unavailable) — launcher blocked, directions presented through the structured tool; user locked "Exhibition hall" and rejected inventory-number styling.
-
-PRODUCT PAGES (2026-11-24): touchscreens, jan-truijen, puzzlequests and immersive are catalogue entries (src/components/hall/CataloguePage.astro): Plate 1 sticky on the left, the entry (fact table, lede, sections) on the right, numbered plates and an ink enquiry block below. Chosen by the user from a surface roll, seed:755309a0a005e74e, card C of the dealt three.
-
-Motion: focal "unveil" (clip-path wipe off photos, label lines mount); cross-document view transitions morph exhibit photos into their pages; feedback on buttons/links only; reduced motion = crossfades, no autoplay.
+FORM: seed: none (pinned). Daniel, 2026-12-28: "match the hand-drawn style we have in the background instead of the bright yellow and beige look" and "the paper-panel on the homepage to zoom-in and fill the screen in order to show the whole page, and shrink-down to go back to the homepage".
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

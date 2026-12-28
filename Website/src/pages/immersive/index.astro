@@ -1,6 +1,6 @@
 ---
 // Catalogue entry. Dutch mirror: ./nl/index.astro (edit both together).
-import CataloguePage from "../../components/hall/CataloguePage.astro";
+import CataloguePage from "../../components/drawn/CataloguePage.astro";
 const iw = "/images/immersive-worlds";
 ---
 <CataloguePage
@@ -10,16 +10,10 @@ const iw = "/images/immersive-worlds";
   description="Location-based storytelling in 360° VR for museums, heritage sites and public spaces, starting with VRVoyage on the water in Amsterdam."
   crumb="360&deg; VR and location-based stories"
   h1="Immersive Worlds"
-  facts={[
-    ["Object", "360&deg; VR experiences tied to a real place"],
-    ["Live now", "VRVoyage, on the water in Amsterdam"],
-    ["Length", "70 minutes"],
-    ["Next", "Immersive World Demo, built in Unreal Engine"],
-    ["In concept", "Meijel Through the Ages"],
-  ]}
+  about="VRVoyage is running in Amsterdam now: a 70-minute trip on a real canal boat. We also made a short demo of our own in Unreal Engine, which this picture comes from. Our next idea, Meijel Through the Ages, is still a concept."
   lede="Stories visitors step into rather than look at. VRVoyage already carries tourists back to Amsterdam&rsquo;s Golden Age, and we are building what comes next in Unreal Engine."
   plate={{
-    src: `${iw}/Preview_1.png`, w: 1616, h: 948, vt: "exhibit-vr",
+    src: `${iw}/demo-still.webp`, w: 1616, h: 896, vt: "exhibit-vr",
     alt: "360° VR still from the Immersive World Demo: a canal boat passing beneath a bridge in 17th-century Amsterdam, rendered in Unreal Engine",
     caption: "Still from the Immersive World Demo, rendered in Unreal Engine.",
   }}

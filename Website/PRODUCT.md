@@ -15,11 +15,11 @@ A mixed audience, with contact as the shared action:
 
 ## Product Purpose
 
-The Lions Alliance is a two-person creative experience studio (Daniel and Thirza van Leeuwen) that builds the physical and digital objects that let a venue's own story be touched, answered and walked: touch tables, a talking portrait, walking quests with a hand-built key, and 360° VR. Success is a visitor contacting the studio.
+The Lions Alliance is Daniel van Leeuwen's creative experience studio. It speaks as "wij" / "we", but site copy must not claim that two people make the work together. It builds the physical and digital objects that let a venue's own story be touched, answered and walked: touch tables, a talking portrait, walking quests with a hand-built key, and 360° VR. Success is a visitor contacting the studio.
 
 ## Positioning
 
-Everything is built for one specific place and its archive, by the same two people who design, write, build and install it. The proof is physical and local: the Medelotapps touch table and the Jan Truijen portrait running at Museum Medelo in Meijel, a real brass Skeleton Key, and VRVoyage live in Amsterdam.
+Everything is built for one specific place and its archive, by the studio that designs, writes, builds and installs it. The proof is physical and local: the Medelotapps touch table and the Jan Truijen portrait running at Museum Medelo in Meijel, a real brass Skeleton Key, and VRVoyage live in Amsterdam.
 
 ## Operating Context
 
@@ -29,7 +29,7 @@ Everything is built for one specific place and its archive, by the same two peop
 
 ## Capabilities and Constraints
 
-- Products: Medelotapps / Touch Station (live, from €1.700), Brief aan Jan Truijen (working prototype), Puzzle Quests (Skeleton Key in build & testing; Living Chronicle, Puzzle Lantern planned), Immersive Worlds (VRVoyage live, Unreal proof of concept).
+- Products: Medelotapps / Touch Station (live, from €1.700), Brief aan Jan Truijen (released; in use at Museum Medelo since December 2026), Puzzle Quests (Skeleton Key in build & testing; Living Chronicle, Puzzle Lantern planned), Immersive Worlds (VRVoyage live, Unreal proof of concept).
 - Side products: WeddingCamBox and ShutterShare (event photography).
 - KvK 42062105 must be in the footer of every page.
 

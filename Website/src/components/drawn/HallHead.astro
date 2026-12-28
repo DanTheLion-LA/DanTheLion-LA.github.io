@@ -1,0 +1,30 @@
+---
+// Statistics, the motion opt-in and the navigation script, shared by every business page. Fonts: src/styles/fonts.css.
+import Umami from "../Umami.astro";
+---
+<Umami />
+<meta name="theme-color" content="#f1e7d0" />
+<script is:inline>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-motion");
+</script>
+<script>
+  // On the homepage a page can open inside the growing sheet (src/scene/paper.js): then only that sheet is ours.
+  const root: ParentNode = document.querySelector('.paper') ?? document;
+  const scroller: any = document.querySelector('.paper') ?? window;
+
+  // the red lines draw themselves once
+  requestAnimationFrame(() => root.querySelectorAll('.plate__notes').forEach((n) => n.classList.add('is-in')));
+
+  // Navigation: a pen line once scrolled, and the small-screen menu.
+  const nav = root.querySelector<HTMLElement>('.hall-nav');
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('is-scrolled', (scroller.scrollTop ?? scroller.scrollY) > 8);
+    onScroll();
+    scroller.addEventListener('scroll', onScroll, { passive: true });
+    const btn = nav.querySelector<HTMLButtonElement>('.hall-nav__menu-btn');
+    const setOpen = (open: boolean) => { nav.classList.toggle('is-open', open); btn?.setAttribute('aria-expanded', String(open)); };
+    btn?.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    nav.querySelectorAll('.hall-nav__sheet a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    nav.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); btn?.focus(); } });
+  }
+</script>

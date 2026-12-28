@@ -1,0 +1,17 @@
+---
+import { PLATES } from "./plates";
+interface Props { path: string; lang: 'en' | 'nl' }
+const { path, lang } = Astro.props;
+const p = PLATES[path];
+---
+<div class:list={['plate', { 'plate--contact': path === '/contact/' }]}>
+  <img src={`/images/drawn/${p.src}.webp`} alt={p.alt[lang]} width={p.w} height={p.h} style={`--at:${p.focus ?? '50% 50%'}`} fetchpriority="high" />
+  {p.notes.length > 0 && (
+    <div class="plate__notes">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {p.notes.map((n) => <path d={`M${n.at[0]} ${n.at[1]}Q${(n.at[0] + n.to[0]) / 2} ${Math.max(n.at[1], n.to[1])} ${n.to[0]} ${n.to[1]}`} />)}
+      </svg>
+      {p.notes.map((n) => <span class="plate__note" style={`left:${n.at[0]}%;top:${n.at[1]}%;--r:${n.r ?? -1.2}deg`}>{n[lang]}</span>)}
+    </div>
+  )}
+</div>

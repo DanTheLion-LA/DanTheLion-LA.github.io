@@ -1,0 +1,205 @@
+---
+/* The studio homepage, in both languages. src/pages/index.astro and
+   src/pages/nl/index.astro only pick the language: every word on the page
+   lives here, EN and NL side by side, so the two can't drift apart. The words on the labels and
+   the small sheet in the drawn scene are in src/scene/spots.js. */
+import "../../styles/drawn.css";
+import HallHead from "./HallHead.astro";
+import Footer from "./Footer.astro";
+
+interface Props { lang: 'en' | 'nl' }
+const { lang } = Astro.props;
+const nl = lang === 'nl';
+const L = (en: string, nlText: string) => (nl ? nlText : en);
+const u = (en: string, nlPath: string) => (nl ? nlPath : en);
+
+const exhibits = [
+  {
+    id: 'touch',
+    title: L('Story table', 'Verhalentafel'), product: 'Touch Station',
+    line: L('Visitors browse the museum’s photographs, maps and stories together, around one large touch screen. The volunteers add new material themselves. The table has been in use at Museum Medelo in Meijel since September 2026.',
+            'Bezoekers bladeren samen door de foto’s, kaarten en verhalen van het museum, rond één groot aanraakscherm. De vrijwilligers voegen zelf nieuw materiaal toe. De tafel staat sinds september 2026 in Museum Medelo in Meijel.'),
+    g: { img: '/images/touch-tafel/IMG20260920161431.webp', w: 1600, h: 1200, alt: L('The Medelotapps touch table at Museum Medelo', 'De Medelotapps-touchtafel bij Museum Medelo') },
+    href: u('/touchscreens/', '/touchscreens/nl/'),
+    cta: L('See the Story table', 'Bekijk de Verhalentafel'),
+  },
+  {
+    id: 'jan',
+    title: L('Talking painting', 'Pratend schilderij'), product: 'Brief aan Jan Truijen',
+    line: L('Type a letter to Jan Truijen on an antique typewriter, and his portrait answers you out loud. What he says comes from the museum’s own archive. He has been at Museum Medelo since December 2026, and the same setup can bring someone from your own history to life.',
+            'Typ op een antieke typemachine een brief aan Jan Truijen en zijn portret antwoordt u hardop. Wat hij vertelt, komt uit het archief van het museum. Hij staat sinds december 2026 in Museum Medelo, en dezelfde opstelling kan ook iemand uit uw eigen geschiedenis tot leven brengen.'),
+    g: { img: '/images/brief-aan-jan/prototype-20-09-2026/IMG20260920135157.webp', w: 1600, h: 1200, alt: L('The installation at Museum Medelo: an antique desk, the typewriter and the talking portrait, with Jan Truijen’s costume beside it', 'De installatie bij Museum Medelo: een antiek bureau, de typemachine en het sprekende portret, met het kostuum van Jan Truijen ernaast') },
+    href: u('/jan-truijen/', '/jan-truijen/nl/'),
+    cta: L('See the Talking painting', 'Bekijk het Pratend schilderij'),
+  },
+  {
+    id: 'key',
+    title: L('Puzzle trail', 'Puzzelspeurtocht'), product: 'Puzzle Quests: Skeleton Key',
+    line: L('A walk of about 5 km through Meijel with a hand-built key in your hand. Along the way it leads you to eight hidden locks, and each one reveals the next part of the story. We are building and testing this first trail with Heemkundevereniging Medelo.',
+            'Een wandeling van ongeveer 5 km door Meijel, met een handgemaakte sleutel in de hand. Onderweg spoort u daarmee acht verborgen sloten op, en elk slot geeft het volgende stuk van het verhaal prijs. Deze eerste speurtocht bouwen en testen wij samen met Heemkundevereniging Medelo.'),
+    g: { img: '/images/puzzle-quests/skeleton-key-wip/IMG20260901145952.webp', w: 1600, h: 1200, alt: L('The Skeleton Key in build: a 3D-printed lion’s-head key with a clear shaft for eight lights, on a green workbench mat', 'De Skeleton Key in aanbouw: een 3D-geprinte sleutel met leeuwenkop en een doorzichtige schacht voor acht lampjes, op een groene werkmat') },
+    href: u('/puzzlequests/', '/puzzlequests/nl/'),
+    cta: L('See the Puzzle trail', 'Bekijk de Puzzelspeurtocht'),
+  },
+  {
+    id: 'vr',
+    title: L('VR canal tour', 'VR-rondvaart'), product: 'Immersive Worlds: VRVoyage',
+    line: L('In VRVoyage, passengers on a real Amsterdam canal boat put on VR glasses and sail through the same city in the Golden Age, 70 minutes long. The picture is from our own short demo, which shows how such a journey could look in Unreal Engine.',
+            'Bij VRVoyage zetten passagiers op een echte Amsterdamse rondvaartboot een VR-bril op en varen zij 70 minuten door dezelfde stad in de Gouden Eeuw. Het beeld komt uit onze eigen korte demo, die laat zien hoe zo’n reis er in Unreal Engine uit kan zien.'),
+    g: { img: '/images/immersive-worlds/demo-still.webp', w: 1616, h: 896, alt: L('360° still from the Immersive World Demo: a canal boat passing beneath a bridge in 17th-century Amsterdam, rendered in Unreal Engine', '360°-still uit de Immersive World Demo: een boot vaart onder een brug door in 17e-eeuws Amsterdam, gerenderd in Unreal Engine') },
+    href: u('/immersive/', '/immersive/nl/'),
+    cta: L('See the VR canal tour', 'Bekijk de VR-rondvaart'),
+  },
+];
+
+
+const rules = [
+  [L('Story first', 'Het verhaal staat voorop'), L('Telling your story is the goal; the technology is there to serve it. That story can be a local legend, a historical figure or an archive most visitors never get to see.', 'Uw verhaal vertellen is het doel; de techniek staat in dienst daarvan. Dat verhaal kan een streeklegende zijn, een historische figuur of een archief dat de meeste bezoekers nooit te zien krijgen.')],
+  [L('Made for your venue', 'Gemaakt voor uw locatie'), L('The technology behind our exhibits is reusable, which keeps them affordable. The content and the story are made anew for every venue, from its own archive.', 'De techniek achter onze exposities is herbruikbaar, zodat ze betaalbaar blijven. De inhoud en het verhaal worden voor elke locatie opnieuw gemaakt, uit het eigen archief.')],
+  [L('Something to hold', 'Iets om vast te pakken'), L('A glass table top, a typewriter, a brass key. Visitors handle the exhibit instead of only watching it.', 'Een glazen tafelblad, een typemachine, een koperen sleutel. Bezoekers pakken de expositie vast in plaats van er alleen naar te kijken.')],
+  [L('Here for the long run', 'Voor de lange termijn'), L('We build lasting relationships with museums, heritage societies and independent venues, not one-off jobs.', 'Wij bouwen duurzame relaties op met musea, heemkundeverenigingen en zelfstandige locaties, geen losse klussen.')],
+];
+
+const t = {
+  title: L('The Lions Alliance: interactive exhibits for museums', 'The Lions Alliance: interactieve exposities voor musea'),
+  desc: L('Touch tables, a talking portrait, walking quests and 360° VR for museums and heritage venues, designed and built around each venue’s own story.',
+          'Touchtafels, een sprekend portret, wandelquests en 360° VR voor musea en erfgoedlocaties, ontworpen en gebouwd rond het eigen verhaal van elke plek.'),
+  h1: L('Interactive exhibits for museums and heritage venues', 'Interactieve exposities voor musea en erfgoedlocaties'),
+  lede: L('Touch tables, a portrait that writes back, and a brass key that leads visitors along a 5 km route. Each one tells the story of one place, from its own archive.',
+          'Touchtafels, een portret dat terugschrijft en een koperen sleutel die bezoekers langs een route van 5 km leidt. Elk ervan vertelt het verhaal van één plek, uit haar eigen archief.'),
+  cta: L('Get in touch', 'Neem contact op'),
+  studioLink: L('The studio', 'De studio'),
+  lang: L('Language', 'Taal'),
+  swipe: L('swipe to look around', 'veeg om rond te kijken'),
+  workH: L('On view now', 'Nu te zien'),
+  workP: L('The same four pieces you find in the workshop, photographed where they stand or are being built.', 'Dezelfde vier projecten als in de werkplaats, gefotografeerd waar ze staan of gebouwd worden.'),
+  studioH: L('Exhibits built around your own story.', 'Exposities, gebouwd rond uw eigen verhaal.'),
+  whoH: L('How we work', 'Zo werken wij'),
+  studioP1: L('The Lions Alliance is the studio of Daniël van Leeuwen. We design and build the hardware, the software and the 3D work ourselves, and we write the story that goes with them.',
+              'The Lions Alliance is de studio van Daniël van Leeuwen. Wij ontwerpen en bouwen de hardware, de software en het 3D-werk zelf, en schrijven het verhaal dat erbij hoort.'),
+  studioP2: L('We work for smaller, independent museums and heritage venues: places with a story worth telling and no corporate production budget.',
+              'Wij werken voor kleinere, zelfstandige musea en erfgoedlocaties: plekken met een verhaal dat verteld moet worden, maar zonder groot productiebudget.'),
+  alsoH: L('For weddings and events', 'Voor bruiloften en evenementen'),
+  alsoP: L('Alongside the museum work we rent out sets of small cameras, so guests can capture the day themselves.', 'Naast het museumwerk verhuren wij sets met kleine camera’s, waarmee gasten de dag zelf vastleggen.'),
+  wcb: L('A box of ten small digital cameras for your wedding. Your guests take the photos and videos; you look back and share them through an online portal.', 'Een box met tien kleine digitale camera’s voor uw bruiloft. Uw gasten maken de foto’s en video’s; u bekijkt en deelt ze via een online portaal.'),
+  ss: L('The same box and online portal, for company events, festivals and parties.', 'Dezelfde box en hetzelfde online portaal, voor bedrijfsevenementen, festivals en feesten.'),
+  callH: L('Tell us about your venue.', 'Vertel ons over uw locatie.'),
+  callP: L('Whether you run a museum or heritage venue and are curious about a touch table, a talking portrait or a walking quest, or you want to explore a partnership: write to us. We reply within one or two working days.',
+           'Vertegenwoordigt u een museum of erfgoedlocatie en bent u benieuwd naar een touchtafel, een sprekend portret of een wandelquest, of wilt u een samenwerking verkennen? Schrijf ons. Wij antwoorden binnen een of twee werkdagen.'),
+  callBtn: L('Send us a message', 'Stuur ons een bericht'),
+};
+const contact = u('/contact/', '/contact/nl/');
+const self = u('https://thelionsalliance.com/', 'https://thelionsalliance.com/nl/');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.desc} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={self} />
+    <link rel="alternate" hreflang="en" href="https://thelionsalliance.com/" />
+    <link rel="alternate" hreflang="nl" href="https://thelionsalliance.com/nl/" />
+    <link rel="alternate" hreflang="x-default" href="https://thelionsalliance.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.desc} />
+    <meta property="og:url" content={self} />
+    <meta property="og:image" content="https://thelionsalliance.com/images/drawn/og.jpg" />
+    <HallHead />
+  </head>
+  <body class="tla-page home">
+    <main id="main">
+      <!-- The workshop. The still drawing shows at once, and stays if the 3D scene can't run. -->
+      <div class="scene" id="scene">
+        <picture class="scene__still">
+          <source media="(max-aspect-ratio: 4/5)" srcset="/images/drawn/scene-tall.webp" />
+          <img src="/images/drawn/scene-wide.webp" alt="" width="2000" height="1120" fetchpriority="high" />
+        </picture>
+        <canvas id="c" role="img" aria-label={L('A drawn workshop beside an Amsterdam canal', 'Een getekende werkplaats aan een Amsterdamse gracht')}></canvas>
+        <header class="home__title slip">
+          <img src="/images/branding/lions-mark.svg" alt="" width="43" height="62" />
+          <div>
+            <p class="home__brand">The Lions Alliance</p>
+            <h1>{t.h1}</h1>
+          </div>
+        </header>
+        <nav class="home__links" aria-label={L('Main', 'Hoofdmenu')}>
+          <a class="slip" href="#studio">{t.studioLink}</a>
+          <a class="slip" href={contact}>Contact</a>
+          <a class="slip lang-link" href={u('/nl/', '/')} hreflang={u('nl', 'en')} data-lang-switch>{t.lang}</a>
+        </nav>
+        <p class="swipe slip note" aria-hidden="true">{t.swipe}</p>
+      </div>
+
+      <!-- The studio's own sheet, sliding over the drawing -->
+      <div class="home-paper">
+        <section class="hall-wrap home-intro" id="studio">
+          <h2>{t.studioH}</h2>
+          <div>
+            <p>{t.lede}</p>
+            <div class="cat__actions"><a href={contact} class="tla-btn">{t.cta}</a></div>
+          </div>
+        </section>
+
+        <section class="hall-wrap drawn-works" id="work" aria-labelledby="work-title">
+          <div class="tla-section-header">
+            <h2 id="work-title">{t.workH}</h2>
+            <p>{t.workP}</p>
+          </div>
+          {exhibits.map((x) => (
+            <article class="drawn-work">
+              <figure class="mount"><img src={x.g.img} alt={x.g.alt} width={x.g.w} height={x.g.h} loading="lazy" decoding="async" /></figure>
+              <div>
+                <h3>{x.title}</h3>
+                <p class="note">{x.product}</p>
+                <p>{x.line}</p>
+                <a href={x.href} class="tla-btn tla-btn--outline">{x.cta}</a>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <section class="drawn-studio" aria-labelledby="who">
+          <div class="hall-wrap drawn-studio__grid">
+            <h2 id="who">{t.whoH}</h2>
+            <div>
+              <p>{t.studioP1}</p>
+              <p>{t.studioP2}</p>
+              <ul class="drawn-rules">{rules.map(([k, v]) => (<li><strong>{k}</strong><span>{v}</span></li>))}</ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="hall-wrap drawn-also">
+          <div>
+            <h2>{t.alsoH}</h2>
+            <p>{t.alsoP}</p>
+          </div>
+          <ul>
+            <li><a href="https://weddingcambox.nl" rel="noopener">WeddingCamBox</a><p>{t.wcb}</p></li>
+            <li><a href="https://shuttershare.nl" rel="noopener">ShutterShare</a><p>{t.ss}</p></li>
+          </ul>
+        </section>
+
+        <section class="shore" id="contact">
+          <div class="hall-wrap">
+            <div class="letter">
+              <h2>{t.callH}</h2>
+              <p>{t.callP}</p>
+              <div class="cat-enquiry__actions">
+                <a href={contact} class="tla-btn">{t.callBtn}</a>
+                <a href="mailto:hello@thelionsalliance.com" class="hall-link">hello@thelionsalliance.com</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <Footer lang={lang} />
+      </div>
+    </main>
+    <script>import "../../scene/paper.js";</script>
+  </body>
+</html>

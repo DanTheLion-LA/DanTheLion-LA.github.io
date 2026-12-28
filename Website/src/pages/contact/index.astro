@@ -1,8 +1,9 @@
 ---
-import "../../styles/hall.css";
-import HallHead from "../../components/hall/HallHead.astro";
-import Nav from "../../components/hall/Nav.astro";
-import Footer from "../../components/hall/Footer.astro";
+import "../../styles/drawn.css";
+import HallHead from "../../components/drawn/HallHead.astro";
+import Nav from "../../components/drawn/Nav.astro";
+import Footer from "../../components/drawn/Footer.astro";
+import Plate from "../../components/drawn/Plate.astro";
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -11,7 +12,7 @@ const year = new Date().getFullYear();
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact | The Lions Alliance</title>
-    <meta name="description" content="Get in touch with The Lions Alliance about museum partnerships, Touch Station, Puzzle Quests, wedding photo bookings or anything else." />
+    <meta name="description" content="Get in touch with The Lions Alliance about museum partnerships, Story table, Puzzle trail, wedding photo bookings or anything else." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" hreflang="en" href="https://thelionsalliance.com/contact/" />
@@ -27,12 +28,13 @@ const year = new Date().getFullYear();
     <main id="main">
 
     <!-- ── Contact Page ───────────────────────────────── -->
+    <Plate path="/contact/" lang="en" />
     <section class="tla-contactpage">
       <div class="tla-container tla-contactpage__inner">
         <header class="tla-contactpage__intro tla-fade">
           <h1>Write to us</h1>
           <p>
-            Tell us about your museum, your event or your idea: a touch table, a talking portrait, a walking quest, a wedding photo booth, or something we haven&rsquo;t built yet. We reply within one or two working days.
+            Tell us about your museum, your event or your idea: a touch table, a talking portrait, a walking quest, cameras for your wedding, or something we haven&rsquo;t built yet. We reply within one or two working days.
           </p>
           <p class="tla-contactpage__direct">
             You can also reach us directly at <a href="mailto:hello@thelionsalliance.com">hello@thelionsalliance.com</a>.
@@ -57,12 +59,12 @@ const year = new Date().getFullYear();
             <div class="tla-form__group">
               <label for="cTopic">What&rsquo;s your question about?</label>
               <select id="cTopic" name="topic">
-                <option value="Touch Station / Medelotapps">Touch Station: touchscreens for your museum</option>
-                <option value="Puzzle Quests — museum / heritage venue">Puzzle Quests: museum or heritage venue</option>
+                <option value="Touch Station / Medelotapps">Story table: touchscreens for your museum</option>
+                <option value="Puzzle Quests — museum / heritage venue">Puzzle trail: museum or heritage venue</option>
                 <option value="WeddingCamBox / ShutterShare booking">WeddingCamBox or ShutterShare booking</option>
                 <option value="Studio collaboration / partnership">Studio collaboration or partnership</option>
-                <option value="Brief aan Jan Truijen">Brief aan Jan Truijen: talking portrait</option>
-                <option value="Immersive Worlds">Immersive Worlds</option>
+                <option value="Brief aan Jan Truijen">Talking painting: Brief aan Jan Truijen</option>
+                <option value="Immersive Worlds">VR canal tour: Immersive Worlds</option>
                 <option value="Press / media">Press or media</option>
                 <option value="General question">General question</option>
                 <option value="Other">Something else</option>
@@ -87,7 +89,7 @@ const year = new Date().getFullYear();
         </div>
 
         <aside class="tla-contactpage__aside tla-fade tla-d2">
-          <h3>Other ways to reach us</h3>
+          <h2>Other ways to reach us</h2>
           <ul class="tla-contactpage__channels">
             <li>
               <span class="tla-contactpage__channel-label">Studio email</span>
@@ -102,7 +104,7 @@ const year = new Date().getFullYear();
               <a href="https://shuttershare.nl" target="_blank" rel="noopener">shuttershare.nl</a>
             </li>
             <li>
-              <span class="tla-contactpage__channel-label">Puzzle Quests &middot; pilot venue</span>
+              <span class="tla-contactpage__channel-label">Puzzle trail &middot; pilot venue</span>
               <span class="tla-contactpage__channel-text">Museum Medelo, Tomveld 2, Meijel</span>
             </li>
           </ul>
@@ -166,7 +168,7 @@ const year = new Date().getFullYear();
             if (!res.ok) throw new Error('Server error');
             form.classList.add('hidden');
             document.getElementById('formSuccess').classList.add('visible');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            (document.querySelector('.paper') ?? window).scrollTo({ top: 0, behavior: 'smooth' });
           } catch (err) {
             btn.disabled    = false;
             btn.textContent = 'Send message';

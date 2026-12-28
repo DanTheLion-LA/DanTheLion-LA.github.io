@@ -4,7 +4,7 @@
    here, EN and NL side by side, so the two can't drift apart.
    Keep it true: if the site starts using a new service (analytics, embeds,
    fonts, forms), add it here in the same commit. */
-import "../../styles/hall.css";
+import "../../styles/drawn.css";
 import HallHead from "./HallHead.astro";
 import Nav from "./Nav.astro";
 import Footer from "./Footer.astro";
@@ -13,7 +13,7 @@ interface Props { lang: 'en' | 'nl' }
 const { lang } = Astro.props;
 const nl = lang === 'nl';
 const L = (en: string, nlText: string) => (nl ? nlText : en);
-const updated = L('Last updated: 25 November 2026', 'Laatst bijgewerkt: 25 november 2026');
+const updated = L('Last updated: 28 December 2026', 'Laatst bijgewerkt: 28 december 2026');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -36,10 +36,9 @@ const updated = L('Last updated: 25 November 2026', 'Laatst bijgewerkt: 25 novem
     <Nav lang={lang} alt={L('/privacy/nl/', '/privacy/')} />
 
     <main id="main">
-      <section class="hall-section privacy">
+      <section class="privacy">
         <div class="hall-wrap">
           <div class="cat__entry">
-            <div class="cat__crumb"><a href={L('/', '/nl/')}>The Lions Alliance</a> &middot; Privacy</div>
             <h1>{L('Privacy statement', 'Privacyverklaring')}</h1>
             <p class="cat__lede">{L(
               'We keep this short because we collect very little. This statement covers thelionsalliance.com. WeddingCamBox and ShutterShare have their own privacy statements on their own websites.',
@@ -88,10 +87,6 @@ const updated = L('Last updated: 25 November 2026', 'Laatst bijgewerkt: 25 novem
                 'GitHub Pages host de website en Cloudflare staat ervoor voor snelheid en beveiliging. Cloudflare kan een strikt noodzakelijke beveiligingscookie plaatsen om bots tegen te houden.'
               )}</li>
               <li>{L(
-                'Google Fonts delivers the typeface the website is set in.',
-                'Google Fonts levert het lettertype waarin de website gezet is.'
-              )}</li>
-              <li>{L(
                 'YouTube plays the videos embedded on some pages. On the Immersive Worlds page the videos load with the page; elsewhere a video only loads once you click it. YouTube may set its own cookies when a video loads.',
                 'YouTube speelt de video’s af die op sommige pagina’s staan. Op de pagina Immersive Worlds laden de video’s met de pagina mee; elders laadt een video pas als u erop klikt. YouTube kan eigen cookies plaatsen zodra een video laadt.'
               )}</li>
@@ -138,7 +133,11 @@ const updated = L('Last updated: 25 November 2026', 'Laatst bijgewerkt: 25 novem
 </html>
 
 <style>
-  .privacy__updated { margin-top: var(--s4); font-size: 0.875rem; color: var(--ink-muted); }
+  .privacy { padding-block: 48px 104px; }
+  .privacy h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+  .privacy .cat__lede { margin-top: 24px; }
+  .privacy .cat-section { margin-top: 56px; }
+  .privacy__updated { margin-top: var(--s4); font-size: 0.875rem; color: var(--ink-soft); }
   .privacy .cat-section > p + p { margin-top: var(--s4); }
   .privacy .cat-section a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .privacy__list { margin-top: var(--s4); max-width: 62ch; padding-left: 1.25em; list-style: disc; }

@@ -1,6 +1,6 @@
 ---
 // Catalogue entry. Dutch mirror: ./nl/index.astro (edit both together).
-import CataloguePage from "../../components/hall/CataloguePage.astro";
+import CataloguePage from "../../components/drawn/CataloguePage.astro";
 const wip = "/images/puzzle-quests/skeleton-key-wip";
 ---
 <CataloguePage
@@ -10,14 +10,7 @@ const wip = "/images/puzzle-quests/skeleton-key-wip";
   description="Hand-built walking quests for museums and heritage venues, carried by a physical prop instead of an app. Skeleton Key is first, in build and testing with Museum Medelo in Meijel."
   crumb="Walking quests"
   h1="Puzzle Quests"
-  facts={[
-    ["Object", "Walking quest with a hand-built prop"],
-    ["First quest", "Skeleton Key: De Vlucht door de Peel"],
-    ["Route", "Meijel, about 5 km, eight hidden lock-stations"],
-    ["Venue", "Museum Medelo, Tomveld 2, Meijel"],
-    ["Partner", "Heemkundevereniging Medelo"],
-    ["Status", "In build and testing; trail run next"],
-  ]}
+  about="Our first trail is called &lsquo;De Vlucht door de Peel&rsquo;. The route is about 5 km long, starts at Museum Medelo in Meijel and passes eight hidden locks. We are making it together with Heemkundevereniging Medelo. The key and the locks are being built and tested now; a trial walk with real players comes next."
   lede="A local legend, discovered on foot. Visitors carry a hand-built key out of the museum and along a route through the landscape. No app, no screen, no host needed."
   plate={{
     src: `${wip}/IMG20260901145952.webp`, w: 1600, h: 1200, vt: "exhibit-key",
