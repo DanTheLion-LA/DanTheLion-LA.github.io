@@ -7,18 +7,17 @@
    "entries": [
     {
      "id": "3200-bc",
-     "title": "3200 v.Chr. — Writing begins",
-     "thumbnail": "content/tijdlijn/3200-bc/plaat.webp",
+     "title": "Het eerste schrift",
      "items": [
       {
        "imagePath": "content/tijdlijn/3200-bc/beeld-1.webp",
        "width": 860,
        "height": 645,
        "caption": {
-        "nl": "Writing begins",
+        "nl": "Het eerste schrift",
         "en": "Writing begins",
-        "de": "Writing begins",
-        "fr": "Writing begins"
+        "de": "Die erste Schrift",
+        "fr": "Les débuts de l'écriture"
        },
        "credit": "Wikimedia Commons · CC BY-SA 3.0"
       },
@@ -27,10 +26,10 @@
        "width": 593,
        "height": 860,
        "caption": {
-        "nl": "Writing begins",
+        "nl": "Het eerste schrift",
         "en": "Writing begins",
-        "de": "Writing begins",
-        "fr": "Writing begins"
+        "de": "Die erste Schrift",
+        "fr": "Les débuts de l'écriture"
        },
        "credit": "Wikimedia Commons · FAL"
       },
@@ -39,29 +38,41 @@
        "width": 860,
        "height": 860,
        "caption": {
-        "nl": "Writing begins",
+        "nl": "Het eerste schrift",
         "en": "Writing begins",
-        "de": "Writing begins",
-        "fr": "Writing begins"
+        "de": "Die erste Schrift",
+        "fr": "Les débuts de l'écriture"
        },
        "credit": "Wikimedia Commons · CC BY-SA 3.0 fr"
       }
-     ]
+     ],
+     "year": -3200,
+     "name": {
+      "nl": "Het eerste schrift",
+      "en": "Writing begins",
+      "de": "Die erste Schrift",
+      "fr": "Les débuts de l'écriture"
+     },
+     "text": {
+      "nl": "In de steden van Mesopotamië drukken schrijvers tekens in natte klei. Geen verhalen, maar boekhouding: hoeveel graan er binnenkwam en wie er bier kreeg.",
+      "en": "In the cities of Mesopotamia, scribes press signs into wet clay. Not stories but bookkeeping: how much grain came in, and who was given beer.",
+      "de": "In den Städten Mesopotamiens drücken Schreiber Zeichen in feuchten Ton. Keine Geschichten, sondern Buchhaltung: wie viel Getreide hereinkam und wer Bier erhielt.",
+      "fr": "Dans les villes de Mésopotamie, des scribes impriment des signes dans l'argile humide. Pas des récits, mais des comptes : le grain reçu, la bière distribuée."
+     }
     },
     {
      "id": "776-bc",
-     "title": "776 v.Chr. — The first Olympiad",
-     "thumbnail": "content/tijdlijn/776-bc/plaat.webp",
+     "title": "De eerste Olympische Spelen",
      "items": [
       {
        "imagePath": "content/tijdlijn/776-bc/beeld-1.webp",
        "width": 860,
        "height": 645,
        "caption": {
-        "nl": "The first Olympiad",
-        "en": "The first Olympiad",
-        "de": "The first Olympiad",
-        "fr": "The first Olympiad"
+        "nl": "De eerste Olympische Spelen",
+        "en": "The first Olympic Games",
+        "de": "Die ersten Olympischen Spiele",
+        "fr": "Les premiers Jeux olympiques"
        },
        "credit": "Wikimedia Commons · CC BY 3.0"
       },
@@ -70,10 +81,10 @@
        "width": 482,
        "height": 860,
        "caption": {
-        "nl": "The first Olympiad",
-        "en": "The first Olympiad",
-        "de": "The first Olympiad",
-        "fr": "The first Olympiad"
+        "nl": "De eerste Olympische Spelen",
+        "en": "The first Olympic Games",
+        "de": "Die ersten Olympischen Spiele",
+        "fr": "Les premiers Jeux olympiques"
        },
        "credit": "Wikimedia Commons · Public domain"
       },
@@ -82,29 +93,41 @@
        "width": 860,
        "height": 645,
        "caption": {
-        "nl": "The first Olympiad",
-        "en": "The first Olympiad",
-        "de": "The first Olympiad",
-        "fr": "The first Olympiad"
+        "nl": "De eerste Olympische Spelen",
+        "en": "The first Olympic Games",
+        "de": "Die ersten Olympischen Spiele",
+        "fr": "Les premiers Jeux olympiques"
        },
        "credit": "Wikimedia Commons · CC BY-SA 2.0"
       }
-     ]
+     ],
+     "year": -776,
+     "name": {
+      "nl": "De eerste Olympische Spelen",
+      "en": "The first Olympic Games",
+      "de": "Die ersten Olympischen Spiele",
+      "fr": "Les premiers Jeux olympiques"
+     },
+     "text": {
+      "nl": "Volgens de overlevering begint het in Olympia met één onderdeel: een hardloopwedstrijd. De winnaar is Koroibos, een kok uit Elis.",
+      "en": "By tradition it starts at Olympia with a single event: a running race. The winner is Koroibos, a cook from Elis.",
+      "de": "Der Überlieferung nach beginnt es in Olympia mit einem einzigen Wettkampf: einem Lauf. Sieger ist Koroibos, ein Koch aus Elis.",
+      "fr": "Selon la tradition, tout commence à Olympie par une seule épreuve : une course à pied. Le vainqueur est Koroïbos, un cuisinier d'Élis."
+     }
     },
     {
      "id": "221-bc",
-     "title": "221 v.Chr. — China unified",
-     "thumbnail": "content/tijdlijn/221-bc/plaat.webp",
+     "title": "China wordt één rijk",
      "items": [
       {
        "imagePath": "content/tijdlijn/221-bc/beeld-1.webp",
        "width": 860,
        "height": 646,
        "caption": {
-        "nl": "China unified",
-        "en": "China unified",
-        "de": "China unified",
-        "fr": "China unified"
+        "nl": "China wordt één rijk",
+        "en": "China becomes one empire",
+        "de": "China wird ein Reich",
+        "fr": "La Chine devient un empire"
        },
        "credit": "Wikimedia Commons · CC BY-SA 4.0"
       },
@@ -113,10 +136,10 @@
        "width": 860,
        "height": 646,
        "caption": {
-        "nl": "China unified",
-        "en": "China unified",
-        "de": "China unified",
-        "fr": "China unified"
+        "nl": "China wordt één rijk",
+        "en": "China becomes one empire",
+        "de": "China wird ein Reich",
+        "fr": "La Chine devient un empire"
        },
        "credit": "Wikimedia Commons · CC BY-SA 4.0"
       },
@@ -125,29 +148,41 @@
        "width": 860,
        "height": 495,
        "caption": {
-        "nl": "China unified",
-        "en": "China unified",
-        "de": "China unified",
-        "fr": "China unified"
+        "nl": "China wordt één rijk",
+        "en": "China becomes one empire",
+        "de": "China wird ein Reich",
+        "fr": "La Chine devient un empire"
        },
        "credit": "Wikimedia Commons · CC BY-SA 4.0"
       }
-     ]
+     ],
+     "year": -221,
+     "name": {
+      "nl": "China wordt één rijk",
+      "en": "China becomes one empire",
+      "de": "China wird ein Reich",
+      "fr": "La Chine devient un empire"
+     },
+     "text": {
+      "nl": "De koning van Qin verslaat de laatste van zijn rivalen en noemt zich de eerste keizer. Voortaan gelden overal dezelfde munten, maten en schrifttekens.",
+      "en": "The king of Qin defeats the last of his rivals and calls himself the first emperor. From now on coins, measures and written characters are the same everywhere.",
+      "de": "Der König von Qin besiegt den letzten seiner Rivalen und nennt sich Erster Kaiser. Fortan gelten überall dieselben Münzen, Maße und Schriftzeichen.",
+      "fr": "Le roi de Qin vainc le dernier de ses rivaux et se proclame premier empereur. Monnaies, mesures et écriture sont désormais les mêmes partout."
+     }
     },
     {
      "id": "79",
-     "title": "79 — Vesuvius buries Pompeii",
-     "thumbnail": "content/tijdlijn/79/plaat.webp",
+     "title": "De Vesuvius bedelft Pompeï",
      "items": [
       {
        "imagePath": "content/tijdlijn/79/beeld-1.webp",
        "width": 860,
        "height": 574,
        "caption": {
-        "nl": "Vesuvius buries Pompeii",
+        "nl": "De Vesuvius bedelft Pompeï",
         "en": "Vesuvius buries Pompeii",
-        "de": "Vesuvius buries Pompeii",
-        "fr": "Vesuvius buries Pompeii"
+        "de": "Der Vesuv begräbt Pompeji",
+        "fr": "Le Vésuve ensevelit Pompéi"
        },
        "credit": "Wikimedia Commons · CC BY-SA 3.0"
       },
@@ -156,10 +191,10 @@
        "width": 860,
        "height": 535,
        "caption": {
-        "nl": "Vesuvius buries Pompeii",
+        "nl": "De Vesuvius bedelft Pompeï",
         "en": "Vesuvius buries Pompeii",
-        "de": "Vesuvius buries Pompeii",
-        "fr": "Vesuvius buries Pompeii"
+        "de": "Der Vesuv begräbt Pompeji",
+        "fr": "Le Vésuve ensevelit Pompéi"
        },
        "credit": "Wikimedia Commons · Public domain"
       },
@@ -168,29 +203,41 @@
        "width": 860,
        "height": 604,
        "caption": {
-        "nl": "Vesuvius buries Pompeii",
+        "nl": "De Vesuvius bedelft Pompeï",
         "en": "Vesuvius buries Pompeii",
-        "de": "Vesuvius buries Pompeii",
-        "fr": "Vesuvius buries Pompeii"
+        "de": "Der Vesuv begräbt Pompeji",
+        "fr": "Le Vésuve ensevelit Pompéi"
        },
        "credit": "Wikimedia Commons · Public domain"
       }
-     ]
+     ],
+     "year": 79,
+     "name": {
+      "nl": "De Vesuvius bedelft Pompeï",
+      "en": "Vesuvius buries Pompeii",
+      "de": "Der Vesuv begräbt Pompeji",
+      "fr": "Le Vésuve ensevelit Pompéi"
+     },
+     "text": {
+      "nl": "De uitbarsting bedelft Pompeï en Herculaneum onder as en puin. Eeuwen later komen de straten, de winkels en zelfs het brood weer tevoorschijn.",
+      "en": "The eruption buries Pompeii and Herculaneum under ash and debris. Centuries later the streets, the shops and even the bread come to light again.",
+      "de": "Der Ausbruch begräbt Pompeji und Herculaneum unter Asche und Geröll. Jahrhunderte später kommen Straßen, Läden und sogar das Brot wieder zum Vorschein.",
+      "fr": "L'éruption ensevelit Pompéi et Herculanum sous la cendre. Des siècles plus tard, les rues, les boutiques et même le pain réapparaissent."
+     }
     },
     {
      "id": "1088",
-     "title": "1088 — The first university",
-     "thumbnail": "content/tijdlijn/1088/plaat.webp",
+     "title": "De eerste universiteit",
      "items": [
       {
        "imagePath": "content/tijdlijn/1088/beeld-1.webp",
        "width": 860,
        "height": 573,
        "caption": {
-        "nl": "The first university",
+        "nl": "De eerste universiteit",
         "en": "The first university",
-        "de": "The first university",
-        "fr": "The first university"
+        "de": "Die erste Universität",
+        "fr": "La première université"
        },
        "credit": "Wikimedia Commons · CC BY-SA 3.0"
       },
@@ -199,10 +246,10 @@
        "width": 860,
        "height": 568,
        "caption": {
-        "nl": "The first university",
+        "nl": "De eerste universiteit",
         "en": "The first university",
-        "de": "The first university",
-        "fr": "The first university"
+        "de": "Die erste Universität",
+        "fr": "La première université"
        },
        "credit": "Wikimedia Commons · CC BY-SA 4.0"
       },
@@ -211,29 +258,41 @@
        "width": 860,
        "height": 331,
        "caption": {
-        "nl": "The first university",
+        "nl": "De eerste universiteit",
         "en": "The first university",
-        "de": "The first university",
-        "fr": "The first university"
+        "de": "Die erste Universität",
+        "fr": "La première université"
        },
        "credit": "Wikimedia Commons · CC BY-SA 3.0"
       }
-     ]
+     ],
+     "year": 1088,
+     "name": {
+      "nl": "De eerste universiteit",
+      "en": "The first university",
+      "de": "Die erste Universität",
+      "fr": "La première université"
+     },
+     "text": {
+      "nl": "In Bologna huren studenten hun eigen docenten in om Romeins recht te leren. De universiteit die daaruit groeit, bestaat nog altijd.",
+      "en": "In Bologna, students hire their own teachers to learn Roman law. The university that grows out of it still exists.",
+      "de": "In Bologna stellen Studenten eigene Lehrer ein, um römisches Recht zu lernen. Die Universität, die daraus entsteht, gibt es noch heute.",
+      "fr": "À Bologne, des étudiants engagent leurs propres maîtres pour apprendre le droit romain. L'université qui en est née existe toujours."
+     }
     },
     {
      "id": "1440",
-     "title": "1440 — Movable type in Europe",
-     "thumbnail": "content/tijdlijn/1440/plaat.webp",
+     "title": "Drukken met losse letters",
      "items": [
       {
        "imagePath": "content/tijdlijn/1440/beeld-1.webp",
        "width": 860,
        "height": 636,
        "caption": {
-        "nl": "Movable type in Europe",
-        "en": "Movable type in Europe",
-        "de": "Movable type in Europe",
-        "fr": "Movable type in Europe"
+        "nl": "Drukken met losse letters",
+        "en": "Printing with movable type",
+        "de": "Drucken mit beweglichen Lettern",
+        "fr": "L'imprimerie à caractères mobiles"
        },
        "credit": "Wikimedia Commons · Public domain"
       },
@@ -242,10 +301,10 @@
        "width": 645,
        "height": 860,
        "caption": {
-        "nl": "Movable type in Europe",
-        "en": "Movable type in Europe",
-        "de": "Movable type in Europe",
-        "fr": "Movable type in Europe"
+        "nl": "Drukken met losse letters",
+        "en": "Printing with movable type",
+        "de": "Drucken mit beweglichen Lettern",
+        "fr": "L'imprimerie à caractères mobiles"
        },
        "credit": "Wikimedia Commons · CC BY-SA 4.0"
       },
@@ -254,29 +313,41 @@
        "width": 860,
        "height": 542,
        "caption": {
-        "nl": "Movable type in Europe",
-        "en": "Movable type in Europe",
-        "de": "Movable type in Europe",
-        "fr": "Movable type in Europe"
+        "nl": "Drukken met losse letters",
+        "en": "Printing with movable type",
+        "de": "Drucken mit beweglichen Lettern",
+        "fr": "L'imprimerie à caractères mobiles"
        },
        "credit": "Wikimedia Commons · No restrictions"
       }
-     ]
+     ],
+     "year": 1440,
+     "name": {
+      "nl": "Drukken met losse letters",
+      "en": "Printing with movable type",
+      "de": "Drucken mit beweglichen Lettern",
+      "fr": "L'imprimerie à caractères mobiles"
+     },
+     "text": {
+      "nl": "Johannes Gutenberg giet letters van metaal die steeds opnieuw te gebruiken zijn. Een boek hoeft niet langer met de hand te worden overgeschreven.",
+      "en": "Johannes Gutenberg casts metal letters that can be used again and again. A book no longer has to be copied out by hand.",
+      "de": "Johannes Gutenberg gießt Lettern aus Metall, die sich immer wieder verwenden lassen. Ein Buch muss nicht länger von Hand abgeschrieben werden.",
+      "fr": "Johannes Gutenberg fond des lettres de métal réutilisables. Un livre n'a plus besoin d'être copié à la main."
+     }
     },
     {
      "id": "1492",
-     "title": "1492 — The Atlantic crossed",
-     "thumbnail": "content/tijdlijn/1492/plaat.webp",
+     "title": "De oversteek van Columbus",
      "items": [
       {
        "imagePath": "content/tijdlijn/1492/beeld-1.webp",
        "width": 860,
        "height": 578,
        "caption": {
-        "nl": "The Atlantic crossed",
-        "en": "The Atlantic crossed",
-        "de": "The Atlantic crossed",
-        "fr": "The Atlantic crossed"
+        "nl": "De oversteek van Columbus",
+        "en": "Columbus crosses the Atlantic",
+        "de": "Kolumbus überquert den Atlantik",
+        "fr": "Colomb traverse l'Atlantique"
        },
        "credit": "Wikimedia Commons · Public domain"
       },
@@ -285,10 +356,10 @@
        "width": 860,
        "height": 571,
        "caption": {
-        "nl": "The Atlantic crossed",
-        "en": "The Atlantic crossed",
-        "de": "The Atlantic crossed",
-        "fr": "The Atlantic crossed"
+        "nl": "De oversteek van Columbus",
+        "en": "Columbus crosses the Atlantic",
+        "de": "Kolumbus überquert den Atlantik",
+        "fr": "Colomb traverse l'Atlantique"
        },
        "credit": "Wikimedia Commons · Public domain"
       },
@@ -297,29 +368,41 @@
        "width": 860,
        "height": 642,
        "caption": {
-        "nl": "The Atlantic crossed",
-        "en": "The Atlantic crossed",
-        "de": "The Atlantic crossed",
-        "fr": "The Atlantic crossed"
+        "nl": "De oversteek van Columbus",
+        "en": "Columbus crosses the Atlantic",
+        "de": "Kolumbus überquert den Atlantik",
+        "fr": "Colomb traverse l'Atlantique"
        },
        "credit": "Wikimedia Commons · Public domain"
       }
-     ]
+     ],
+     "year": 1492,
+     "name": {
+      "nl": "De oversteek van Columbus",
+      "en": "Columbus crosses the Atlantic",
+      "de": "Kolumbus überquert den Atlantik",
+      "fr": "Colomb traverse l'Atlantique"
+     },
+     "text": {
+      "nl": "Na vijf weken op open zee ziet de bemanning van Columbus land: een eiland in de Bahama's. Zelf denkt hij dat hij Azië heeft bereikt.",
+      "en": "After five weeks on the open sea, Columbus's crew sights land: an island in the Bahamas. He himself believes he has reached Asia.",
+      "de": "Nach fünf Wochen auf offener See sichtet die Mannschaft von Kolumbus Land: eine Insel der Bahamas. Er selbst glaubt, Asien erreicht zu haben.",
+      "fr": "Après cinq semaines en haute mer, l'équipage de Colomb aperçoit la terre : une île des Bahamas. Lui-même croit avoir atteint l'Asie."
+     }
     },
     {
      "id": "1687",
-     "title": "1687 — Newton's Principia",
-     "thumbnail": "content/tijdlijn/1687/plaat.webp",
+     "title": "Newton en de zwaartekracht",
      "items": [
       {
        "imagePath": "content/tijdlijn/1687/beeld-1.webp",
        "width": 860,
        "height": 464,
        "caption": {
-        "nl": "Newton's Principia",
-        "en": "Newton's Principia",
-        "de": "Newton's Principia",
-        "fr": "Newton's Principia"
+        "nl": "Newton en de zwaartekracht",
+        "en": "Newton and gravity",
+        "de": "Newton und die Schwerkraft",
+        "fr": "Newton et la gravitation"
        },
        "credit": "Wikimedia Commons · CC BY 4.0"
       },
@@ -328,10 +411,10 @@
        "width": 860,
        "height": 646,
        "caption": {
-        "nl": "Newton's Principia",
-        "en": "Newton's Principia",
-        "de": "Newton's Principia",
-        "fr": "Newton's Principia"
+        "nl": "Newton en de zwaartekracht",
+        "en": "Newton and gravity",
+        "de": "Newton und die Schwerkraft",
+        "fr": "Newton et la gravitation"
        },
        "credit": "Wikimedia Commons · CC BY-SA 4.0"
       },
@@ -340,48 +423,72 @@
        "width": 860,
        "height": 572,
        "caption": {
-        "nl": "Newton's Principia",
-        "en": "Newton's Principia",
-        "de": "Newton's Principia",
-        "fr": "Newton's Principia"
+        "nl": "Newton en de zwaartekracht",
+        "en": "Newton and gravity",
+        "de": "Newton und die Schwerkraft",
+        "fr": "Newton et la gravitation"
        },
        "credit": "Wikimedia Commons · CC0"
       }
-     ]
+     ],
+     "year": 1687,
+     "name": {
+      "nl": "Newton en de zwaartekracht",
+      "en": "Newton and gravity",
+      "de": "Newton und die Schwerkraft",
+      "fr": "Newton et la gravitation"
+     },
+     "text": {
+      "nl": "Isaac Newton publiceert zijn Principia. Dezelfde wet die een appel laat vallen, houdt de maan in haar baan.",
+      "en": "Isaac Newton publishes his Principia. The same law that makes an apple fall keeps the moon in its orbit.",
+      "de": "Isaac Newton veröffentlicht seine Principia. Dasselbe Gesetz, das einen Apfel fallen lässt, hält den Mond auf seiner Bahn.",
+      "fr": "Isaac Newton publie ses Principia. La loi qui fait tomber une pomme retient aussi la Lune sur son orbite."
+     }
     },
     {
      "id": "1869",
-     "title": "1869 — Two seas joined",
-     "thumbnail": "content/tijdlijn/1869/plaat.webp",
+     "title": "Het Suezkanaal gaat open",
      "items": [
       {
        "imagePath": "content/tijdlijn/1869/beeld-1.webp",
        "width": 860,
        "height": 573,
        "caption": {
-        "nl": "Two seas joined",
-        "en": "Two seas joined",
-        "de": "Two seas joined",
-        "fr": "Two seas joined"
+        "nl": "Het Suezkanaal gaat open",
+        "en": "The Suez Canal opens",
+        "de": "Der Suezkanal wird eröffnet",
+        "fr": "L'ouverture du canal de Suez"
        },
        "credit": "Wikimedia Commons · CC BY-SA 2.5"
       }
-     ]
+     ],
+     "year": 1869,
+     "name": {
+      "nl": "Het Suezkanaal gaat open",
+      "en": "The Suez Canal opens",
+      "de": "Der Suezkanal wird eröffnet",
+      "fr": "L'ouverture du canal de Suez"
+     },
+     "text": {
+      "nl": "Na tien jaar graven zijn de Middellandse Zee en de Rode Zee verbonden. Schepen naar Azië hoeven niet meer om Afrika heen.",
+      "en": "After ten years of digging, the Mediterranean and the Red Sea are joined. Ships bound for Asia no longer have to sail around Africa.",
+      "de": "Nach zehn Jahren Grabung sind Mittelmeer und Rotes Meer verbunden. Schiffe nach Asien müssen nicht mehr um Afrika herumfahren.",
+      "fr": "Après dix ans de travaux, la Méditerranée et la mer Rouge sont reliées. Les navires en route vers l'Asie n'ont plus à contourner l'Afrique."
+     }
     },
     {
      "id": "1969",
-     "title": "1969 — A footprint on the Moon",
-     "thumbnail": "content/tijdlijn/1969/plaat.webp",
+     "title": "De eerste mensen op de maan",
      "items": [
       {
        "imagePath": "content/tijdlijn/1969/beeld-1.webp",
        "width": 860,
        "height": 579,
        "caption": {
-        "nl": "A footprint on the Moon",
-        "en": "A footprint on the Moon",
-        "de": "A footprint on the Moon",
-        "fr": "A footprint on the Moon"
+        "nl": "De eerste mensen op de maan",
+        "en": "The first people on the moon",
+        "de": "Die ersten Menschen auf dem Mond",
+        "fr": "Les premiers hommes sur la Lune"
        },
        "credit": "Wikimedia Commons · Public domain"
       },
@@ -390,10 +497,10 @@
        "width": 860,
        "height": 645,
        "caption": {
-        "nl": "A footprint on the Moon",
-        "en": "A footprint on the Moon",
-        "de": "A footprint on the Moon",
-        "fr": "A footprint on the Moon"
+        "nl": "De eerste mensen op de maan",
+        "en": "The first people on the moon",
+        "de": "Die ersten Menschen auf dem Mond",
+        "fr": "Les premiers hommes sur la Lune"
        },
        "credit": "Wikimedia Commons · CC BY-SA 4.0"
       },
@@ -402,14 +509,27 @@
        "width": 860,
        "height": 604,
        "caption": {
-        "nl": "A footprint on the Moon",
-        "en": "A footprint on the Moon",
-        "de": "A footprint on the Moon",
-        "fr": "A footprint on the Moon"
+        "nl": "De eerste mensen op de maan",
+        "en": "The first people on the moon",
+        "de": "Die ersten Menschen auf dem Mond",
+        "fr": "Les premiers hommes sur la Lune"
        },
        "credit": "Wikimedia Commons · Public domain"
       }
-     ]
+     ],
+     "year": 1969,
+     "name": {
+      "nl": "De eerste mensen op de maan",
+      "en": "The first people on the moon",
+      "de": "Die ersten Menschen auf dem Mond",
+      "fr": "Les premiers hommes sur la Lune"
+     },
+     "text": {
+      "nl": "Neil Armstrong en Buzz Aldrin lopen ruim twee uur over de maan. Michael Collins blijft intussen alleen in de ruimte en vliegt zijn rondjes.",
+      "en": "Neil Armstrong and Buzz Aldrin walk on the moon for more than two hours. Michael Collins stays behind in orbit, alone.",
+      "de": "Neil Armstrong und Buzz Aldrin gehen mehr als zwei Stunden auf dem Mond umher. Michael Collins kreist derweil allein im All.",
+      "fr": "Neil Armstrong et Buzz Aldrin marchent plus de deux heures sur la Lune. Michael Collins, lui, reste seul en orbite."
+     }
     }
    ],
    "warnings": []
@@ -1508,10 +1628,10 @@
       "fr": "Hatchepsout"
      },
      "subtitle": {
-      "nl": "Egyptische farao (1507 v.Chr.-1458 v.Chr.) · r. 1479 BC – 1458 BC",
-      "en": "Pharaoh of Egypt from 1479 to 1458 BC · r. 1479 BC – 1458 BC",
-      "de": "altägyptische Königin, 5. Pharaonin der 18. Dynastie · r. 1479 BC – 1458 BC",
-      "fr": "reine-pharaon, cinquième souverain de la XVIIIe dynastie de l'Égypte a · r. 1479 BC – 1458 BC"
+      "nl": "Egyptische farao (1507 v.Chr.-1458 v.Chr.)",
+      "en": "Pharaoh of Egypt from 1479 to 1458 BC",
+      "de": "altägyptische Königin, 5. Pharaonin der 18. Dynastie",
+      "fr": "reine-pharaon, cinquième souverain de la XVIIIe dynastie de l'Égypte a"
      },
      "period": {
       "from": -1479,
@@ -1523,16 +1643,6 @@
       "de": "<p>Hatschepsut war eine altägyptische Königin (Pharaonin). Sie wird der 18. Dynastie zugerechnet. Nach ägyptischer Chronologie regierte sie etwa von 1479 bis 1458 v. Chr..</p>",
       "fr": "<p>Hatchepsout est une reine de l'Égypte antique, qui est devenue pharaonne, cinquième souveraine de la XVIIIe dynastie.</p>"
      },
-     "facts": [
-      {
-       "key": "Rijk",
-       "value": "Egypt"
-      },
-      {
-       "key": "Regeerperiode",
-       "value": "r. 1479 BC – 1458 BC"
-      }
-     ],
      "document": {
       "title": "Hatshepsut — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Hatshepsut"
@@ -1548,10 +1658,10 @@
        "width": 646,
        "height": 860,
        "caption": {
-        "nl": "Seated Statue of Hatshepsut MET Hatshepsut2012 %28cropped%29",
-        "en": "Seated Statue of Hatshepsut MET Hatshepsut2012 %28cropped%29",
-        "de": "Seated Statue of Hatshepsut MET Hatshepsut2012 %28cropped%29",
-        "fr": "Seated Statue of Hatshepsut MET Hatshepsut2012 %28cropped%29"
+        "nl": "Seated Statue of Hatshepsut MET Hatshepsut2012 (cropped)",
+        "en": "Seated Statue of Hatshepsut MET Hatshepsut2012 (cropped)",
+        "de": "Seated Statue of Hatshepsut MET Hatshepsut2012 (cropped)",
+        "fr": "Seated Statue of Hatshepsut MET Hatshepsut2012 (cropped)"
        },
        "credit": "Wikimedia Commons · see Wikimedia Commons"
       },
@@ -1641,10 +1751,10 @@
       "fr": "Ashoka"
      },
      "subtitle": {
-      "nl": "heerser uit Mauriaanse Rijk (304v Chr-232v Chr) · r. 268 BC – 232 BC",
-      "en": "Mauryan emperor from 269 to 232 BCE · r. 268 BC – 232 BC",
-      "de": "Herrscher der altindischen Dynastie der Maurya · r. 268 BC – 232 BC",
-      "fr": "empereur indien de la dynastie Maurya (IIIe s. av. notre ère) · r. 268 BC – 232 BC"
+      "nl": "heerser uit Mauriaanse Rijk (304v Chr-232v Chr)",
+      "en": "Mauryan emperor from 269 to 232 BCE",
+      "de": "Herrscher der altindischen Dynastie der Maurya",
+      "fr": "empereur indien de la dynastie Maurya (IIIe s. av. notre ère)"
      },
      "period": {
       "from": -268,
@@ -1656,16 +1766,6 @@
       "de": "<p>Aśoka oder Ashoka war ein Herrscher der indischen Dynastie der Maurya. Er regierte in den Jahren 268–232 v. Chr.; er war der Sohn von Bindusara und Enkel des Dynastiegründers Chandragupta Maurya, der im nordostindischen Reich Magadha – dem Kernland des frühen Buddhismus – die Grundlagen für das größte Reich der indischen Antike gelegt hatte.</p>",
       "fr": "<p>Ashoka ou Aśoka, né vers 304 av. J.-C. et mort en 232 av. J.-C., est le troisième empereur de la dynastie indienne des Maurya.</p>"
      },
-     "facts": [
-      {
-       "key": "Rijk",
-       "value": "Maurya Empire"
-      },
-      {
-       "key": "Regeerperiode",
-       "value": "r. 268 BC – 232 BC"
-      }
-     ],
      "document": {
       "title": "Ashoka — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Ashoka"
@@ -1681,10 +1781,10 @@
        "width": 860,
        "height": 821,
        "caption": {
-        "nl": "Ashoka%27s visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway",
-        "en": "Ashoka%27s visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway",
-        "de": "Ashoka%27s visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway",
-        "fr": "Ashoka%27s visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway"
+        "nl": "Ashoka's visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway",
+        "en": "Ashoka's visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway",
+        "de": "Ashoka's visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway",
+        "fr": "Ashoka's visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway"
        },
        "credit": "Wikimedia Commons · see Wikimedia Commons"
       },
@@ -1774,10 +1874,10 @@
       "fr": "Cléopâtre VII"
      },
      "subtitle": {
-      "nl": "politica uit het oude Egypte (68v Chr–29v Chr) · r. 51 BC – 30 BC",
-      "en": "Pharaoh of Egypt from 51 to 30 BC · r. 51 BC – 30 BC",
-      "de": "letzte Königin des ägyptischen Ptolemäerreiches und letzter weiblicher · r. 51 BC – 30 BC",
-      "fr": "reine d'Égypte, de 51 à 30 av. J.-C. · r. 51 BC – 30 BC"
+      "nl": "politica uit het oude Egypte (68v Chr–29v Chr)",
+      "en": "Pharaoh of Egypt from 51 to 30 BC",
+      "de": "letzte Königin des ägyptischen Ptolemäerreiches und letzter weiblicher",
+      "fr": "reine d'Égypte, de 51 à 30 av. J.-C."
      },
      "period": {
       "from": -51,
@@ -1789,16 +1889,6 @@
       "de": "<p>Kleopatra VII. Thea Philopator herrschte als letzter Pharao der makedonisch-griechischen Dynastie der Ptolemäer von 51 v. Chr. bis 30 v. Chr. über Ägypten. In den ersten vier Jahren regierte sie zunächst gemeinsam mit ihrem Bruder Ptolemaios XIII., der 47 v. Chr. im Alter von 14 Jahren starb, später mit anderen männlichen Mitregenten, da unter der Garantie Roms gesetzliche Regelungen eine Doppelbesetzung des Thrones vorsahen.</p>",
       "fr": "<p>Cléopâtre VII Philopator ou simplement Cléopâtre, née vers 69 av. J.-C. à Alexandrie (Égypte) et morte dans la même ville le 12 août 30 av. J.-C., est une reine d'Égypte antique de la dynastie lagide.</p>"
      },
-     "facts": [
-      {
-       "key": "Rijk",
-       "value": "Ptolemaic Egypt"
-      },
-      {
-       "key": "Regeerperiode",
-       "value": "r. 51 BC – 30 BC"
-      }
-     ],
      "document": {
       "title": "Cleopatra — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Cleopatra"
@@ -1907,10 +1997,10 @@
       "fr": "Charlemagne"
      },
      "subtitle": {
-      "nl": "koning der Franken (vanaf 9 oktober 768) en keizer van het Roomse Rijk · r. 768 AD – 814 AD",
-      "en": "Carolingian emperor from 800 to 814 · r. 768 AD – 814 AD",
-      "de": "König des Fränkischen Reiches und römischer Kaiser · r. 768 AD – 814 AD",
-      "fr": "empereur d'Occident et roi des Francs · r. 768 AD – 814 AD"
+      "nl": "koning der Franken (vanaf 9 oktober 768) en keizer van het Roomse Rijk",
+      "en": "Carolingian emperor from 800 to 814",
+      "de": "König des Fränkischen Reiches und römischer Kaiser",
+      "fr": "empereur d'Occident et roi des Francs"
      },
      "period": {
       "from": 768,
@@ -1922,16 +2012,6 @@
       "de": "<p>Karl der Große war von 768 bis 814 König des Fränkischen Reichs. Er erlangte am 25. Dezember 800 als erster westeuropäischer Herrscher seit der Antike die Kaiserwürde, die mit ihm erneuert wurde. Der Enkel des Hausmeiers Karl Martell war der bedeutendste Herrscher aus dem Geschlecht der Karolinger. Das Frankenreich gelangte unter ihm zu seiner größten Ausdehnung und Machtentfaltung.</p>",
       "fr": "<p>Charlemagne, \ndu latin Carolus Magnus, ou Charles Ier, Karl de son nom usuel dans sa langue maternelle le francique rhénan, né à une date inconnue, mort le 28 janvier 814 à Aix-la-Chapelle, est un roi des Francs et empereur. Il appartient à la dynastie des Carolingiens. Fils de Pépin le Bref et de Bertrade de Laon, il est roi des Francs à partir de 768, devient par conquête roi des Lombards en 774 et est couronné empereur à Rome par le pape Léon III le 24 ou 25 décembre 800, relevant une dignité disparue en Occident depuis la déposition, trois siècles auparavant, de Romulus Augustule en 476.</p>"
      },
-     "facts": [
-      {
-       "key": "Rijk",
-       "value": "Frankish Empire"
-      },
-      {
-       "key": "Regeerperiode",
-       "value": "r. 768 AD – 814 AD"
-      }
-     ],
      "document": {
       "title": "Charlemagne — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Charlemagne"
@@ -2040,10 +2120,10 @@
       "fr": "Mansa Moussa"
      },
      "subtitle": {
-      "nl": "staatsman uit Mali (1280-1337) · r. 1312 AD – 1337 AD",
-      "en": "Ruler of Mali from c. 1312 to c. 1337 · r. 1312 AD – 1337 AD",
-      "de": "König von Mali (1308 oder 1312–1337) · r. 1312 AD – 1337 AD",
-      "fr": "empereur (Mansa) de l'Empire du Mali au XIVe siècle · r. 1312 AD – 1337 AD"
+      "nl": "staatsman uit Mali (1280-1337)",
+      "en": "Ruler of Mali from c. 1312 to c. 1337",
+      "de": "König von Mali (1308 oder 1312–1337)",
+      "fr": "empereur (Mansa) de l'Empire du Mali au XIVe siècle"
      },
      "period": {
       "from": 1312,
@@ -2055,16 +2135,6 @@
       "de": "<p>Kankan Mansa Musa I. war von 1307 oder 1312 bis zu seinem Tod König bzw. Mansa von Mali, dem größten Reich der westafrikanischen Geschichte. Unter seiner Herrschaft erreichte das Land seine Blüte, und Timbuktu wurde eine der bedeutendsten Städte Afrikas.</p>",
       "fr": "<p>Mansa Moussa, aussi connu sous le nom de Mansa Musa et de Kankou Moussa, est le dixième mansa de l’empire du Mali, au pouvoir entre 1312 et 1337. Son règne marque l’apogée politique, économique et culturelle de l’Empire, étendu du Fouta-Djalon jusqu’au Gao, en passant par les anciens territoires du Ghana.</p>"
      },
-     "facts": [
-      {
-       "key": "Rijk",
-       "value": "Mali Empire"
-      },
-      {
-       "key": "Regeerperiode",
-       "value": "r. 1312 AD – 1337 AD"
-      }
-     ],
      "document": {
       "title": "Mansa Musa — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Mansa_Musa"
@@ -2080,10 +2150,10 @@
        "width": 754,
        "height": 860,
        "caption": {
-        "nl": "Catalan Atlas BNF Sheet 6 Mansa Musa %28cropped%29",
-        "en": "Catalan Atlas BNF Sheet 6 Mansa Musa %28cropped%29",
-        "de": "Catalan Atlas BNF Sheet 6 Mansa Musa %28cropped%29",
-        "fr": "Catalan Atlas BNF Sheet 6 Mansa Musa %28cropped%29"
+        "nl": "Catalan Atlas BNF Sheet 6 Mansa Musa (cropped)",
+        "en": "Catalan Atlas BNF Sheet 6 Mansa Musa (cropped)",
+        "de": "Catalan Atlas BNF Sheet 6 Mansa Musa (cropped)",
+        "fr": "Catalan Atlas BNF Sheet 6 Mansa Musa (cropped)"
        },
        "credit": "Wikimedia Commons · see Wikimedia Commons"
       },
@@ -2173,10 +2243,10 @@
       "fr": "Soliman le Magnifique"
      },
      "subtitle": {
-      "nl": "sultan van het Osmaanse Rijk (1494-1566) · r. 1520 AD – 1566 AD",
-      "en": "Sultan of the Ottoman Empire from 1520 to 1566 · r. 1520 AD – 1566 AD",
-      "de": "Sultan des Osmanischen Reiches (1520-1566) · r. 1520 AD – 1566 AD",
-      "fr": "10e sultan ottoman et calife de 1520 à 1566 (vers 1494-1566) · r. 1520 AD – 1566 AD"
+      "nl": "sultan van het Osmaanse Rijk (1494-1566)",
+      "en": "Sultan of the Ottoman Empire from 1520 to 1566",
+      "de": "Sultan des Osmanischen Reiches (1520-1566)",
+      "fr": "10e sultan ottoman et calife de 1520 à 1566 (vers 1494-1566)"
      },
      "period": {
       "from": 1520,
@@ -2188,16 +2258,6 @@
       "de": "<p>Süleyman I., im Deutschen auch Suleiman regierte von 1520 bis 1566 als der zehnte Sultan des Osmanischen Reiches. Er gilt als einer der bedeutendsten Herrscher der Osmanen. Während seiner mehr als vierzigjährigen Herrschaft erreichten die geographische Ausdehnung und die Macht des Reiches ihren Höhepunkt.</p>",
       "fr": "<p>Soliman Ier est probablement né le 6 novembre 1494 à Trébizonde dans l'actuelle Turquie et mort le 6 septembre 1566 à Szigetvár dans l'actuelle Hongrie</p>"
      },
-     "facts": [
-      {
-       "key": "Rijk",
-       "value": "Ottoman Empire"
-      },
-      {
-       "key": "Regeerperiode",
-       "value": "r. 1520 AD – 1566 AD"
-      }
-     ],
      "document": {
       "title": "Suleiman the Magnificent — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Suleiman_the_Magnificent"
@@ -2306,10 +2366,10 @@
       "fr": "Élisabeth Ire (reine d'Angleterre)"
      },
      "subtitle": {
-      "nl": "koningin van Engeland uit het huis Tudor · r. 1558 AD – 1603 AD",
-      "en": "Queen of England and Ireland from 1558 to 1603 · r. 1558 AD – 1603 AD",
-      "de": "Königin von England (1558-1603) · r. 1558 AD – 1603 AD",
-      "fr": "reine d’Angleterre et d'Irlande de 1558 à 1603 · r. 1558 AD – 1603 AD"
+      "nl": "koningin van Engeland uit het huis Tudor",
+      "en": "Queen of England and Ireland from 1558 to 1603",
+      "de": "Königin von England (1558-1603)",
+      "fr": "reine d’Angleterre et d'Irlande de 1558 à 1603"
      },
      "period": {
       "from": 1558,
@@ -2321,16 +2381,6 @@
       "de": "<p>Elisabeth I. aus dem Haus Tudor war vom 17. November 1558 bis zu ihrem Tod Königin von England und Irland.</p>",
       "fr": "<p>Élisabeth Ire, née le 7 septembre 1533 au palais de Placentia à Londres et morte le 24 mars 1603 au palais de Richmond dans la même ville, est reine d'Angleterre et d'Irlande de 1558 à sa mort.</p>"
      },
-     "facts": [
-      {
-       "key": "Rijk",
-       "value": "England and Ireland"
-      },
-      {
-       "key": "Regeerperiode",
-       "value": "r. 1558 AD – 1603 AD"
-      }
-     ],
      "document": {
       "title": "Elizabeth I — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Elizabeth_I"
@@ -2439,10 +2489,10 @@
       "fr": "Louis XIV"
      },
      "subtitle": {
-      "nl": "koning van Frankrijk (1638-1715) · r. 1643 AD – 1715 AD",
-      "en": "King of France from 1643 to 1715 · r. 1643 AD – 1715 AD",
-      "de": "König von Frankreich und Navarra von 1643 bis 1715 · r. 1643 AD – 1715 AD",
-      "fr": "roi de France et de Navarre de 1643 à 1715 · r. 1643 AD – 1715 AD"
+      "nl": "koning van Frankrijk (1638-1715)",
+      "en": "King of France from 1643 to 1715",
+      "de": "König von Frankreich und Navarra von 1643 bis 1715",
+      "fr": "roi de France et de Navarre de 1643 à 1715"
      },
      "period": {
       "from": 1643,
@@ -2454,16 +2504,6 @@
       "de": "<p>Ludwig XIV., französisch Louis XIV, war ein französischer Prinz aus dem Haus Bourbon und von 1643 bis zu seinem Tod König von Frankreich und Navarra sowie Kofürst von Andorra.</p>",
       "fr": "<p>Louis XIV, dit « le Grand » ou « le Roi-Soleil », né le 5 septembre 1638 au château Neuf de Saint-Germain-en-Laye et mort le 1er septembre 1715 au château de Versailles, est un roi de France et de Navarre. Son règne s'étend du 14 mai 1643 — sous la régence de sa mère Anne d'Autriche jusqu'au 7 septembre 1651 — à sa mort. Son règne d’une durée de 72 ans est l'un des plus longs de l'histoire de l'Europe et le plus long de l'histoire de France.</p>"
      },
-     "facts": [
-      {
-       "key": "Rijk",
-       "value": "France"
-      },
-      {
-       "key": "Regeerperiode",
-       "value": "r. 1643 AD – 1715 AD"
-      }
-     ],
      "document": {
       "title": "Louis XIV — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Louis_XIV"
@@ -2572,10 +2612,10 @@
       "fr": "Victoria (reine)"
      },
      "subtitle": {
-      "nl": "koningin van het Verenigd Koninkrijk (1837–1901), keizerin van India ( · r. 1837 AD – 1901 AD",
-      "en": "Queen of the United Kingdom from 1837 to 1901 · r. 1837 AD – 1901 AD",
-      "de": "Königin von Großbritannien und Irland (1837–1901), Kaiserin von Indien · r. 1837 AD – 1901 AD",
-      "fr": "reine du Royaume-Uni de 1837 à 1901 et impératrice des Indes de 1876 à · r. 1837 AD – 1901 AD"
+      "nl": "koningin van het Verenigd Koninkrijk (1837–1901), keizerin van India (",
+      "en": "Queen of the United Kingdom from 1837 to 1901",
+      "de": "Königin von Großbritannien und Irland (1837–1901), Kaiserin von Indien",
+      "fr": "reine du Royaume-Uni de 1837 à 1901 et impératrice des Indes de 1876 à"
      },
      "period": {
       "from": 1837,
@@ -2587,16 +2627,6 @@
       "de": "<p>Victoria war von 1837 bis 1901 Königin des Vereinigten Königreichs Großbritannien und Irland. Seit Mai 1876 trug sie als erste britische Monarchin zusätzlich den Titel Kaiserin von Indien. Sie war die Nichte ihres Vorgängers William IV., genauer die Tochter dessen jüngeren Bruders Edward, Duke of Kent and Strathearn und der Prinzessin Victoire von Sachsen-Coburg-Saalfeld.</p>",
       "fr": "<p>Victoria, née Alexandrina Victoria le 24 mai 1819 au palais de Kensington à Londres et morte le 22 janvier 1901 à Osborne House sur l'île de Wight, est reine du Royaume-Uni de Grande-Bretagne et d'Irlande du 20 juin 1837 jusqu'à sa mort. À partir du 1er juillet 1867, elle est également reine du Canada, ainsi qu'impératrice des Indes à compter du 1er mai 1876, puis enfin reine d'Australie le 1er janvier 1901.</p>"
      },
-     "facts": [
-      {
-       "key": "Rijk",
-       "value": "United Kingdom"
-      },
-      {
-       "key": "Regeerperiode",
-       "value": "r. 1837 AD – 1901 AD"
-      }
-     ],
      "document": {
       "title": "Queen Victoria — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Queen_Victoria"
@@ -2705,10 +2735,10 @@
       "fr": "Haïlé Sélassié Ier"
      },
      "subtitle": {
-      "nl": "politicus uit Ethiopië (1892-1975) · r. 1930 AD – 1974 AD",
-      "en": "Emperor of Ethiopia from 1930 to 1974 · r. 1930 AD – 1974 AD",
-      "de": "letzter Kaiser von Äthiopien, Messiassymbol in der Rastafari-Bewegung · r. 1930 AD – 1974 AD",
-      "fr": "empereur d'Éthiopie · r. 1930 AD – 1974 AD"
+      "nl": "politicus uit Ethiopië (1892-1975)",
+      "en": "Emperor of Ethiopia from 1930 to 1974",
+      "de": "letzter Kaiser von Äthiopien, Messiassymbol in der Rastafari-Bewegung",
+      "fr": "empereur d'Éthiopie"
      },
      "period": {
       "from": 1930,
@@ -2720,16 +2750,6 @@
       "de": "<p>Haile Selassie I. war von 1916 bis 1930 Regent (Enderase) und von 1930 bis 1974 letzter Kaiser von Äthiopien.</p>",
       "fr": "<p>Tafari Makonnen, né le 23 juillet 1892 à Ejersa Goro, dans l'Empire éthiopien, et mort assassiné le 27 août 1975 à Addis-Abeba, a été le dernier empereur d'Éthiopie de 1930 à 1936 et de 1941 à 1974. Il règne sous le nom de Haïlé Sélassié Ier.</p>"
      },
-     "facts": [
-      {
-       "key": "Rijk",
-       "value": "Ethiopia"
-      },
-      {
-       "key": "Regeerperiode",
-       "value": "r. 1930 AD – 1974 AD"
-      }
-     ],
      "document": {
       "title": "Haile Selassie — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Haile_Selassie"
@@ -2745,10 +2765,10 @@
        "width": 600,
        "height": 800,
        "caption": {
-        "nl": "Haile Selassie in full dress %283x4 cropped%29",
-        "en": "Haile Selassie in full dress %283x4 cropped%29",
-        "de": "Haile Selassie in full dress %283x4 cropped%29",
-        "fr": "Haile Selassie in full dress %283x4 cropped%29"
+        "nl": "Haile Selassie in full dress (3x4 cropped)",
+        "en": "Haile Selassie in full dress (3x4 cropped)",
+        "de": "Haile Selassie in full dress (3x4 cropped)",
+        "fr": "Haile Selassie in full dress (3x4 cropped)"
        },
        "credit": "Wikimedia Commons · see Wikimedia Commons"
       },

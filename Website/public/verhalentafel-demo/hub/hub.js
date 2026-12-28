@@ -153,9 +153,13 @@
   // design pixel — every font size and padding in hub.css — the same relative
   // size everywhere; only how much horizontal room there is changes. So write
   // layout that flexes horizontally and never assume 3840.
-  const STAGE_HEIGHT = 2160, HEADER_HEIGHT = 160;
-  const MIN_STAGE_WIDTH = 2880;  // 4:3 — narrower than this and we letterbox instead
-  const MAX_STAGE_WIDTH = 7680;  // 32:9 — the widest ultra-wide worth supporting
+  // Web demo: product.json's `stage` block is read here (the product declares it
+  // but hardcodes 2160). A lower canvas draws every design pixel larger, which
+  // is what makes the text readable in a browser window.
+  const STAGE = (window.PRODUCT && window.PRODUCT.stage) || {};
+  const STAGE_HEIGHT = STAGE.height || 2160, HEADER_HEIGHT = 160;
+  const MIN_STAGE_WIDTH = STAGE.minWidth || 2880;  // 4:3 — narrower than this and we letterbox instead
+  const MAX_STAGE_WIDTH = STAGE.maxWidth || 7680;  // 32:9 — the widest ultra-wide worth supporting
   let STAGE_WIDTH = 3840;
 
   // The timeline's cream/purple/cream vertical split, measured from the real
@@ -163,7 +167,7 @@
   // RAIL_HEIGHT_RATIO in sync with .tl-rail's flex-grow (408 of 1000).
   const RAIL_HEIGHT_RATIO = 0.408;
 
-  const state = { lang: 'nl', view: 'home' };
+  const state = { lang: window.__LANG__ || 'nl', view: 'home' };  // __LANG__: web demo, page language
 
   // Region-pinned so Intl picks the conventions of the country, not just the
   // language: en-GB gives "28 August", en-US would give "August 28". Declared
@@ -222,7 +226,11 @@
     header.innerHTML = `
       <div class="tt-header-left">
         <div class="tt-brand" id="tt-brand">
-          <div class="tt-brand-mark">${window.escapeHtml(brand.mark || '')}</div>
+          ${brand.logo
+            ? `<img class="tt-brand-logo" src="${window.escapeHtml(brand.logo)}" alt="" />`
+            : brand.placeholder
+              ? `<div class="tt-brand-empty">${window.escapeHtml(ui('brand.placeholder'))}</div>`
+              : `<div class="tt-brand-mark">${window.escapeHtml(brand.mark || '')}</div>`}
           <div class="tt-brand-text">
             <div class="tt-brand-name">${window.escapeHtml(brand.name || '')}</div>
             <div class="tt-brand-sub">${window.escapeHtml(ui('brand.venue'))}</div>
@@ -285,7 +293,9 @@
 
     const grid = home.querySelector('.home-grid');
     APPS.forEach((app, i) => {
-      const tile = el(`<div class="tile ${app.featured ? 'tile-featured' : ''}">
+      // Web demo: an app may carry a picture for its tile.
+      const tile = el(`<div class="tile ${app.featured ? 'tile-featured' : ''} ${app.image ? 'has-pic' : ''}">
+        ${app.image ? `<div class="tile-pic" style="${bg(app.image)}"></div>` : ''}
         <div class="tile-head">
           <div class="tile-num">${String(i + 1).padStart(2, '0')}</div>
           <div class="tile-icon">${iconSvg(app.icon)}</div>
@@ -332,7 +342,16 @@
     strip.style.height = thumbHeight + 'px';
 
     (timelineManifest.entries || []).forEach(entry => {
-      const node = el(`<div class="timeline-node">
+      // Web demo: an entry with a `name` gets a plate built from its own photo and
+      // text, so it follows the language, the house style and Beheer. A drawn
+      // thumbnail, as on the real rail, still works for entries without one.
+      const node = entry.name
+        ? el(`<div class="timeline-node"><div class="timeline-node-thumb tl-plate">
+            <div class="tl-plate-photo" style="${bg((entry.items[0] || {}).imagePath)}"></div>
+            <div class="tl-plate-year">${window.escapeHtml(window.yearLabel(entry))}</div>
+            <div class="tl-plate-name">${window.escapeHtml(window.t(entry.name, state.lang))}</div>
+          </div></div>`)
+        : el(`<div class="timeline-node">
         <img class="timeline-node-thumb" src="${entry.thumbnail}"/>
       </div>`);
       node.addEventListener('click', () => diveIn(entry));
@@ -392,7 +411,7 @@
   // An item's on-screen size at rest: derived from its real image (or
   // rendered-PDF-page) pixel dimensions, scaled to a generous target long
   // edge — "larger at the start" — rather than a fixed box.
-  const LEAF_TARGET_LONG_EDGE = 840; // 150% of the previous 560px
+  const LEAF_TARGET_LONG_EDGE = Math.round(840 * STAGE_HEIGHT / 2160); // 150% of the previous 560px
   function leafSize(item, targetLongEdge) {
     const w = item.width || 800, h = item.height || 600;
     const scale = (targetLongEdge || LEAF_TARGET_LONG_EDGE) / Math.max(w, h);
@@ -570,6 +589,19 @@
     </div>`);
     leaves.querySelector('.leaves-back').addEventListener('click', onBack);
     const canvas = leaves.querySelector('.leaves-canvas');
+    if (entry.name) {
+      // Web demo: the era's own text on the left, its photographs beside it.
+      const width = Math.round(STAGE_WIDTH * 0.36);
+      const text = el(`<div class="era-text" style="width:${width}px">
+        <div class="era-year">${window.escapeHtml(window.yearLabel(entry))}</div>
+        <h2>${window.escapeHtml(window.t(entry.name, state.lang))}</h2>
+        ${window.t(entry.text, state.lang).split(/\n\s*\n/).map(p => `<p>${window.escapeHtml(p)}</p>`).join('')}
+      </div>`);
+      leaves.insertBefore(text, canvas);
+      canvas.style.left = width + 'px';
+      scatterLeaves(canvas, entry.items, STAGE_WIDTH - width, STAGE_HEIGHT - HEADER_HEIGHT);
+      return leaves;
+    }
     scatterLeaves(canvas, entry.items, STAGE_WIDTH, STAGE_HEIGHT - HEADER_HEIGHT);
     return leaves;
   }
@@ -652,7 +684,8 @@
         label: ui('app.map.signature'),
         build: (entities, api) => window.buildPlaceMap(entities, api),
       },
-      detailExtra: (entity, api) => window.buildBuildingViewer(entity, api),
+      // Web demo: views/building3d.js is not shipped, so there may be no viewer.
+      detailExtra: (entity, api) => (window.buildBuildingViewer ? window.buildBuildingViewer(entity, api) : null),
     });
   }
 
@@ -825,6 +858,8 @@
 
   function openApp(id) { state.view = id; render(); }
   window.goHome = function () { state.view = 'home'; render(); };
+  // Web demo: the house style panel changes the name and logo while the table runs.
+  window.hubRefresh = function () { if (state.view === 'home') render(); else renderHeader(); };
 
   // ---------- Idle reset ----------
   // The table is unattended between visitors. A paused video, a spun jaarwiel

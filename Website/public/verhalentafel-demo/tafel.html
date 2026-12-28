@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<!-- Whatever a visitor adds, only our own files run here, and nothing can be sent to another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'none'; base-uri 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<title>Verhalentafel, demo</title>
+<link rel="stylesheet" href="hub/hub.css" />
+<link rel="stylesheet" href="demo.css" />
+<link rel="stylesheet" href="huisstijl.css" />
+<script src="staat.js" data-kleur></script>
+</head>
+<body>
+  <div id="stage-wrap">
+    <div id="stage-shrink">
+      <div id="stage">
+        <header class="tt-header" id="tt-header"></header>
+
+        <div id="home" class="screen"></div>
+        <div id="components"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The two corner home buttons. On the table these are separate
+       always-on-top WPF windows (App.xaml.cs makes one per corner), not part
+       of the page at all — so they sit outside #stage-wrap here too, fixed to
+       the viewport rather than to the scaled stage, which is what "screen
+       corner" means. Drawn here as triangles in the visitor's colours. -->
+  <button class="demo-home demo-home--tr" type="button" id="demo-home-tr" aria-label="Home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg>
+  </button>
+  <button class="demo-home demo-home--bl" type="button" id="demo-home-bl" aria-label="Home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg>
+  </button>
+
+  <div id="demo-boot">
+    <div class="demo-boot__mark"></div>
+  </div>
+
+  <script src="tafel.js"></script>
+</body>
+</html>

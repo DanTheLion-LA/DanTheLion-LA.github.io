@@ -13,11 +13,11 @@ export default defineConfig({
   vite: {
     server: {
       watch: {
-        // public/medelotapps-demo is generated output — ~385 files of hub code,
+        // public/verhalentafel-demo is generated output — ~385 files of hub code,
         // photographs and map tiles written by tools/demo/build_demo.py. Watching
         // them exhausted the dev server's file handles (EMFILE) and none of them
         // is ever hand-edited, so the watcher has no reason to follow them.
-        ignored: ['**/public/medelotapps-demo/**'],
+        ignored: ['**/public/verhalentafel-demo/**'],
       },
     },
   },

@@ -173,7 +173,7 @@
       const node = el(`<button class="gw-card">
         <div class="gw-portrait${portrait ? '' : ' is-empty'}"
              ${portrait ? `style="${window.bgStyle(portrait)}"` : ''}>
-          ${portrait ? '' : `<span>${initials(api.t(entity.name))}</span>`}
+          ${portrait ? '' : `<span>${window.escapeHtml(initials(api.t(entity.name)))}</span>`}
         </div>
         <div class="gw-name">${window.escapeHtml(api.t(entity.name))}</div>
         ${years ? `<div class="gw-years">${years}</div>` : ''}

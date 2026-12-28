@@ -52,6 +52,7 @@
     icon: app.icon,
     featured: !!app.featured && !overflowing,
     entry: app.entry,
+    image: app.image,
   }));
 
   /* ---------- Interface copy ----------
@@ -94,6 +95,11 @@
     }
     return text;
   };
+
+  /* Web demo: the year on a timeline plate. `yearText` is what somebody typed in
+     Beheer when it was not a plain year ("rond 1500"). */
+  window.yearLabel = entry => entry.yearText
+    || (entry.year < 0 ? `${-entry.year} ${window.ui('period.bc')}` : String(entry.year));
 
   if (!Object.keys(STRINGS).length) {
     console.error('[strings] no language tables were injected — every label will show its key');

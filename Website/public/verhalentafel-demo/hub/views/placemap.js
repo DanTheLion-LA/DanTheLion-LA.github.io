@@ -138,7 +138,7 @@
             <div class="pm-badges">${badges}</div>
           </div>
           <div class="pm-row-period">${api.formatPeriod(entity.period)}</div>
-          <div class="pm-row-sub">${sub}</div>
+          <div class="pm-row-sub">${window.escapeHtml(sub)}</div>
           ${note}
         </div>
       </button>`);

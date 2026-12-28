@@ -1,0 +1,156 @@
+/* The table in the style of thelionsalliance.com, in whatever colours the visitor picks.
+   Loaded after hub.css and demo.css. Colours are custom properties set by staat.js:
+     --main    whole areas: the timeline band, the first tile, an era's text
+     --second  the paper itself (as a tint) and small solid areas
+     --accent  everything you can press
+   Drawing rules are the site's (Website/DESIGN.md), except the corners: ruled pen lines, still paper
+   grain, no labels above headings, no numbers on tiles. */
+@font-face { font-family: "IM Fell English"; font-display: swap; src: url(fonts/im-fell-english-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "IM Fell English"; font-style: italic; font-display: swap; src: url(fonts/im-fell-english-latin-400-italic.woff2) format("woff2"); }
+/* hub.css names two families in some forty places; both resolve to the site's text face */
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-display: swap; src: url(fonts/spectral-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-display: swap; src: url(fonts/spectral-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 400; font-display: swap; src: url(fonts/spectral-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 500 700; font-display: swap; src: url(fonts/spectral-latin-600-normal.woff2) format("woff2"); }
+
+:root { --display: "IM Fell English", "Iowan Old Style", Georgia, serif; }
+html, body { font-variant-numeric: lining-nums; }
+html, body, #stage-wrap { background: var(--surface); }
+
+/* Corners are the product's own, rounded, from hub.css (Daniel, 2026-12-28). Only what this skin adds needs one here. */
+.tt-brand-empty, .logo-licht .tt-brand-logo { border-radius: 24px; }
+.timeline-node-thumb.tl-plate { border-radius: 18px; }
+.tl-plate-photo { border-radius: 8px; }
+
+/* paper: grain without colour, multiplied over the visitor's own tint */
+#stage, .timeline-view, .leaves-view, .stub-view, .coll-view, .coll-detail {
+  background-color: var(--surface); background-image: url(papier.webp); background-blend-mode: multiply; background-size: 1400px;
+}
+
+#stage :is(h1, h2, h3, .home-title, .tile-title, .coll-detail-name, .coll-card-name, .gw-name, .gw-decade, .pa-name, .pa-table-name, .km-readout strong) {
+  font-family: var(--display); font-weight: 400; letter-spacing: -0.005em;
+}
+#stage :is(.home-title, .stub-head h1, .tl-intro h1) em { color: var(--accent-text); font-style: italic; }
+#stage :is(.home-eyebrow, .tl-eyebrow, .tile-num) { display: none; }
+
+/* ---- head of the table ---- */
+.tt-header { padding: 0 90px; }
+.tt-brand { padding: 0; gap: 26px; }
+.tt-brand:active { background: none; }
+.tt-brand-logo { display: block; max-height: 116px; max-width: 620px; width: auto; height: auto; object-fit: contain; }
+.logo-licht .tt-brand-logo { background: var(--logo-ground); padding: 14px 22px; }
+.tt-brand-empty { border: 3px dashed var(--accent-text); color: var(--accent-text); padding: 18px 30px 14px; font-size: 32px; line-height: 1; cursor: pointer; }
+.tt-brand-name { font-family: var(--display); font-weight: 400; font-size: 46px; letter-spacing: 0; }
+.tt-brand-logo + .tt-brand-text, .tt-brand-sub { display: none; }
+.tt-lang { border: 0; background: none; padding: 0; gap: 10px; }
+.tt-lang button { min-width: 0; padding: 16px 18px; font-size: 28px; letter-spacing: 0.02em; }
+.tt-lang button.active { background: var(--accent); color: var(--on-accent); }
+.tt-clock { font-size: 30px; padding-right: 40px; }
+
+/* ---- home ---- */
+.home { padding: 180px 90px 44px; gap: 40px; }
+.home-title { font-size: 128px; line-height: 1; }
+.home-lede { font-size: 36px; margin-top: 20px; }
+.home-meta { font-size: 28px; }
+.home-meta-dot { background: var(--accent); box-shadow: none; }
+.home-grid { grid-template-rows: none; grid-auto-rows: 1fr; gap: 30px; min-height: 0; }
+.home-grid:not(:has(> :nth-child(3))), .home-grid:has(> :nth-child(4)):not(:has(> :nth-child(5))) { grid-template-columns: repeat(2, 1fr); }
+.home-grid:not(:has(> :nth-child(2))) { grid-template-columns: 1fr; }
+.tile { flex-direction: row; justify-content: stretch; padding: 0; min-height: 0; background: var(--card); border: 2px solid var(--ink); }
+.tile > div:last-child { flex: 1; padding: 34px 38px 30px; display: flex; flex-direction: column; min-width: 0; }
+.tile-pic { flex: 0 0 38%; background-size: cover; background-position: center 30%; border-right: 2px solid var(--ink); }
+.tile-featured .tile-pic { flex-basis: 56%; }
+.tile-head { position: absolute; right: 26px; top: 26px; z-index: 1; }
+.tile-icon, .tile.tile-featured .tile-icon { width: 74px; height: 74px; background: var(--second); color: var(--on-second); }
+.tile-icon svg { width: 46px; height: 46px; }
+.tile-title { font-size: 62px; padding-right: 90px; overflow-wrap: break-word; }
+.tile-sub { font-size: 32px; max-width: none; line-height: 1.3; }
+.tile-cta { margin-top: auto; font-size: 32px; font-weight: 600; color: var(--accent-text); }
+.tile.tile-featured { background: var(--main); border-color: var(--ink); }
+.tile.tile-featured :is(.tile-title, .tile-sub, .tile-cta) { color: var(--on-main); }
+.tile.tile-featured .tile-title { font-size: 84px; }
+.home-footer { font-size: 26px; border-top: 2px solid var(--line); padding-top: 18px; }
+
+/* ---- fills in the accent, with text that reads on it ---- */
+#stage :is(.gw-filter.active, .km-play.is-playing, .km-btn:active, .sp-play, .sp-sound.on, .pm-row.is-active .pm-row-num, .td-audio-play) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+#stage .gw-filter.active span { background: none; color: inherit; }
+#stage :is(.km-pin, .pm-pin) { background: var(--accent); border-color: var(--card); }
+#stage :is(.km-pin, .pm-pin) .pm-pin-num { color: var(--on-accent); }
+#stage :is(.km-pin, .pm-pin):is(.is-active, :active) { background: var(--main); box-shadow: none; }
+#stage :is(.km-pin, .pm-pin):is(.is-active, :active) .pm-pin-num { color: var(--on-main); }
+.km-track-fill, .sp-scrub-fill, .vc-fill, .vc-knob, .gw-bar { background: var(--accent); }
+.gw-bar.open-ended { background: linear-gradient(to right, var(--accent) 55%, transparent); }
+.km-knob { border-color: var(--accent); }
+.km-tick { background: var(--line); }
+.leaf-card-caption { background: var(--card); color: var(--ink); padding: 12px 18px; }
+
+/* ---- timeline ---- */
+.tl-intro { padding: 0 90px; }
+.tl-intro h1, .stub-head h1 { font-size: 112px; }
+.tl-rail-bg { background: var(--main); }
+.tl-rail-line { background: var(--on-main); opacity: 0.7; box-shadow: none; }
+.timeline-strip { padding: 0 90px; }
+.timeline-node + .timeline-node { margin-left: 70px; }
+.timeline-node-thumb.tl-plate {
+  height: 88%; aspect-ratio: 5 / 7; display: flex; flex-direction: column; background: var(--card); color: var(--ink);
+  border: 14px solid var(--card); outline: 2px solid var(--ink); filter: drop-shadow(0 12px 18px rgba(0,0,0,.28));
+}
+.tl-plate-photo { flex: 1; min-height: 0; background: var(--surface-2) center 25% / cover; }
+.tl-plate-year { font: 400 58px/1 var(--display); color: var(--accent-text); margin: 20px 12px 0; white-space: nowrap; }
+.tl-plate-name { font-size: 32px; line-height: 1.2; margin: 8px 12px 8px; min-height: 2.4em; }
+.era-text { position: absolute; left: 0; top: 160px; bottom: 0; padding: 70px 70px 60px 210px; background: var(--main); color: var(--on-main); overflow: auto; z-index: 0; scrollbar-width: none; }
+.era-year { font: 400 110px/1 var(--display); }
+#stage .era-text h2 { font-size: 64px; line-height: 1.05; margin: 16px 0 30px; text-wrap: balance; }
+.era-text p { font-size: 34px; line-height: 1.45; margin: 0 0 24px; }
+.leaves-view .leaves-back, .coll-detail-close { background: var(--accent); color: var(--on-accent); border: 0; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+
+/* ---- albums, people, map: a step larger for a browser window ---- */
+.stub-view, .coll-view { padding: 180px 90px 50px; }
+.stub-head { margin-bottom: 36px; }
+.stub-lede { font-size: 34px; padding-bottom: 12px; }
+.pa-shelf { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 50px 30px; }
+.pa-stack { width: 420px; height: 330px; }
+.pa-print { background-color: #fbf8f0; }
+.pa-name { font-size: 48px; }
+.pa-sub { font-size: 28px; }
+.pa-table-label { left: 210px; top: 190px; }
+.pa-table-name { font-size: 76px; }
+.pa-table-sub { font-size: 30px; }
+.gw-card { width: 300px; }
+.gw-portrait { width: 260px; height: 260px; border: 10px solid var(--card); outline: 2px solid var(--ink); }
+.gw-name { font-size: 38px; }
+.gw-years { font-size: 27px; color: var(--accent-text); }
+.gw-role { font-size: 25px; }
+.gw-decade { font-size: 54px; color: var(--ink); }
+.gw-hint { display: none; }
+.pm-row-head h3 { font-family: var(--display); font-size: 42px; }
+.pm-row-period, .pm-row-sub { font-size: 27px; }
+.pm-row-num { background: var(--second); color: var(--on-second); }
+.km-credit { font-size: 20px; }
+.coll-detail-period { font-size: 34px; }
+.coll-detail-name { font-size: 92px; }
+.coll-detail-sub { font-size: 34px; }
+.coll-detail-body { font-size: 33px; }
+
+/* ---- corner buttons: the host's own windows on the table ---- */
+.demo-home { width: clamp(24px, 9vmin, 62px); aspect-ratio: 1; background: var(--accent); color: var(--on-accent); }
+.demo-home:hover { opacity: 1; background: var(--accent-deep); }
+.demo-home svg { position: absolute; width: 38%; height: 38%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.demo-home--tr { clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.demo-home--tr svg { top: 12%; right: 12%; }
+.demo-home--bl { clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.demo-home--bl svg { bottom: 12%; left: 12%; }
+
+#demo-boot { background: var(--surface); }
+.demo-boot__mark { background: var(--main); }
+.demo-boot__text { font-family: "Source Serif 4", Georgia, serif; text-transform: none; letter-spacing: 0; font-size: 18px; color: var(--ink); }
+
+.leaf-card-caption { padding-bottom: 44px; }
+.leaf-card-credit { background: var(--ink) !important; color: var(--surface) !important; }
+.gw-shelves { display: grid; grid-template-columns: 1fr 1fr; gap: 50px 70px; }
+.gw-scroll, .pm-list, .coll-detail-text { scrollbar-width: thin; scrollbar-color: var(--ink-mute) transparent; }
+/* no photo yet: the text takes the room instead of an empty frame */
+.coll-detail-inner:has(> .coll-detail-hero[style=""]) { grid-template-columns: minmax(0, 1600px); }
+.coll-detail-hero[style=""] { display: none; }
+/* our own lion is pale gold: the same dark outline as in the site's header, or it vanishes on the paper */
+.tt-brand-logo[src$="lions-mark.svg"] { height: 132px; max-height: none; width: 91px; filter: drop-shadow(0 0 2.5px #000) drop-shadow(0 0 2.5px #000) drop-shadow(0 0 7px #0009); }

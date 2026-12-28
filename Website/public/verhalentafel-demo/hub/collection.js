@@ -432,7 +432,9 @@
       const fromMedia = !folderItems.length && mediaItems.length > 0;
       const hasCanvas = canvasItems.length > 0;
 
-      const period = formatPeriod(entity.period, lang);
+      // Web demo: `lifespan` was passed for the cards but not here, so a detail said
+      // "1850 – heden" of a person. A product fix, worth porting back.
+      const period = formatPeriod(entity.period, lang, { lifespan: cfg.periodIsLifespan });
       // Split in two so the rebuilt-page view can put the article BETWEEN
       // them: heading and summary above it, the 3D viewer and the cross-links
       // after it. Everywhere else the two are simply concatenated and nothing

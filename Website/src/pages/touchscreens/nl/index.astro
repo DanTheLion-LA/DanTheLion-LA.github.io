@@ -273,28 +273,33 @@ const art = {
     <section class="ts-section ts-section--alt" id="software">
       <div class="tla-container">
         <div class="tla-section-header tla-fade">
-          <h2>Probeer de apps die nu klaarstaan</h2>
+          <h2>Probeer de tafel, in uw eigen stijl</h2>
           <p>
-            Dit is geen filmpje van het product. Dit &iacute;s het product: dezelfde code die de tafel in Museum Medelo draait, hier in uw browser, gevuld met materiaal dat van niemand in het bijzonder is. Pak een foto op en verschuif hem. Sleep de kaart door twee eeuwen. Wissel van taal.
+            Dit is dezelfde software als op de tafel in Museum Medelo, hier gevuld met vrij beschikbaar materiaal. Kies uw kleuren, zet uw logo erop en pak een foto op om hem te verschuiven.
+          </p>
+          <p>
+            Voeg daarna zelf iets toe. Een titel, een paar zinnen en een foto, en uw eigen verhaal staat op de tafel. Zo eenvoudig is het straks ook voor uw vrijwilligers.
           </p>
         </div>
 
         <div class="ts-demo tla-fade" id="demo">
-          <div class="ts-demo__stage" id="demo-stage" data-src="/medelotapps-demo/index.html">
-            <img class="ts-demo__poster" src="/images/touch-tafel/demo-poster.webp" alt="Het startscherm van Medelotapps" loading="lazy" width="1600" height="900" />
+          <div class="vt" id="demo-vt" data-lang="nl" data-js="/verhalentafel-demo/bediening.js">
+          <div class="ts-demo__stage vt-podium" id="demo-stage">
+            <img class="ts-demo__poster" src="/images/touch-tafel/demo-poster-nl.webp" alt="Het beginscherm van de tafel, met tegels voor de tijdlijn, het foto-archief, verhalen, de kaart en personen" loading="lazy" width="1600" height="900" />
             <button class="ts-demo__launch" type="button" id="demo-launch" aria-describedby="demo-note">
               <span class="ts-demo__play" aria-hidden="true">&#9654;</span>
               <span class="ts-demo__launch-text">Probeer de demo</span>
               <span class="ts-demo__launch-sub">Er laadt niets tot u erom vraagt &middot; het prettigst met muis of touchscreen</span>
             </button>
           </div>
+          </div>
           <div class="ts-demo__bar">
             <p class="ts-demo__note" id="demo-note">
-              Tien vorsten, tien momenten uit de wereldgeschiedenis, veertig archieffoto's, vijf plekken in Amsterdam en drie films staan in voor de collectie van een museum. <strong>Er staat geen materiaal van Museum Medelo in.</strong> De films zijn van National Geographic en spelen via YouTube.
+              Uw kleuren, logo, teksten en foto's blijven op uw eigen computer en verdwijnen als u het tabblad sluit. <strong>Er wordt niets verstuurd.</strong> Het invulscherm is een vereenvoudigde versie van het echte. Er staat geen materiaal van Museum Medelo in de demo; de films zijn van National Geographic en spelen via YouTube.
             </p>
             <div class="ts-demo__actions">
               <button class="tla-btn tla-btn--outline tla-btn--sm" type="button" id="demo-full" hidden>Volledig scherm</button>
-              <a class="tla-btn tla-btn--outline tla-btn--sm" href="/medelotapps-demo/index.html" target="_blank" rel="noopener">Openen in nieuw tabblad <svg class="hall-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+              <a class="tla-btn tla-btn--outline tla-btn--sm" href="/verhalentafel-demo/index.html?lang=nl" target="_blank" rel="opener">Openen in nieuw tabblad <svg class="hall-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
             </div>
           </div>
         </div>
@@ -575,25 +580,14 @@ const art = {
           btns.forEach((o, j) => o.setAttribute('aria-pressed', String(j === i)));
         }));
       });
-      /* De demo is een paar megabyte aan code, foto's en kaarttegels. Er wordt
-         niets opgehaald tot iemand erom vraagt: vandaar de stilstaande plaat
-         en een iframe dat pas hier ontstaat. */
+      /* The controls sit on this page, outside the demo (public/verhalentafel-demo/bediening.js). The demo is
+         ~9 MB of photographs and map tiles: nothing of that is requested until somebody presses something. */
+      const demoVt = document.getElementById('demo-vt');
       const demoStage = document.getElementById('demo-stage');
-      const demoLaunch = document.getElementById('demo-launch');
       const demoFull = document.getElementById('demo-full');
-      if (demoStage && demoLaunch) {
-        demoLaunch.addEventListener('click', () => {
-          const frame = document.createElement('iframe');
-          frame.className = 'ts-demo__frame';
-          frame.src = demoStage.dataset.src;
-          frame.title = 'Medelotapps-demo';
-          frame.loading = 'eager';
-          frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-          frame.setAttribute('allowfullscreen', '');
-          demoStage.appendChild(frame);
-          demoStage.classList.add('is-live');
-          if (demoFull && demoStage.requestFullscreen) demoFull.hidden = false;
-        }, { once: true });
+      if (demoVt) {
+        demoVt.addEventListener('vt-start', () => { if (demoFull && demoStage?.requestFullscreen) demoFull.hidden = false; }, { once: true });
+        import(/* @vite-ignore */ new URL(demoVt.dataset.js, location.href).href).then((m) => m.bedien(demoVt, { taal: demoVt.dataset.lang }));
       }
       if (demoFull && demoStage) {
         demoFull.addEventListener('click', () => {

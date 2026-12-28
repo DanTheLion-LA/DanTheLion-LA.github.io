@@ -1,0 +1,51 @@
+/* The controls around the demo, in the site's own style: never in the visitor's colours. */
+.vt { --vi: #3a281c; --vis: #634d3a; --vr: #9c2f22; --vp: #f9f2e1; --vw: #dfdcc1; display: flex; flex-direction: column; font: 400 17px/1.35 Spectral, Georgia, serif; color: var(--vi); }
+.vt [hidden] { display: none !important; }
+.vt button, .vt input { font: inherit; color: inherit; border-radius: 0; margin: 0; }
+.vt button { cursor: pointer; touch-action: manipulation; }
+.vt-kop, .vt-stijl { scroll-margin-top: 84px; }
+.vt :focus-visible { outline: 2px solid var(--vr); outline-offset: 2px; }
+.vt-keuze { display: flex; }
+.vt-keuze button { min-height: 52px; padding: 6px 24px 4px; border: 1.5px solid var(--vi); background: var(--vp); font: 400 23px/1.1 "IM Fell English", Georgia, serif; }
+.vt-keuze button + button { border-left: 0; }
+.vt-keuze button:hover { background: var(--vw); }
+.vt-keuze button[aria-pressed=true] { background: var(--vr); color: #f9f2e1; }
+.vt-stijl { padding: 18px 0 20px; }
+.vt-rij { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; }
+.vt-rij + .vt-rij { margin-top: 16px; }
+.vt-kleur { display: flex; align-items: flex-end; gap: 10px; }
+.vt-kleur label, .vt-naam { display: block; font-weight: 600; font-size: 16px; line-height: 1.2; }
+.vt input[type=text] { display: block; margin-top: 4px; min-height: 38px; padding: 4px 10px; border: 1.5px solid var(--vis); background: var(--vp); font-weight: 400; font-size: 16px; }
+.vt-kleur input[type=text] { width: 104px; }
+.vt-naam input[type=text] { width: 280px; max-width: 100%; min-height: 44px; }
+.vt input[aria-invalid=true] { border: 2.5px solid var(--vr); }
+.vt input[type=color] { appearance: none; width: 60px; height: 60px; padding: 0; border: 1.5px solid var(--vi); background: none; cursor: pointer; }
+.vt input::-webkit-color-swatch-wrapper { padding: 4px; } .vt input::-webkit-color-swatch { border: 0; border-radius: 0; } .vt input::-moz-color-swatch { border: 4px solid var(--vp); }
+.vt-sets { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.vt-sets button { display: flex; width: 44px; height: 44px; padding: 3px; border: 1.5px solid var(--vis); background: none; }
+.vt-sets button:hover, .vt-sets button[aria-pressed=true] { border: 2.5px solid var(--vi); }
+.vt-sets i { flex: 1; } .vt-sets i:first-child { flex: 2; }
+.vt-logo { display: flex; align-items: center; gap: 14px; }
+.vt-logo img { display: block; width: auto; height: auto; max-width: 130px; max-height: 44px; padding: 4px; object-fit: contain; }
+.vt-kies { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border: 1.5px solid var(--vi); background: var(--vp); font-weight: 600; cursor: pointer; }
+.vt-kies:hover { background: var(--vw); }
+.vt-kies input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.vt-kies:has(:focus-visible), .vt-kies.tik { outline: 3px solid var(--vr); outline-offset: 3px; }
+.vt-link { min-height: 44px; border: 0; background: none; padding: 0; color: var(--vr) !important; text-decoration: underline; text-underline-offset: 4px; }
+[data-wis] { margin-left: auto !important; }
+.vt-fout { margin: 0; color: var(--vr); font-weight: 600; } .vt-fout:not(:empty) { margin-top: 12px; }
+/* the demo itself: an oak edge round the table's 16:9 screen */
+.vt .vt-podium { position: relative; aspect-ratio: 16 / 9; box-sizing: border-box; border: 11px solid #2f2118; outline: 0; background: #2f2118; overflow: hidden; }
+.vt .vt-podium.is-beheer { border: 1.5px solid var(--vi); }
+.vt-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vt .vt-podium:fullscreen { display: grid; place-items: center; width: 100%; height: 100%; aspect-ratio: auto; border: 0; }
+.vt-podium:fullscreen .vt-frame { position: static; } .vt-podium:fullscreen [data-f=tafel] { width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); }
+@media (max-width: 760px) {
+  .vt-podium { order: 1; } .vt-stijl { order: 2; }
+  .vt-kop { margin-bottom: 12px; } .vt-keuze button { flex: 1; padding-inline: 10px; } .vt-keuze span { display: none; }
+  .vt .vt-podium { border-width: 6px; } .vt .vt-podium.is-beheer { aspect-ratio: auto; height: min(78svh, 680px); }
+  .vt-kleur { width: 100%; } .vt-kleur label { flex: 1; } .vt-kleur input[type=text] { width: 100%; }
+  .vt-naam, .vt-naam input[type=text] { width: 100%; } .vt-sets, [data-wis] { margin-left: 0 !important; }
+}
+.vt-kies { flex: none; white-space: nowrap; }
+.vt-logo img[src$="lions-mark.svg"] { width: 30px; height: 44px; padding: 0; filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000) drop-shadow(0 0 3px #0009); }

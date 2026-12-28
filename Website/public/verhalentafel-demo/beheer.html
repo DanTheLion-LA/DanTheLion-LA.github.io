@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<!-- Whatever a visitor adds, only our own files run here, and nothing can be sent to another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'none'; base-uri 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Beheer, demo</title>
+<link rel="stylesheet" href="paneel.css" />
+<script src="staat.js"></script>
+<style>
+/* What a volunteer sees on the ordinary computer: a list, a form, and how it will look. */
+html, body { overflow: hidden; }
+body { display: grid; grid-template: 60px minmax(0, 1fr) / 236px minmax(0, 1fr) 330px; }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 0 22px; background: var(--main); color: var(--on-main); }
+header h1 { font-size: 25px; } header #st { margin-left: auto; }
+:focus-visible { outline-color: var(--accent-text); }
+.pr { min-height: 44px; padding: 6px 24px; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.pr:hover { background: var(--accent-deep); } .pr:disabled { opacity: .5; cursor: default; }
+header .pr { box-shadow: 0 0 0 1.5px var(--on-main); }
+nav { overflow-y: auto; padding: 10px 0 20px; border-right: 1.5px solid var(--i); scrollbar-width: thin; scrollbar-color: var(--is) transparent; }
+nav button { display: block; width: 100%; min-height: 40px; padding: 7px 16px 7px 30px; border: 0; background: none; text-align: left; line-height: 1.2; }
+nav button:hover { background: var(--was); }
+nav .deel { font: 400 22px/1.1 "IM Fell English", Georgia, serif; padding-left: 16px; min-height: 46px; }
+nav .on { background: var(--surface-2); color: var(--ink); font-weight: 600; box-shadow: inset 5px 0 var(--accent); }
+nav .plus { color: var(--r); font-weight: 600; } nav .weg { opacity: .55; text-decoration: line-through; }
+main { position: relative; overflow-y: auto; padding: 18px 26px 40px; scrollbar-width: thin; scrollbar-color: var(--is) transparent; }
+main h2 { font-size: 31px; margin-bottom: 4px; }
+.vak { margin-top: 16px; } .vak > label, .vak > b { display: block; font-weight: 600; } .vak small { display: block; font-size: 15px; color: var(--is); margin-bottom: 5px; }
+textarea { min-height: 128px; resize: vertical; display: block; }
+.twee { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fo { display: flex; flex-wrap: wrap; gap: 12px; }
+.fo > div { width: 122px; } .fo i { display: block; height: 90px; background: var(--was) center / cover; border: 1.5px solid var(--i); }
+.fo input { min-height: 36px; font-size: 14px; padding: 4px 7px; border-top: 0; } .fo .link { font-size: 14px; padding: 6px 0; }
+.fo label { width: 122px; height: 90px; display: grid; place-items: center; text-align: center; border: 2px dashed var(--r); color: var(--r); font-weight: 600; line-height: 1.2; cursor: pointer; }
+.fo label:hover { background: var(--pl); }
+.jn { display: inline-flex; border: 1.5px solid var(--i); } .jn button { border: 0; background: var(--pl); min-height: 44px; min-width: 66px; } .jn .on { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.rij { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; max-width: 460px; }
+.krt { position: relative; display: block; width: min(100%, 460px); aspect-ratio: 1; border: 1.5px solid var(--i); padding: 0; background: center / cover; cursor: crosshair; }
+.krt i { position: absolute; width: 24px; height: 24px; margin: -29px 0 0 -12px; background: var(--accent); border: 2.5px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 5px #0007; }
+.onder { display: flex; gap: 22px; margin-top: 20px; }
+aside { padding: 18px 22px 20px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+aside h2 { font-size: 23px; }
+#vb { flex: 1; min-height: 0; overflow: hidden; border: 9px solid #2f2118; background: var(--surface) url(papier.webp); background-blend-mode: multiply; color: var(--ink); position: relative; }
+#vb.weg { opacity: .4; }
+#vb .im { background: var(--surface-2) center 25% / cover; } #vb h3 { font-size: 27px; overflow-wrap: anywhere; } #vb p { font-size: 15px; line-height: 1.42; margin-top: 8px; white-space: pre-line; overflow-wrap: anywhere; } #vb .j { color: var(--accent-text); }
+.v-tijd { background: var(--main); padding: 20px 0; } .v-tijd > div { width: 172px; margin: auto; background: var(--card); padding: 7px; box-shadow: 0 0 0 1px var(--ink); } .v-tijd .im { height: 158px; } .v-tijd .j { font: 400 26px/1 "IM Fell English", serif; margin: 9px 5px 2px; } .v-tijd span { display: block; margin: 0 5px 4px; line-height: 1.2; overflow-wrap: anywhere; }
+.v-tekst { padding: 14px 18px; } .v-tekst .im { height: 170px; margin: -14px -18px 14px; }
+.v-foto { position: relative; height: 190px; margin: 26px 34px 14px; } .v-foto .im { position: absolute; inset: 0; border: 8px solid #fbf8f0; box-shadow: 0 4px 12px #0004; } .v-foto .im:nth-child(1) { transform: rotate(-6deg); } .v-foto .im:nth-child(2) { transform: rotate(4deg); }
+/* the product's own rounded corners */
+.pr, input[type=text], textarea, .jn, .krt { border-radius: 12px; } .jn { overflow: hidden; } .jn button { border-radius: 0; }
+.fo i, .fo label { border-radius: 12px; } .fo i:has(+ input) { border-radius: 12px 12px 0 0; } .fo input[type=text] { border-radius: 0 0 12px 12px; }
+nav .on { border-radius: 0 12px 12px 0; } nav { padding-right: 8px; } #vb { border-radius: 14px; } .v-tijd > div, .v-foto .im { border-radius: 6px; }
+@media (max-width: 960px) { body { grid-template-columns: 210px minmax(0, 1fr); } aside { position: fixed; right: 0; bottom: 0; padding: 0; } aside h2, #vb { display: none; } aside .pr { box-shadow: 0 0 0 1.5px var(--p); } main { padding-bottom: 80px; } }
+@media (max-width: 640px) {
+  body { grid-template: 56px 34% minmax(0, 1fr) / minmax(0, 1fr); } header { padding: 0 12px; gap: 10px; } header h1 { font-size: 20px; } header #st { font-size: 14px; line-height: 1.15; } header .pr { padding-inline: 14px; }
+  nav { border-right: 0; border-bottom: 1.5px solid var(--i); } main { padding-inline: 16px; }
+}
+</style>
+</head>
+<body>
+<header><h1>Beheer</h1><span id="st" role="status"></span><button class="pr" id="op" disabled></button></header>
+<nav id="n"></nav>
+<main id="m"></main>
+<aside><h2 id="vk"></h2><div id="vb"></div><button class="pr" id="kijk"></button></aside>
+<script src="beheer.js"></script>
+</body>
+</html>

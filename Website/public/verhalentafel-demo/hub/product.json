@@ -1,0 +1,138 @@
+{
+  "//": [
+    "DEMO product configuration for the general demo at",
+    "thelionsalliance.com/touchscreens/. The hub code beside this file is the real product;",
+    "the few web-only hooks are marked 'Web demo' in hub.js and data.js.",
+    "Name, logo and colours come from the visitor (staat.js), so nothing here names a museum."
+  ],
+  "id": "verhalentafel-demo",
+  "brand": {
+    "mark": "",
+    "name": "",
+    "placeholder": true
+  },
+  "maker": {
+    "name": "The Lions Alliance",
+    "logo": "content/homescreen/logo.png"
+  },
+  "languages": [
+    "nl",
+    "en",
+    "de",
+    "fr"
+  ],
+  "defaultLanguage": "nl",
+  "locales": {
+    "nl": "nl-NL",
+    "en": "en-GB",
+    "de": "de-DE",
+    "fr": "fr-FR"
+  },
+  "features": {},
+  "idleMs": 600000,
+  "placeholderComponent": "tijdlijn",
+  "stage": {
+    "height": 1560,
+    "minWidth": 2080,
+    "maxWidth": 5546
+  },
+  "keyboard": {
+    "rows": [
+      [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "0"
+      ],
+      [
+        "q",
+        "w",
+        "e",
+        "r",
+        "t",
+        "y",
+        "u",
+        "i",
+        "o",
+        "p"
+      ],
+      [
+        "a",
+        "s",
+        "d",
+        "f",
+        "g",
+        "h",
+        "j",
+        "k",
+        "l",
+        "ij"
+      ],
+      [
+        "z",
+        "x",
+        "c",
+        "v",
+        "b",
+        "n",
+        "m",
+        "-",
+        "'"
+      ]
+    ],
+    "accents": [
+      "é",
+      "è",
+      "ë",
+      "ê",
+      "ï",
+      "í",
+      "ö",
+      "ó",
+      "ü",
+      "ú",
+      "ä",
+      "à",
+      "ç"
+    ]
+  },
+  "apps": [
+    {
+      "id": "timeline",
+      "component": "tijdlijn",
+      "icon": "clock",
+      "featured": true,
+      "image": "content/tijdlijn/79/beeld-1.webp"
+    },
+    {
+      "id": "photos",
+      "component": "fotoarchief",
+      "icon": "photo",
+      "image": "content/fotoarchief/vervoer/foto-1.webp"
+    },
+    {
+      "id": "stories",
+      "component": "verhalen",
+      "icon": "mic",
+      "image": "content/verhalen/boyes.webp"
+    },
+    {
+      "id": "map",
+      "component": "kaart",
+      "icon": "map",
+      "image": "content/kaart/westerkerk/beeld-1.webp"
+    },
+    {
+      "id": "people",
+      "component": "personen",
+      "icon": "user",
+      "image": "content/personen/elizabeth-i/beeld-1.webp"
+    }
+  ]
+}

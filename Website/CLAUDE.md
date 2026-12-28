@@ -42,20 +42,28 @@ Language toggle:
 
 Pages **not** mirrored to Dutch (keep these English-only): `resume/`, `games/`, `planner/`, `blog/`. These are personal/portfolio surfaces with a different audience.
 
-## The Medelotapps demo — `public/medelotapps-demo/`
+## The Verhalentafel demo — `public/verhalentafel-demo/`
 
-`/touchscreens/` embeds a playable demo of Medelotapps, click-to-load. It is **generated output, not source** — do not hand-edit anything under `public/medelotapps-demo/`.
+`/touchscreens/` embeds a general demo, click-to-load, `?lang=nl|en`. It names no museum. It opens as our own table (our colours, lion and name: `STD` and `ONS` in `staat.js`); the visitor puts their own on it, and adds content in Beheer. (`public/medelotapps-demo/index.html` only redirects old links.)
 
-- **`hub/`** is a copy of the real product code from `Medelo/Medelotapps/Medelo-expansion/TouchTableHub/hub`, minus `apps/` and `vendor/`. Deliberate divergences, each commented in place:
-  - a YouTube path in `views/storyplayer.js` + the new `views/youtube.js`;
-  - BC-year formatting in `collection.js` / `views/generations.js` — a genuine product fix worth porting back;
-  - Foto-archief as albums thrown onto the free-move table (new `views/photoalbums.js`, one-line hook at the top of `buildPhotos` in `hub.js`) instead of the product's card grid — also a candidate to port back.
-- **Demo-only sizing in `demo.css`**, not in hub: timeline plates at half the product's height, corner home buttons at 75%. The home grid is *not* overridden — tiles are the product's size in its 3×3 grid.
-- **Mouse drag-to-scroll on the Tijdlijn rail** lives in the `index.html` shell (the table is swiped by touch; a mouse can't). A drag never also opens the era it started on.
-- **`index.html`** is the browser bootstrap. On the table a WPF host injects `__MANIFEST__`, `__PRODUCT__`, `__STRINGS__` and `__FEATURES__` before any page script; there is no host on the web, so this fetches the same four things and injects them the same way.
-- **`shell/`** plus the two corner buttons in `index.html` stand in for the host's `HomeButtonWindow`s (top-right and bottom-left, same 70×71 assets). `index.html` also provides a minimal `window.chrome.webview` so hub.js's existing `immersive` message hides them exactly as the host would — hub.js itself is untouched.
-- **`content/` and `demo/`** are written by `tools/demo/build_demo.py` (people, timeline, map places, stories) and `tools/demo/harvest_amsterdam.py` (map tiles). Re-run those rather than editing the output.
+| File | What |
+|---|---|
+| `bediening.js` + `bediening.css` | the controls, mounted on the page itself and **outside** the demo: buttons "De tafel" / "Beheer", three colours, example sets, logo, name. Creates the two frames in `.vt-podium` |
+| `index.html` + `index.js` | the same controls and demo in its own tab |
+| `tafel.html` + `tafel.js` | browser bootstrap for the real hub; stands in for the WPF host (injects manifest, product, strings, language) |
+| `beheer.html` + `beheer.js` | simplified Beheer: home screen, timeline, photo albums, people, map places; "Bekijk op de tafel" opens the edited item |
+| `staat.js` | the visitor's changes (sessionStorage key `verhalentafel`), all derived colours with contrast checks, merging into the manifest |
+| `huisstijl.css` | the drawn-style skin over `hub.css`, colours only through custom properties |
+| `hub/` | copy of the product code, minus `apps/` and `vendor/` |
 
-**Nothing of Museum Medelo's is in it** — that is the point of the demo having its own content, and it should stay true. The three films are National Geographic's and are embedded through YouTube's player; never download them and never serve them from our own origin.
+- **Nothing the visitor enters may ever leave the browser.** The page promises it. Every file goes through `DEMO.afbeelding` (`staat.js`): real type read from its first bytes (PNG, JPG, WebP, GIF; **no SVG**, it can hold code), at most 25 MB and 60 megapixels, then redrawn on a canvas (logo PNG 600×300, photo JPEG 900 px), so hidden data stays behind.
+- **The frames have a Content-Security-Policy** (`<meta>`): no inline scripts, no traffic to other sites except YouTube's player. Keep scripts in files; a new outside source needs adding there. Escape all content text in `hub/` with `escapeHtml`.
+- **Corners inside the apps are the product's own, rounded** (Daniel's choice); the controls around it follow the site and are square.
+- **Three colours, three jobs:** main = whole areas, second = paper tint and small solids, accent = everything you can press. Text colours are computed; never hardcode a colour in `huisstijl.css`.
+- **Changes in `hub/` are marked `Web demo`** (stage height from product.json, tile pictures, timeline plates and era text from data, logo in the header, `__LANG__`, YouTube, BC years, photo albums). Worth porting back: BC years, albums, and the lifespan fix in `collection.js` (a person's detail said "1850 – heden"), and the escaping of a place's subtitle in `placemap.js` and of initials in `generations.js`.
+- **`content/` and `demo/` are generated** by `tools/demo/build_demo.py` (Wikipedia/Commons), `harvest_amsterdam.py` (map tiles) and `site_edition.py` (our own timeline texts and neutral interface texts, in four languages; safe to run on its own). Do not hand-edit the output.
+- After a visible change, renew `public/images/touch-tafel/demo-poster-{nl,en}.webp` (1600×900 screenshot of `tafel.html`).
 
-`astro.config.mjs` excludes the folder from the dev watcher — 385 generated files exhausted the file-handle limit (`EMFILE`).
+**Nothing of Museum Medelo's is in it**, and it should stay that way. The three films are National Geographic's, embedded through YouTube's player; never download them or serve them from our own origin.
+
+`astro.config.mjs` excludes the folder from the dev watcher: its hundreds of files exhausted the file-handle limit (`EMFILE`).

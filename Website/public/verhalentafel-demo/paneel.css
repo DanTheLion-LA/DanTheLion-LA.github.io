@@ -1,0 +1,26 @@
+/* The paper around the table: shared by the shell (index.html) and Beheer (beheer.html).
+   Always the site's own style; only the table and Beheer's buttons take the visitor's colours. */
+@font-face { font-family: "IM Fell English"; font-display: swap; src: url(fonts/im-fell-english-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Spectral; font-weight: 400; font-display: swap; src: url(fonts/spectral-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Spectral; font-weight: 600; font-display: swap; src: url(fonts/spectral-latin-600-normal.woff2) format("woff2"); }
+:root {
+  --p: #f1e7d0; --pl: #f9f2e1; --was: #dfdcc1; --i: #3a281c; --is: #634d3a; --r: #9c2f22; --rd: #7f2419; --ln: #3a281c59;
+  --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='5' preserveAspectRatio='none'%3E%3Cpath d='M0 2.4C60 1.9 118 2.9 180 2.4S300 1.8 372 2.5 500 3 566 2.3 670 2 720 2.4L720 3.6C660 3.3 610 3.7 560 3.5S430 4 366 3.6 250 3.2 176 3.7 60 3.1 0 3.6Z' fill='%233a281c'/%3E%3C/svg%3E");
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 400 17px/1.45 Spectral, Georgia, serif; font-variant-numeric: lining-nums; color: var(--i); background: var(--p) url(../images/drawn/paper.webp); }
+h1, h2, h3 { font-family: "IM Fell English", Georgia, serif; font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--r); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.klein { font-size: 15px; color: var(--is); }
+.link { border: 0; background: none; padding: 8px 0; color: var(--r); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.link:hover { color: var(--rd); }
+input[type=text], textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--is); background: var(--pl); padding: 8px 12px; }
+.kies { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 16px; border: 1.5px solid var(--i); background: var(--pl); font-weight: 600; cursor: pointer; }
+.kies:hover { background: var(--was); }
+input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+label:has(input[type=file]:focus-visible) { outline: 2px solid var(--r); outline-offset: 2px; }
