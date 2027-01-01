@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { SPOTS, ui } from './spots.js';
 import { makeFlag } from './flag.js';
 
@@ -10,7 +11,7 @@ import { makeFlag } from './flag.js';
 // second one into clean brown pen lines and adds contact shading, distance haze and paper.
 const canvas = document.getElementById('c');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const r = new THREE.WebGLRenderer({ canvas, powerPreference: 'high-performance' });
+const r = new THREE.WebGLRenderer({ canvas, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }) /* no graphics chip at all: keep the still drawing */;
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 0.5, 160);
 // the camera placed in Homepage_Drawn.blend (written by the build; Blender Z-up to three.js Y-up)
@@ -33,17 +34,35 @@ sky.position.set(HOME.x - Math.sin(YAW) * 108, 77.5, HOME.z - Math.cos(YAW) * 10
 
 // Paper grain and uneven wash, fixed to the surfaces: calculated from each object's own coordinates, never from the
 // screen, so nothing crawls when the camera moves. Two sizes are cross-faded to keep the grain equally fine at any distance.
-const PAPER = `float h3(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
-    float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); vec2 e = vec2(0., 1.);
-      return mix(mix(mix(h3(i), h3(i+e.yxx), f.x), mix(h3(i+e.xyx), h3(i+e.yyx), f.x), f.y), mix(mix(h3(i+e.xxy), h3(i+e.yxy), f.x), mix(h3(i+e.xyy), h3(i+e.yyy), f.x), f.y), f.z); }
+// The random values come from a small 3D texture: calculating them for every pixel was the slowest part of the whole scene.
+// The turned axes keep the texture's repeat from lining up with a wall or floor.
+const noise = { value: (() => { const n = 128, d = new Uint8Array(n * n * n); let a = 1; for (let i = 0; i < d.length; i++) { a = Math.imul(a ^ a >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0; d[i] = (a ^ a >>> 13) >>> 11 & 255; }
+  const t = new THREE.Data3DTexture(d, n, n, n); t.format = THREE.RedFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return t; })() };
+const PAPER = `uniform highp sampler3D noise; const mat3 TURN = mat3(.7861, .5403, -.3003, -.3676, .8013, .4719, .4956, -.2606, .8285);
+    float n3(vec3 p){ vec3 i = floor(p), f = p - i; return texture(noise, (i + f*f*(3.-2.*f) + .5) / 128.).r; }
     float level(vec3 p, float cell){ float l = -log2(cell), f = floor(l); return mix(n3(p * exp2(f)), n3(p * exp2(f + 1.) + 17.), l - f); }
-    float paperAt(vec3 p, float px){ return .62 * level(p, px * 1.3) + .38 * level(p, px * 70.); }`;
+    float paperAt(vec3 p, float px){ p = TURN * p; return .62 * level(p, px * 1.3) + .38 * level(p, px * 70.); }`;
 const pxSize = { value: .001 }; // size of one drawing pixel at a distance of 1 m
 const swaps = []; // [mesh, drawn material, data material]
-const dataMat = (id, map, cut) => new THREE.ShaderMaterial({
-  side: THREE.DoubleSide, uniforms: { id: { value: id }, map: { value: map }, pxSize }, defines: id < 0 ? { SOFT: 1 } : cut ? { CUT: 1 } : map ? { LEAF: 1 } : {},
-  vertexShader: 'varying vec3 n; varying float d; varying vec2 u; varying vec3 q; void main(){ q = position * length(modelMatrix[0].xyz); n = normalize(mat3(modelMatrix) * normal); u = uv; vec4 p = modelViewMatrix * vec4(position, 1.); d = -p.z; gl_Position = projectionMatrix * p; }',
-  fragmentShader: `layout(location = 1) out highp vec4 grain; uniform float id, pxSize; uniform sampler2D map; varying vec3 n; varying float d; varying vec2 u; varying vec3 q;
+const dataMat = (id, map, cut, merged) => new THREE.ShaderMaterial({
+  side: THREE.DoubleSide, uniforms: { id: { value: id }, map: { value: map }, pxSize, noise }, defines: { ...(id < 0 ? { SOFT: 1 } : cut ? { CUT: 1 } : map ? { LEAF: 1 } : {}), ...(merged ? { MERGED: 1 } : {}) },
+  vertexShader: `varying vec3 n; varying float d; varying vec2 u; varying vec3 q;
+    #ifdef MERGED
+      attribute vec3 own; attribute float oid; flat varying float fid;
+    #endif
+    void main(){ q = position * length(modelMatrix[0].xyz);
+    #ifdef MERGED
+      q = own; fid = oid;
+    #endif
+     n = normalize(mat3(modelMatrix) * normal); u = uv; vec4 p = modelViewMatrix * vec4(position, 1.); d = -p.z; gl_Position = projectionMatrix * p; }`,
+  fragmentShader: `layout(location = 1) out highp vec4 grain; uniform float pxSize;
+    #ifdef MERGED
+      flat varying float fid;
+      #define id fid
+    #else
+      uniform float id;
+    #endif
+    uniform sampler2D map; varying vec3 n; varying float d; varying vec2 u; varying vec3 q;
     ${PAPER}
     void main(){
       grain = vec4(paperAt(q, d * pxSize), 0., 0., 1.);
@@ -57,6 +76,7 @@ const dataMat = (id, map, cut) => new THREE.ShaderMaterial({
         #ifdef SOFT
           m = vec3(0.); // outline only: too much relief for inner lines
         #endif
+        if (id < 0.) m = vec3(0.);
         gl_FragColor = vec4(m.x + m.y * .37, m.z - m.y * .53, d, abs(id));
       #endif
     }` });
@@ -64,10 +84,21 @@ const dataMat = (id, map, cut) => new THREE.ShaderMaterial({
 const opt = { type: THREE.HalfFloatType };
 const A = new THREE.WebGLRenderTarget(4, 4, { ...opt, samples: 4 }), B = new THREE.WebGLRenderTarget(4, 4, { ...opt, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, count: 2 });
 B.textures[1].type = THREE.UnsignedByteType; B.textures[1].minFilter = B.textures[1].magFilter = THREE.LinearFilter;
-const post = new THREE.ShaderMaterial({
-  uniforms: { A: { value: A.texture }, B: { value: B.textures[0] }, P: { value: B.textures[1] }, pxSize, ray: { value: new THREE.Vector4() }, turn: { value: new THREE.Matrix3() }, px: { value: new THREE.Vector2() }, k: { value: 1 }, t: { value: 0 }, hot: { value: 0 }, ha: { value: 0 } },
+// contact shading, at half size: it is soft, so nobody sees the difference
+const C = new THREE.WebGLRenderTarget(4, 4, { format: THREE.RedFormat, depthBuffer: false });
+const contact = new THREE.ShaderMaterial({
+  uniforms: { B: { value: B.textures[0] }, P: { value: B.textures[1] }, px: { value: new THREE.Vector2() }, k: { value: 1 } },
   vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
-  fragmentShader: `uniform sampler2D A, B, P; uniform vec2 px; uniform vec4 ray; uniform mat3 turn; uniform float k, t, hot, ha, pxSize; varying vec2 v;
+  fragmentShader: `uniform sampler2D B, P; uniform vec2 px; uniform float k; varying vec2 v;
+    float z(vec2 p){ float d = texture2D(B, p).z; return d <= 0. ? 200. : d; }
+    void main(){ float c = z(v), ao = 0.; if (c < 60.) { float grain = texture2D(P, v).r;
+      for (int i = 0; i < 14; i++){ float a = float(i) * 2.4 + grain * 40., l = sqrt(float(i) + .5) / 3.7; vec2 o = vec2(cos(a), sin(a)) * l * min(160. * k, 520. * k / c * .9) * px;
+        float dz = c - z(v + o); ao += smoothstep(.02, .25, dz) * smoothstep(1.4, .4, dz); } }
+      gl_FragColor = vec4(ao / 14., 0., 0., 1.); }` });
+const post = new THREE.ShaderMaterial({
+  uniforms: { A: { value: A.texture }, B: { value: B.textures[0] }, P: { value: B.textures[1] }, S: { value: C.texture }, noise, hotBox: { value: new THREE.Vector4() }, pxSize, ray: { value: new THREE.Vector4() }, turn: { value: new THREE.Matrix3() }, px: { value: new THREE.Vector2() }, k: { value: 1 }, t: { value: 0 }, hot: { value: 0 }, lean: { value: 0 }, ha: { value: 0 } },
+  vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `uniform sampler2D A, B, P, S; uniform vec2 px; uniform vec4 ray, hotBox; uniform mat3 turn; uniform float k, t, hot, ha, pxSize, lean; varying vec2 v;
     ${PAPER}
     float on(vec2 p){ return step(.5, hot) * (1. - step(.5, abs(floor(texture2D(B, p).w / 30.) - hot))); } // part of the pointed-at object?
     float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -88,10 +119,7 @@ const post = new THREE.ShaderMaterial({
       if (g(v + wob * px * k * .35).w != 900.) wob = vec2(0.);  // keep the banks, posts and boats sharp
       vec3 col = texture2D(A, v + wob * px * k * .35).rgb;
       float grain = c.w < -1.5 ? paperAt(turn * normalize(vec3((v * 2. - 1. + ray.zw) * ray.xy, -1.)), pxSize) : texture2D(P, v).r; bool flame = c.w == 950.;
-      float ao = 0.; // contact shading
-      for (int i = 0; i < 14; i++){ float a = float(i) * 2.4 + grain * 40., l = sqrt(float(i) + .5) / 3.7; vec2 o = vec2(cos(a), sin(a)) * l * min(160. * k, 520. * k / c.z * .9) * px;
-        float dz = c.z - g(v + o).z; ao += smoothstep(.02, .25, dz) * smoothstep(1.4, .4, dz); }
-      if (c.w > 0. && !flame) col *= 1. - .62 * ao / 14. * smoothstep(60., 20., c.z);
+      if (c.w > 0. && !flame) col *= 1. - .62 * texture2D(S, v).r * smoothstep(60., 20., c.z);
       col = pow(clamp(col * 1.14, 0., 1.), vec3(1./2.2));
       float L = dot(col, vec3(.3, .59, .11));
       col = mix(vec3(L), col, 1.08); if (c.w < -1.5) col = mix(col, vec3(.80, .89, .93), .3) * 1.06;
@@ -99,23 +127,27 @@ const post = new THREE.ShaderMaterial({
       float haze = c.z < 150. ? smoothstep(12., 75., c.z) * .55 : 0.; col = mix(col, paper, haze);
       // pen: one clean line, smoothed over four sub-pixel samples
       vec2 q = v; float ink = 0.;
-      for (int i = 0; i < 4; i++) ink += edge(q + (vec2(i == 0 || i == 3 ? -.25 : .25, i < 2 ? -.25 : .25)) * px, .6 * k);
+      if (lean > .5) ink = 2. * (edge(q, .6 * k) + edge(q + .6 * px, .6 * k)); // the plain version for slower devices
+      else for (int i = 0; i < 4; i++) ink += edge(q + (vec2(i == 0 || i == 3 ? -.25 : .25, i < 2 ? -.25 : .25)) * px, .6 * k);
       if (flame) ink = 0.; ink *= .25 * .85 * mix(.88, .32, smoothstep(6., 45., c.z));
       col = mix(col, vec3(.25, .165, .11), clamp(ink, 0., 1.));
       // pointed at: a touch lighter, with a soft white glow around it
-      if (ha > 0.) { float me = on(v), ring = 0.; for (int i = 0; i < 36; i++) { float a = float(i) * 2.4, l = float(i) / 35.; ring = max(ring, on(v + vec2(cos(a), sin(a)) * px * k * (1.5 + 8.5 * l)) * pow(1. - l, 1.4)); }
+      if (ha > 0. && all(greaterThan(v, hotBox.xy)) && all(lessThan(v, hotBox.zw))) { float me = on(v), ring = 0.; for (int i = 0; i < 36; i++) { float a = float(i) * 2.4, l = float(i) / 35.; ring = max(ring, on(v + vec2(cos(a), sin(a)) * px * k * (1.5 + 8.5 * l)) * pow(1. - l, 1.4)); }
         col = mix(col, col * 1.13 + .035, me * ha); col = mix(col, vec3(1., .995, .97), min(1., ring * 1.15) * (1. - me) * ha); }
       // paper fibre and uneven wash
       if (!flame) col *= 1. + (grain - .5) * .17;
       col *= mix(vec3(1.), paper / .93, .35);
       gl_FragColor = vec4(col, 1.);
     }` });
-const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post), flat = new THREE.Scene().add(quad), oc = new THREE.Camera();
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post), flat = new THREE.Scene().add(quad), flatC = new THREE.Scene().add(new THREE.Mesh(quad.geometry, contact)), oc = new THREE.Camera();
 
+// How much this device can draw: `rich` = extra fine pen lines, `most` = the number of pixels it manages smoothly (see measure)
+let rich = true, most = Infinity;
 function size() {
-  const w = innerWidth, h = innerHeight, pr = Math.min(devicePixelRatio, 2), a = 2400 / 1344;
-  r.setPixelRatio(pr); r.setSize(w, h, false); A.setSize(w * pr, h * pr); { const ss = pr < 1.5 ? 2 : 1.5; B.setSize(w * pr * ss, h * pr * ss); }
-  post.uniforms.px.value.set(1 / (w * pr), 1 / (h * pr)); post.uniforms.k.value = Math.max(w / 1500, h / 840) * pr;
+  const w = innerWidth, h = innerHeight, pr = Math.min(devicePixelRatio, 2, Math.max(.75, Math.sqrt(most / (w * h)))), a = 2400 / 1344;
+  r.setPixelRatio(pr); r.setSize(w, h, false); const W = canvas.width, H = canvas.height; post.uniforms.lean.value = rich ? 0 : 1;
+  A.setSize(W, H); { const ss = !rich ? 1 : pr < 1.5 ? 2 : 1.5; B.setSize(Math.floor(W * ss), Math.floor(H * ss)); } C.setSize(Math.ceil(W / 2), Math.ceil(H / 2));
+  post.uniforms.px.value.set(1 / W, 1 / H); post.uniforms.k.value = Math.max(w / 1500, h / 840) * pr; contact.uniforms.px.value.copy(post.uniforms.px.value); contact.uniforms.k.value = post.uniforms.k.value;
   // fill the window: crop the drawing's 16:9 frame, never letterbox
   const tx = 18 / CAM.lens, ty = tx / a, s = Math.min(1, (w / h) / a), t = w / h > a ? tx / (w / h) : ty;
   home.tan = t; home.sy = 2 * CAM.shift * a * (ty / t); cam.aspect = w / h;
@@ -146,13 +178,14 @@ function closeView(s) { // stand just far enough away for the object to fill the
 }
 let before = 0;
 function place(ms) {
-  const dt = Math.min(.05, (ms - before) / 1000); before = ms; fly = still ? 1 : Math.min(1, fly + dt / 1.7);
+  const dt = Math.min(.05, Math.max(0, ms - before) / 1000); before = ms; fly = still ? 1 : Math.min(1, fly + dt / 1.7);
   const to = spot ? closeView(spot) : homeView(), e = fly * fly * fly * (fly * (fly * 6 - 15) + 10);
   if (fly >= 1) copy(now_, to); else { now_.p.lerpVectors(from.p, to.p, e); now_.q.slerpQuaternions(from.q, to.q, e); for (const n of ['tan', 'sx', 'sy']) now_[n] = from[n] + (to[n] - from[n]) * e; }
   cam.position.copy(now_.p); cam.quaternion.copy(now_.q); cam.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(now_.tan)); cam.updateProjectionMatrix();
   cam.projectionMatrix.elements[8] = now_.sx; cam.projectionMatrix.elements[9] = now_.sy; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); cam.updateMatrixWorld();
   { const u = post.uniforms, t = now_.tan; pxSize.value = 2 * t * u.px.value.y * u.k.value; u.ray.value.set(t * cam.aspect, t, now_.sx, now_.sy); u.turn.value.setFromMatrix4(cam.matrixWorld); }
-  const h = spot ? null : hot, u = post.uniforms; if (h) u.hot.value = TARGETS.indexOf(h) + 1; u.ha.value += ((h ? 1 : 0) - u.ha.value) * (still ? 1 : .18); if (u.ha.value < .01) u.ha.value = 0;
+  const h = spot ? null : hot, u = post.uniforms; if (h) { u.hot.value = TARGETS.indexOf(h) + 1; const b = u.hotBox.value.set(1, 1, 0, 0); // the part of the window the glow can touch
+    for (let i = 0; i < 8; i++) { tv.set(i & 1 ? h.hit.max.x : h.hit.min.x, i & 2 ? h.hit.max.y : h.hit.min.y, i & 4 ? h.hit.max.z : h.hit.min.z).project(cam); const X = tv.x * .5 + .5, Y = tv.y * .5 + .5; b.set(Math.min(b.x, X - .02), Math.min(b.y, Y - .03), Math.max(b.z, X + .02), Math.max(b.w, Y + .03)); } } u.ha.value += ((h ? 1 : 0) - u.ha.value) * (still ? 1 : .18); if (u.ha.value < .01) u.ha.value = 0;
   canvas.classList.toggle('can-click', !!h);
   if (!spot) TARGETS.forEach((s, i) => { const v = tv.copy(s.anchor).project(cam), t = UI.tags[i], w = t.offsetWidth, px = Math.min(innerWidth - w / 2 - 8, Math.max(w / 2 + 8, (v.x * .5 + .5) * innerWidth)), py = (.5 - v.y * .5) * innerHeight;
     t.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, ${s.tag[1] === 'top' ? '-100%' : '0'})`; t.classList.toggle('is-hot', h === s); });
@@ -205,27 +238,70 @@ function glow(o, color, power, reach, size, pulse) {
 }
 // every candle on the chandelier is its own small light, flickering on its own; they hang on the chandelier and sway with it
 const FLAME = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.12, .55) });
+const spare = [];
 function candles(o) {
-  o.updateWorldMatrix(true, true); const c = o.worldToLocal(new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3())), every = tall ? 2 : 1; // half the lights on a phone
+  o.updateWorldMatrix(true, true); const c = o.worldToLocal(new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3())), half = tall; // half the lights on a phone, and on slower devices (see measure)
   for (let i = 0; i < 8; i++) {
     const a = (i + .5) * Math.PI / 4, at = new THREE.Vector3(c.x + .56 * Math.cos(a), c.y, c.z + .56 * Math.sin(a));
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: 0xffc56a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.position.copy(at); s.scale.setScalar(.42); s.layers.set(1); o.add(s);
-    const l = i % every ? null : new THREE.PointLight(0xffb45e, 1, 5, 1.6); if (l) { l.position.copy(at); l.position.y += .06; o.add(l); }
-    glows.push(t => { const f = .9 + .07 * Math.sin(t * (6.3 + i * .57) + i * 2.1) + .06 * Math.sin(t * (11.2 + i * .83) + i * 4.7); if (l) l.intensity = .55 * every * f; s.material.opacity = .8 * f; });
+    const l = half && i % 2 ? null : new THREE.PointLight(0xffb45e, 1, 5, 1.6); if (l) { l.position.copy(at); l.position.y += .06; o.add(l); if (i % 2) spare.push(l); }
+    glows.push(t => { const f = .9 + .07 * Math.sin(t * (6.3 + i * .57) + i * 2.1) + .06 * Math.sin(t * (11.2 + i * .83) + i * 4.7); if (l) l.intensity = .55 * (half || !spare[0].visible ? 2 : 1) * f; s.material.opacity = .8 * f; });
   }
 }
-function frame(now) {
-  if (paused || (covered && booted)) return;
+// Everything that never moves is joined into one mesh per material: a few dozen drawing commands instead of hundreds.
+// The separate objects stay in the scene, unseen, for the boxes around the four projects.
+const lit = [], data = []; // joined meshes for the first and for the second pass
+function join(root, moves, mirrored) {
+  const byMat = new Map(), swapOf = new Map(swaps.map(w => [w[0], w])), solid = [], leaves = []; let leafMap = null; root.updateMatrixWorld(true);
+  const still_ = o => { for (let a = o; a && a !== root; a = a.parent) if (moves.has(a.name)) return false; return true; };
+  root.traverse(o => {
+    if (!o.isMesh || !still_(o)) return;
+    const g = new THREE.BufferGeometry(), src = o.geometry, n = src.attributes.position.count; for (const k of ['position', 'normal', 'uv', 'color']) { const a = src.attributes[k]; if (!a || (k === 'color' && !o.material.vertexColors)) continue; const f = new Float32Array(n * a.itemSize); for (let i = 0; i < n; i++) for (let j = 0; j < a.itemSize; j++) f[i * a.itemSize + j] = a.getComponent(i, j); g.setAttribute(k, new THREE.BufferAttribute(f, a.itemSize)); }
+    if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+    const ix = src.index ? Uint32Array.from(src.index.array) : Uint32Array.from({ length: n }, (_, i) => i); if (o.matrixWorld.determinant() < 0) for (let i = 0; i < ix.length; i += 3) { const t = ix[i]; ix[i] = ix[i + 1]; ix[i + 1] = t; }
+    g.setIndex(new THREE.BufferAttribute(ix, 1));
+    const w = swapOf.get(o);
+    if (w) { const d = new THREE.BufferGeometry(), e = o.matrixWorld.elements, k = Math.hypot(e[0], e[1], e[2]); d.setIndex(g.index); for (const a of ['position', 'normal', 'uv']) d.setAttribute(a, g.attributes[a].clone());
+      d.setAttribute('own', new THREE.BufferAttribute(g.attributes.position.array.map(v => v * k), 3)); d.setAttribute('oid', new THREE.BufferAttribute(new Float32Array(n).fill(w[2].uniforms.id.value), 1)); d.applyMatrix4(o.matrixWorld);
+      if (w[2].uniforms.map.value) { leafMap = w[2].uniforms.map.value; leaves.push(d); } else solid.push(d); swaps.splice(swaps.indexOf(w), 1); }
+    g.applyMatrix4(o.matrixWorld); if (!byMat.has(o.material)) byMat.set(o.material, [o, []]); byMat.get(o.material)[1].push(g); o.layers.disableAll();
+  });
+  const add = (gs, mat, list) => { const m = new THREE.Mesh(mergeGeometries(gs), mat); m.matrixAutoUpdate = false; if (mirrored) m.layers.set(1); scene.add(m); list?.push(m); return m; };
+  const first = []; // depth first, so no hidden surface is ever lit
+  for (const [mat, [o, gs]] of byMat) { const m = add(gs, mat, mirrored ? null : lit); m.castShadow = o.castShadow; m.receiveShadow = o.receiveShadow; if (!mirrored && !mat.transparent && !mat.alphaTest) for (const g of gs) { const q = new THREE.BufferGeometry(); q.setIndex(g.index); q.setAttribute('position', g.attributes.position); first.push(q); } }
+  if (mirrored) return;
+  add(first, new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 })).renderOrder = -2;
+  add(solid, dataMat(0, null, false, true), data); if (leaves.length) add(leaves, dataMat(0, leafMap, false, true), data); for (const m of data) m.visible = false;
+}
+function frame(now, always) {
+  if (!always && (paused || (covered && booted))) return;
   for (const g of glows) g(still ? 0 : now / 1000);
   if (!still) { stroll(now / 1000); for (const m of movers) m(now / 1000); }
   if (!still) post.uniforms.t.value = now / 1000;
   if (!still) { x += (tx - x) * .05; y += (ty - y) * .05; }
   place(now);
   r.setRenderTarget(A); r.render(scene, cam);
-  for (const [m, , d] of swaps) m.material = d; sky.visible = false; cam.layers.disable(1); const sm = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
+  for (const [m, , d] of swaps) m.material = d; for (const m of lit) m.visible = false; for (const m of data) m.visible = true; sky.visible = false; cam.layers.disable(1); const sm = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
   r.setRenderTarget(B); r.setClearColor(0, 0); r.render(scene, cam);
-  for (const [m, a] of swaps) m.material = a; sky.visible = true; cam.layers.enable(1); r.shadowMap.autoUpdate = sm;
+  for (const [m, a] of swaps) m.material = a; for (const m of lit) m.visible = true; for (const m of data) m.visible = false; sky.visible = true; cam.layers.enable(1); r.shadowMap.autoUpdate = sm;
+  r.setRenderTarget(C); r.render(flatC, oc);
   r.setRenderTarget(null); r.render(flat, oc);
+}
+// Time a few real frames behind the still drawing, and choose the size this device draws smoothly.
+async function measure() {
+  const gl = r.getContext(), dot = new Uint8Array(4), one = () => { const t = performance.now(); frame(t, true); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, dot); return performance.now() - t; };
+  // a laptop's graphics chip needs a moment of steady work to wake up, so the first frames don't count; the middle value of the rest does
+  const time = async warm => { await new Promise(ok => setTimeout(ok)); const t0 = performance.now(), all = []; one(); one(); while (performance.now() - t0 < warm) one(); while (all.length < 5) all.push(one()); return all.sort((a, b) => a - b)[2]; };
+  if (await time(500) < 13) return;
+  rich = false; for (const l of spare) l.visible = false; size();
+  for (let i = 0; i < 2; i++) { const ms = await time(200); if (ms < 34) break; most = canvas.width * canvas.height * 31 / ms; size(); }
+}
+// still slow later on (battery, heat, a bigger window): step down, never back up, so the picture doesn't keep changing
+let drew = 0, slow = 0, seen = 0;
+function loop(now) {
+  const dt = now - drew; if (dt < 12) return; drew = now; // no need for more than about 75 pictures a second
+  if (dt < 400 && !paused && !covered) { seen++; if (dt > 45) slow++; if (seen === 60) { if (slow > 35) { if (rich) rich = false; else most = canvas.width * canvas.height * .75; size(); } seen = slow = 0; } }
+  frame(now);
 }
 // people cut from the archive drawings: flat cardboard puppets that stroll along the far quay and flip round to walk back
 // [picture, height, lane x, from, to (metres along the canal, towards the bridge), speed, way the drawing looks: 1 = right, lane on the bridge]
@@ -316,6 +392,7 @@ new GLTFLoader().setDRACOLoader(draco).load('/scene/drawn.glb', async ({ scene: 
   for (const o of g.children) if (/^(House_[RES]|Bridge|Boat|Barge|Tree|Quay)/.test(o.name)) mir.add(o.clone());
   const under = [new THREE.Plane(new THREE.Vector3(0, -1, 0), -.5)], cm = new Map(); r.localClippingEnabled = true; // nothing of the mirror image above the water
   mir.traverse(o => { if (o.isMesh) { if (!cm.has(o.material)) { const m = o.material.clone(); m.onBeforeCompile = o.material.onBeforeCompile; m.customProgramCacheKey = o.material.customProgramCacheKey; m.clippingPlanes = under; cm.set(o.material, m); } o.material = cm.get(o.material); o.castShadow = o.receiveShadow = false; o.layers.set(1); } }); scene.add(mir); cam.layers.enable(1);
+  const moves = new Set(['Windmill_Sails', 'Globe_Ball', 'Votive_Ship', 'Chandelier', 'Chandelier_Flames', 'Boat', 'Barge', 'Mooring_Ropes']); join(g, moves); join(mir, moves, true);
   sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true; // nothing moves, so draw the shadows once
   // small life in the room, and birds over the canal
   const turn = (n, f) => { const o = by(n); if (o) movers.push(t => f(o, t)); };
@@ -334,5 +411,5 @@ new GLTFLoader().setDRACOLoader(draco).load('/scene/drawn.glb', async ({ scene: 
   const flag = FLAG.flag = makeFlag(new THREE.Vector3(12.12, 3.71, -4.54)); scene.add(flag.group); flag.parts.forEach((o, i) => swaps.push([o, o.material, dataMat(150 + i, null)])); movers.push(t => flag.move(t));
   if (still) for (const m of movers) m(9);   // reduced motion: a frozen moment
   await people(); spots(by);
-  r.setAnimationLoop(frame); requestAnimationFrame(() => requestAnimationFrame(() => { canvas.parentElement.classList.add('is-live'); window.__ready = true; }));
+  await measure(); r.setAnimationLoop(loop); requestAnimationFrame(() => requestAnimationFrame(() => { canvas.parentElement.classList.add('is-live'); window.__ready = true; }));
 });
